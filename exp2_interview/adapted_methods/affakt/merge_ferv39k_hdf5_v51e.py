@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v51c：合并 FERV39k 分片特征 → AFFAKT 源域 HDF5
-HDF5 结构（AFFAKT README 约定）：features (N,512)、labels (N,)、probs (N,1,7)
-标签映射（字母序）：Angry0 Disgust1 Fear2 Happy3 Neutral4 Sad5 Surprise6
-结尾 HDF5_DONE
+"""v51c: merge FERV39k shard features -> AFFAKT source-domain HDF5
+HDF5 structure (AFFAKT README convention): features (N,512), labels (N,), probs (N,1,7)
+label mapping (alphabetical): Angry0 Disgust1 Fear2 Happy3 Neutral4 Sad5 Surprise6
+ends with HDF5_DONE
 """
 import numpy as np
 import h5py

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v22：HSEmotion/EmotiEffNet（TIM 2023，AffectNet 预训练静态 FER 专用模型）特征提取 + 探针
-模型：enet_b0_8_best_vgaf（EfficientNet-B0，AffectNet 8 类，~/.hsemotion 本地权重）
-输入：features/face_crops_224/{trial}/{seg}/f*.jpg（12 帧，224×224）
-输出：features/hsemotion_seg/{trial}__{seg}.npz（emb 12×1280, prob 12×8）
-探针：emb_mean(1280) / emb_meanmax(2560) / prob_meanmax(16) × LogReg(C=1) / MLP(256)
-任务：T1/T2/情绪 × fixed/5fold，MLP 3 seeds；结尾 HSEMOTION_DONE
-用法: venv/bin/python extract_probe_hsemotion_v22.py <gpu>
+"""v22: HSEmotion/EmotiEffNet (TIM 2023, AffectNet-pretrained static FER model) feature extraction + probe
+model: enet_b0_8_best_vgaf (EfficientNet-B0, AffectNet 8 classes, local weights at ~/.hsemotion)
+input: features/face_crops_224/{trial}/{seg}/f*.jpg (12 frames, 224x224)
+output: features/hsemotion_seg/{trial}__{seg}.npz (emb 12x1280, prob 12x8)
+probes: emb_mean(1280) / emb_meanmax(2560) / prob_meanmax(16) x LogReg(C=1) / MLP(256)
+tasks: T1/T2/emotion x fixed/5fold, MLP 3 seeds; ends with HSEMOTION_DONE
+usage: venv/bin/python extract_probe_hsemotion_v22.py <gpu>
 """
 
 import os
@@ -24,9 +24,9 @@ from sklearn.metrics import accuracy_score, f1_score
 import warnings
 warnings.filterwarnings('ignore')
 
-# torch 2.15 默认 weights_only=True，HSEmotion 权重为整模型序列化，需关闭；
-# 权重以旧版 timm 序列化，新版 DepthwiseSeparableConv.forward 引用了旧实例没有的
-# conv_s2d 属性，加载后为缺失实例补 None（object.__setattr__ 绕过 nn.Module 逻辑）
+# torch 2.15 defaults to weights_only=True; HSEmotion weights are whole-model pickles, so disable it;
+# weights serialized with old timm; the new DepthwiseSeparableConv.forward references attributes missing on old instances
+# conv_s2d attribute: after loading, fill None for missing instances (object.__setattr__ bypasses nn.Module logic)
 _orig_load = torch.load
 def _patched_load(*a, **k):
     k.setdefault('weights_only', False)
@@ -69,9 +69,9 @@ for r in segs_meta:
                         'name': f"{trial}__{seg}"})
 print('usable:', len(samples), flush=True)
 
-# ---------- 1. 特征提取 ----------
+# ---------- 1. feature extraction ----------
 rec = HSEmotionRecognizer(model_name='enet_b0_8_best_vgaf', device='cuda')
-rec.model = rec.model.half()  # 半精度加速
+rec.model = rec.model.half()  # half precision for speed
 import torchvision.transforms as T
 tf = T.Compose([T.Resize((224, 224)), T.ToTensor(),
                 T.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])])
@@ -88,7 +88,7 @@ with torch.no_grad():
         if (i + 1) % 50 == 0:
             print(f'extract {i+1}/{len(todo)}', flush=True)
 
-# ---------- 2. 组装池化特征 ----------
+# ---------- 2. assemble pooled features ----------
 F = {'emb_mean': [], 'emb_meanmax': [], 'prob_meanmax': []}
 keep = []
 for s in samples:
@@ -106,7 +106,7 @@ for k in F:
     F[k] = np.stack(F[k]).astype(np.float32)
 print('feature shapes:', {k: v.shape for k, v in F.items()}, flush=True)
 
-# ---------- 3. 探针 ----------
+# ---------- 3. probes ----------
 def mlp_probe(Xtr, ytr, Xte, yte, ncls, seed):
     torch.manual_seed(seed); np.random.seed(seed)
     net = torch.nn.Sequential(
@@ -160,8 +160,8 @@ def run_task(tag, labels, num_classes):
                   f'MLP acc={accs[:,1].mean():.3f}±{accs[:,1].std():.3f} F1={f1s[:,1].mean():.3f}±{f1s[:,1].std():.3f}',
                   flush=True)
 
-run_task('T1二分类', [LABEL2[s['code']] for s in samples], 2)
-run_task('T2三分类', [LABEL3[s['code']] for s in samples], 3)
+run_task('T1 binary', [LABEL2[s['code']] for s in samples], 2)
+run_task('T2 3-class', [LABEL3[s['code']] for s in samples], 3)
 emo_cnt = Counter(s['emotion'] for s in samples)
 emos = sorted([e for e, c in emo_cnt.items() if c >= 10])
 if len(emos) >= 2:
@@ -171,6 +171,6 @@ if len(emos) >= 2:
     for k in F:
         F[k] = F[k][idx]
     print('emotion classes:', {e: emo_cnt[e] for e in emos}, flush=True)
-    run_task('情绪识别', [EMAP[s['emotion']] for s in samples], len(emos))
+    run_task('emotion recognition', [EMAP[s['emotion']] for s in samples], len(emos))
 
 print('\nHSEMOTION_DONE', flush=True)

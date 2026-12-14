@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v10b：rPPG 改进版——mediapipe FaceLandmarker 对齐 ROI（额头+双颊）+ POS
-对 17-78 全部 expression 试次流式处理 PNG 帧（不存裁剪图）：
-每 15 帧用 landmarker 重定位，期间沿用框；ROI = 额头上部 + 左右颊。
-输出 features/rppg/rppg_hr_v2.csv、rppg_validation_v2.txt/png
+"""v10b: improved rPPG -- mediapipe FaceLandmarker-aligned ROIs (forehead + both cheeks) + POS
+stream-process PNG frames of all 17-78 expression trials (no cropped images stored):
+re-localize with the landmarker every 15 frames and reuse the box in between; ROI = upper forehead + left/right cheeks.
+outputs features/rppg/rppg_hr_v2.csv, rppg_validation_v2.txt/png
 """
 
 import os
@@ -32,7 +32,7 @@ opts = vision.FaceLandmarkerOptions(
     min_face_detection_confidence=0.5)
 lmk = vision.FaceLandmarker.create_from_options(opts)
 
-# mediapipe 478 点网格中的 ROI 索引：额头(10, 67, 103, 109) 左右颊(50, 205, 280, 425, 430)
+# ROI indices in the mediapipe 478-point mesh: forehead (10, 67, 103, 109), cheeks (50, 205, 280, 425, 430)
 FOREHEAD = [10, 151, 67, 103, 109]
 CHEEK_L = [205, 50, 101, 118]
 CHEEK_R = [425, 430, 280, 330]

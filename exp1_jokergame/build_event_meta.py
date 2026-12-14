@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 事件级 meta 构建（v1 全量标注 401 事件）
-标注事件 ↔ 文件路径（exp1_seg_meta）↔ 冻结划分 对齐。
-输出: /home/lijt/exp1/exp1_event_meta.csv  结尾 EXP1_EVENT_META_DONE
+"""Exp1 event-level meta construction (v1 full annotations, 401 events)
+alignment: annotated events <-> file paths (exp1_seg_meta) <-> frozen splits.
+output: /home/lijt/exp1/exp1_event_meta.csv  ends with EXP1_EVENT_META_DONE
 """
 
 import os
@@ -15,7 +15,7 @@ E1 = EXP1_OUT
 ann = pd.read_csv(f'{E1}/annotations_exp1.csv', encoding='utf-8-sig')
 meta = pd.read_csv(f'{E1}/exp1_seg_meta.csv', encoding='utf-8-sig')
 
-# 文件路径映射: (subject, strategy, modality) -> file_path
+# file path mapping: (subject, strategy, modality) -> file_path
 fp = {(int(r.subject_id), r.strategy_code, r.modality): r.file_path
       for _, r in meta.iterrows()}
 

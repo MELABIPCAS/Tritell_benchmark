@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v40：ASR 内容级声学统计（发言时长/响应延迟/片段时长）能否用于智能识别
-特征源：features/transcripts_v39.csv（v39，whisper large-v3 转写+对齐统计）
-有效维度 3 个：speech_dur（发言时长 s）、onset_latency（响应延迟 s）、duration（片段时长 s）
-  —— speech_rate≈7/speech_dur 与发言时长完全共线（陈述恒为7字），n_pauses 全 0，均剔除。
-E1：内容指标单独（试次级 LogReg 探针），all / voice / both 三个子集，T1/T2 × fixed/5fold
-E2：voice 试次级 WavLM vs WavLM+内容指标（检验声学嵌入之外内容统计的增量）
-E3：all 条件片段级，B1 融合（5路视觉+opensmile） vs B1+内容指标（试次值广播到片段）
-   —— 复刻 v34 run_config 的 per-block StandardScaler + LogReg 协议，与主表可比
-输出：features/stats_preds/v40_*.npz（y, pred, sids, seg_ids）
-结尾 V40_DONE
-用法: venv/bin/python stats_v40.py
+"""v40: whether ASR content-level acoustic statistics (speaking duration / response latency / segment duration) support automatic recognition
+feature source: features/transcripts_v39.csv (v39, whisper large-v3 transcription + alignment statistics)
+3 effective dimensions: speech_dur (speaking duration s), onset_latency (response latency s), duration (segment duration s)
+  -- speech_rate ~ 7/speech_dur is perfectly collinear with speaking duration (the statement is always 7 characters); n_pauses is all 0; both dropped.
+E1: content metrics alone (trial-level LogReg probe), three subsets all / voice / both, T1/T2 x fixed/5fold
+E2: voice trial-level WavLM vs WavLM+content metrics (testing the increment of content statistics beyond acoustic embeddings)
+E3: all-condition segment-level, B1 fusion (5-way visual+opensmile) vs B1+content metrics (trial values broadcast to segments)
+   -- replicates the per-block StandardScaler + LogReg protocol of v34 run_config, comparable to the main table
+output: features/stats_preds/v40_*.npz (y, pred, sids, seg_ids)
+ends with V40_DONE
+usage: venv/bin/python stats_v40.py
 """
 
 import os
@@ -39,9 +39,9 @@ folds_5 = {int(r['subject_id']): int(r['fold'])
            for r in csv.DictReader(open(WORK / 'splits/split_5fold.csv', encoding='utf-8-sig'))}
 K5 = sorted(set(folds_5.values()))
 
-# ---- 试次级内容指标 ----
-# 剔除 3 个被主试指导语污染的 voice 试次（58-ZQ / 61-JQ / 75-ZQ，speech_dur 38–100s，
-# 转写含大段实验指导对话，非被试陈述行为）；阈值 speech_dur≤10s 保留倒计时/假启动等真实行为
+# ---- Trial-level content metrics ----
+# Exclude 3 voice trials contaminated by experimenter instructions (58-ZQ / 61-JQ / 75-ZQ, speech_dur 38-100s,
+# transcriptions containing long stretches of experimenter instruction, not subject statement behavior); threshold speech_dur<=10s keeps genuine behavior such as countdowns/false starts
 trial_feat = {}   # (sid, code, mod) -> 3-dim vector
 n_contam = 0
 with open(FE / 'transcripts_v39.csv', encoding='utf-8-sig') as f:
@@ -63,7 +63,7 @@ with open(FE / 'transcripts_v39.csv', encoding='utf-8-sig') as f:
             ok = False
         if ok:
             trial_feat[(int(r['sid']), r['code'], r['mod'])] = np.array(v, dtype=np.float32)
-print('trial content feats:', len(trial_feat), f'(剔除污染试次 {n_contam})',
+print('trial content feats:', len(trial_feat), f'(excluded contaminated trials {n_contam})',
       {m: sum(1 for k in trial_feat if k[2] == m) for m in ('all', 'voice')}, flush=True)
 
 def proto_folds(g):
@@ -74,7 +74,7 @@ def proto_folds(g):
                      np.array([x in {s2 for s2, f in folds_5.items() if f == k} for x in g])) for k in K5]
 
 def run_blocks(tag, entries, tasks=('T1', 'T2'), save=True):
-    """entries: list of (blocks(list of np.array), code, sid, id_str)；per-block scaler + LogReg（同 v34）"""
+    """entries: list of (blocks(list of np.array), code, sid, id_str); per-block scaler + LogReg (same as v34)"""
     for task in tasks:
         lmap = LABEL2 if task == 'T1' else LABEL3
         y = np.array([lmap[c] for _, c, _, _ in entries])
@@ -102,8 +102,8 @@ def run_blocks(tag, entries, tasks=('T1', 'T2'), save=True):
             if save:
                 np.savez_compressed(OUTP / f'v40_{tag}_{task}_{proto}.npz', y=y, pred=oof, sids=g, seg_ids=ids)
 
-# ================= E1：内容指标单独（试次级） =================
-print('\n===== E1 内容指标单独（试次级） =====', flush=True)
+# ================= E1: content metrics alone (trial-level) =================
+print('\n===== E1 content metrics alone (trial-level) =====', flush=True)
 for mod_tag, mods in [('all', ('all',)), ('voice', ('voice',)), ('both', ('all', 'voice'))]:
     entries = []
     for (sid, code, mod), v in sorted(trial_feat.items()):
@@ -111,8 +111,8 @@ for mod_tag, mods in [('all', ('all',)), ('voice', ('voice',)), ('both', ('all',
             entries.append(([v], code, sid, f'{sid}-{code}-{mod}'))
     run_blocks(f'E1-content-{mod_tag}', entries)
 
-# ================= E2：voice 试次级 WavLM vs WavLM+内容 =================
-print('\n===== E2 voice WavLM vs WavLM+内容 =====', flush=True)
+# ================= E2: voice trial-level WavLM vs WavLM+content =================
+print('\n===== E2 voice WavLM vs WavLM+content =====', flush=True)
 def load_wavlm(p):
     try:
         a = np.nan_to_num(np.load(p), nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
@@ -139,8 +139,8 @@ print('E2 n =', len(e2_base), flush=True)
 run_blocks('E2-wavlm', e2_base)
 run_blocks('E2-wavlm+content', e2_fuse)
 
-# ================= E3：all 片段级 B1 vs B1+内容（广播） =================
-print('\n===== E3 片段级 B1 vs B1+内容（all 条件，复刻 v34 协议） =====', flush=True)
+# ================= E3: all segment-level B1 vs B1+content (broadcast) =================
+print('\n===== E3 segment-level B1 vs B1+content (all condition, replicating v34 protocol) =====', flush=True)
 segs_meta = list(csv.DictReader(open(FE / 'videomae_seg_meta.csv'.replace('videomae_seg_meta.csv', __import__('os').environ.get('SEG_META', 'videomae_seg_meta.csv')), encoding='utf-8-sig')))
 samples = [{'sid': int(r['subject_id']), 'code': r['strategy_code'], 'mod': r['modality'],
             'seg_id': r['seg_id'],
@@ -179,7 +179,7 @@ blocks['opensmile'] = [
     None if seg2row.get(s['seg_id']) is None else
     np.nan_to_num(pd.to_numeric(seg2row[s['seg_id']][os_cols], errors='coerce').values.astype(np.float32))
     for s in samples]
-# 内容块：试次值广播到该试次全部片段（仅 all 条件有转写统计）
+# content block: trial value broadcast to all segments of that trial (transcription stats only exist for the all condition)
 blocks['content'] = [trial_feat.get((s['sid'], s['code'], s['mod'])) if s['mod'] == 'all' else None
                      for s in samples]
 
@@ -198,7 +198,7 @@ def build_entries(bnames, require_content):
         entries.append((vecs, s['code'], s['sid'], s['seg_id']))
     return entries
 
-e3_base = build_entries(B1, require_content=True)          # 内容可用子集上的 B1（公平对照）
+e3_base = build_entries(B1, require_content=True)          # B1 on the content-available subset (fair control)
 e3_fuse = build_entries(B1 + ['content'], require_content=True)
 print('E3 n =', len(e3_base), flush=True)
 run_blocks('E3-B1subset', e3_base)

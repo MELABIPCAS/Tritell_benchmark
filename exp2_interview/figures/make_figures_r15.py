@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""fig_r15：双窗口 T1 增益的重复交叉验证（v45）
-(a) 10 次重复配对连线图（T1）；(b) 50 折差值分布（T1 vs CSvsZQ）；(c) CSvsZQ 配对连线（对照=否决）。
+import os
+"""fig_r15: repeated cross-validation of the dual-window T1 gain (v45)
+(a) paired connecting lines over 10 repeats (T1); (b) distribution of the 50 fold differences (T1 vs CSvsZQ); (c) CSvsZQ paired lines (control = veto).
 """
 import sys
 from pathlib import Path
@@ -12,7 +13,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-WS = Path(r'D:\周星辰老师\21-04-40-637ec2ad')
+WS = Path(os.environ.get('BENCH_WORK', '.'))
 df = pd.read_csv(WS / 'data_checklist/v45_rep_folds.csv', encoding='utf-8-sig')
 
 fig, axes = plt.subplots(1, 3, figsize=(15, 4.6), gridspec_kw={'width_ratios': [1.15, 1, 1.15]})
@@ -30,16 +31,16 @@ def paired_panel(ax, task, title, sig_note):
             markeredgecolor='white', markeredgewidth=1.2)
     ax.scatter(np.zeros(len(rep)), rep['B1'], s=26, c=CB1, alpha=0.75, zorder=3, edgecolors='none')
     ax.scatter(np.ones(len(rep)), rep['B1+stmt2'], s=26, c=CB2, alpha=0.75, zorder=3, edgecolors='none')
-    ax.set_xticks(x); ax.set_xticklabels(['B1\n（5视觉+声学）', 'B1+双窗口\n（+纯陈述声学）'], fontsize=10)
-    ax.set_ylabel('宏 F1（重复均值）', fontsize=10.5)
+    ax.set_xticks(x); ax.set_xticklabels(['B1\n(5-visual+acoustic)', 'B1+dual-window\n(+statement-only acoustics)'], fontsize=10)
+    ax.set_ylabel('macro F1 (repeat means)', fontsize=10.5)
     ax.set_title(title, fontsize=11.5, fontweight='bold')
     ax.text(0.5, 0.025, sig_note, transform=ax.transAxes, ha='center', fontsize=9.5,
             bbox=dict(boxstyle='round,pad=0.3', fc='white', ec='#CCCCCC', alpha=0.95))
     ax.grid(axis='y', alpha=0.25, lw=0.6); ax.set_axisbelow(True)
     ax.set_xlim(-0.35, 1.35)
 
-paired_panel(axes[0], 'T1', '(a) T1 二分类：10/10 重复全部为正', 'Wilcoxon(10重复) p=0.002，r=0.89\n中位增益 +7.6 点，95%CI [+5.3, +8.3]')
-paired_panel(axes[2], 'CSvsZQ', '(c) CSvsZQ 配对：增益被否决', 'Wilcoxon(10重复) p=0.695\n中位 +0.2 点，95%CI [−2.2, +1.2]')
+paired_panel(axes[0], 'T1', '(a) T1 binary: all 10/10 repeats positive', 'Wilcoxon(10 repeats) p=0.002, r=0.89\nmedian gain +7.6 pts, 95%CI [+5.3, +8.3]')
+paired_panel(axes[2], 'CSvsZQ', '(c) CSvsZQ pairing: gain vetoed', 'Wilcoxon(10 repeats) p=0.695\nmedian +0.2 pts, 95%CI [-2.2, +1.2]')
 
 ax = axes[1]
 for i, (task, lab, c) in enumerate([('T1', 'T1', '#55A868'), ('CSvsZQ', 'CSvsZQ', '#8172B3')]):
@@ -51,15 +52,15 @@ for i, (task, lab, c) in enumerate([('T1', 'T1', '#55A868'), ('CSvsZQ', 'CSvsZQ'
         pc.set_facecolor(c); pc.set_alpha(0.4)
     parts['cmedians'].set_color(c)
     rng = np.random.default_rng(3)
-    ax.scatter(rng.normal(i, 0.045, len(diffs)), diffs, s=9, c=c, alpha=0.6, edgecolors='none', label=f'{lab}（50 折）')
+    ax.scatter(rng.normal(i, 0.045, len(diffs)), diffs, s=9, c=c, alpha=0.6, edgecolors='none', label=f'{lab} (50 folds)')
 ax.axhline(0, color='#888888', lw=1.0, ls='--')
 ax.set_xticks([0, 1]); ax.set_xticklabels(['T1', 'CSvsZQ'], fontsize=10)
-ax.set_ylabel('ΔF1（B1+双窗口 − B1）', fontsize=10.5)
-ax.set_title('(b) 折级增益分布（50 折）', fontsize=11.5, fontweight='bold')
+ax.set_ylabel('delta F1 (B1+dual-window - B1)', fontsize=10.5)
+ax.set_title('(b) fold-level gain distribution (50 folds)', fontsize=11.5, fontweight='bold')
 ax.grid(axis='y', alpha=0.25, lw=0.6); ax.set_axisbelow(True)
 
-fig.suptitle('图R15  双窗口声学分支增益的重复交叉验证（10 seeds × 5 folds 配对划分，B1 vs B1+纯陈述声学）\n'
-             'T1 增益跨划分稳定（10/10 为正）→ 可进主表；CSvsZQ 跨划分≈0 → 判定为划分运气',
+fig.suptitle('Fig R15  repeated cross-validation of the dual-window acoustic-branch gain (10 seeds x 5 folds paired splits, B1 vs B1+statement-only acoustics)\n'
+             'T1 gain is stable across splits (10/10 positive) -> can enter the main table; CSvsZQ across splits ~0 -> judged as split luck',
              fontsize=12.5, fontweight='bold')
 fig.tight_layout(rect=[0, 0, 1, 0.88])
 fig.savefig(WS / 'figures' / 'fig_r15_dual_window.png', dpi=300, bbox_inches='tight')

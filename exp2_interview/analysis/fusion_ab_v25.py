@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v25：A/B 两组融合实验（片段级，n≤549）
-A 组 视觉多表征融合（单模态多先验）：
-  A0 单体参考: marlin(768) / maedfer(512) / maedfer_dfew(512) / hsem_emb(1280)
+"""v25: A/B two-group fusion experiments (segment-level, n<=549)
+Group A visual multi-representation fusion (single modality, multiple priors):
+  A0 single-feature reference: marlin(768) / maedfer(512) / maedfer_dfew(512) / hsem_emb(1280)
   A1: marlin+maedfer+hsem_emb
   A2: A1+maedfer_dfew
   A3: A2+AU(mean+max, 40)
-B 组 跨模态融合（在 A3 视觉块基础上）：
+Group B cross-modal fusion (on top of the A3 visual block):
   B1: +opensmile(88)   B2: +physio(~20)   B3: +opensmile+physio
-  参考: opensmile / physio 单独
-每个特征块在训练集上 z-score 标准化后拼接；LogReg(C=1) + MLP(256, 3 seeds)
-任务：T1/T2/情绪 × fixed/5fold；结尾 FUSION_AB_DONE
-用法: venv/bin/python fusion_ab_v25.py <gpu>
+  reference: opensmile / physio alone
+each feature block z-score standardized on the training set then concatenated; LogReg(C=1) + MLP(256, 3 seeds)
+tasks: T1/T2/emotion x fixed/5fold; ends with FUSION_AB_DONE
+usage: venv/bin/python fusion_ab_v25.py <gpu>
 """
 
 import os
@@ -53,7 +53,7 @@ for r in segs_meta:
 print('meta:', len(samples), flush=True)
 
 def load_block(name, loader):
-    # 返回与 samples 等长的列表，缺失为 None，保证跨块索引对齐
+    # return a list as long as samples, None for missing, keeping cross-block index alignment
     return [loader(s) for s in samples]
 
 def npy_loader(d, key=None, pool=None):
@@ -78,7 +78,7 @@ blocks['maedfer_dfew'] = load_block('maedfer_dfew', npy_loader(FE / 'maedfer_dfe
 blocks['hsem_emb'] = load_block('hsem_emb', npy_loader(FE / 'hsemotion_seg', key='emb', pool='mean'))
 blocks['AU'] = load_block('AU', npy_loader(FE / 'face_v15_seg_frames', key='aus', pool='meanmax'))
 
-# csv 块
+# csv block
 def csv_block(path, drop_cols):
     df = pd.read_csv(path)
     seg2row = {}
@@ -111,9 +111,9 @@ GROUPS = {
     'A2-A1+maedfer_dfew': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew'],
     'A3-A2+AU': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU'],
     'B0-opensmile': ['opensmile'], 'B0-physio': ['physio'],
-    'B1-A3+声学': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile'],
-    'B2-A3+生理': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'physio'],
-    'B3-A3+声学+生理': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile', 'physio'],
+    'B1-A3+acoustic': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile'],
+    'B2-A3+physio': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'physio'],
+    'B3-A3+acoustic+physio': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile', 'physio'],
 }
 
 def mlp_probe(Xtr, ytr, Xte, yte, ncls, seed):
@@ -158,7 +158,7 @@ def run_group(gname, bnames, tag, labels, num_classes, idx_map):
             tr = np.array([x in tr_s for x in g]); te = np.array([x in te_s for x in g])
             if tr.sum() == 0 or te.sum() == 0:
                 continue
-            # 每块在训练集上标准化后拼接
+            # standardize each block on the training set before concatenation
             Xtr_parts, Xte_parts = [], []
             for b in bnames:
                 Bm = np.stack([blocks[b][i] for i in idxs]).astype(np.float32)
@@ -181,9 +181,9 @@ def run_group(gname, bnames, tag, labels, num_classes, idx_map):
 def run_all_tasks(idx_map_builder):
     for gname, bnames in GROUPS.items():
         y2 = [LABEL2[s['code']] for s in samples]
-        run_group(gname, bnames, 'T1二分类', y2, 2, idx_map_builder(None))
+        run_group(gname, bnames, 'T1 binary', y2, 2, idx_map_builder(None))
         y3 = [LABEL3[s['code']] for s in samples]
-        run_group(gname, bnames, 'T2三分类', y3, 3, idx_map_builder(None))
+        run_group(gname, bnames, 'T2 3-class', y3, 3, idx_map_builder(None))
 
 all_idx = lambda _ : {i for i in range(len(samples))}
 run_all_tasks(all_idx)
@@ -196,6 +196,6 @@ if len(emos) >= 2:
     print('emotion classes:', {e: emo_cnt[e] for e in emos}, flush=True)
     for gname, bnames in GROUPS.items():
         ye = [EMAP.get(s['emotion'], -1) for s in samples]
-        run_group(gname, bnames, '情绪识别', ye, len(emos), emo_set)
+        run_group(gname, bnames, 'emotion recognition', ye, len(emos), emo_set)
 
 print('\nFUSION_AB_DONE', flush=True)

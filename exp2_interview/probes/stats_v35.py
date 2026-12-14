@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v35：IJCV 执行清单配套缓存特征探针实验
-Part A（清单8）：同样本视觉消融 —— 同一批"有声有生理"样本上比较
-   face(MARLIN)/audio/AV/AVP/VideoMAE-full/VideoMAE-mask(遮脸背景)/HSEmotion单帧/HSEmotion均值
-Part B（清单9）：混淆基线 —— 片段时长 alone / 片段序号 alone / 时长+序号
-Part C（清单12）：生理锚定增量 —— AV / AVP真实 / AVP置换(5seed) / AVP均值占位 / P单独
-Part D（清单11）：真正跨批次 —— 主批次(17-78)训练 → 1-16 先导批次测试（语音 WavLM / 面孔 MARLIN / py-feat v2）
-输出：features/stats_preds/v35_{tag}_{task}_{proto}.npz（y, pred, sids, seg_ids）
-结尾 V35_DONE
-用法: venv/bin/python stats_v35.py
+"""v35: cached-feature probe experiments from the IJCV execution checklist
+Part A (checklist 8): same-sample visual ablation -- compared on the same set of "audio+physio" samples
+   face(MARLIN)/audio/AV/AVP/VideoMAE-full/VideoMAE-mask(face-masked background)/HSEmotion-single-frame/HSEmotion-mean
+Part B (checklist 9): confound baselines -- segment duration alone / segment index alone / duration+index
+Part C (checklist 12): physio-anchoring increment -- AV / AVP-real / AVP-permuted (5 seeds) / AVP-mean-placeholder / P alone
+Part D (checklist 11): true cross-batch -- train on the main batch (17-78) -> test on the 1-16 pilot batch (speech WavLM / face MARLIN / py-feat v2)
+output: features/stats_preds/v35_{tag}_{task}_{proto}.npz (y, pred, sids, seg_ids)
+ends with V35_DONE
+usage: venv/bin/python stats_v35.py
 """
 
 import os
@@ -109,7 +109,7 @@ def proto_folds(g):
                      np.array([x in {s2 for s2, f in folds_5.items() if f == k} for x in g])) for k in K5]
 
 def run(tag, feat_fn, tasks=('T1', 'T2'), subset=None, save=True):
-    """feat_fn: sample dict -> vector or None；subset: 额外过滤函数"""
+    """feat_fn: sample dict -> vector or None; subset: extra filter function"""
     for task in tasks:
         lmap = LABEL2 if task == 'T1' else LABEL3
         X, y, g, ids = [], [], [], []
@@ -147,7 +147,7 @@ def fuse(*ks):
         return np.concatenate(parts)
     return fn
 
-print('\n===== Part A 同样本视觉消融 =====', flush=True)
+print('\n===== Part A same-sample visual ablation =====', flush=True)
 voiced = lambda s: s['audio'] is not None
 for tag, fn in [('A1-face', fuse('marlin')), ('A2-audio', fuse('audio')), ('A3-AV', fuse('marlin', 'audio')),
                 ('A4-AVP', fuse('marlin', 'audio', 'physio')),
@@ -155,21 +155,21 @@ for tag, fn in [('A1-face', fuse('marlin')), ('A2-audio', fuse('audio')), ('A3-A
                 ('A7-hsemFrame1', fuse('hsem1')), ('A8-hsemMean', fuse('hsemM'))]:
     run(tag, fn, subset=lambda s: all(s[k] is not None for k in ('marlin', 'audio', 'physio', 'vm', 'vm_mask', 'hsem1')))
 
-print('\n===== Part B 混淆基线 =====', flush=True)
+print('\n===== Part B confound baselines =====', flush=True)
 run('B1-duration', lambda s: np.array([s['dur']], dtype=np.float32))
 run('B2-segidx', lambda s: np.array([s['seg_idx']], dtype=np.float32))
 run('B3-dur+idx', lambda s: np.array([s['dur'], s['seg_idx']], dtype=np.float32))
 
-print('\n===== Part C 生理锚定对照 =====', flush=True)
+print('\n===== Part C physio-anchoring controls =====', flush=True)
 common = lambda s: all(s[k] is not None for k in ('marlin', 'audio', 'physio'))
 run('C1-AV', fuse('marlin', 'audio'), subset=common)
 run('C2-AVP-real', fuse('marlin', 'audio', 'physio'), subset=common)
 run('C5-P-only', fuse('physio'), subset=common)
-# 置换与均值占位（在共同子集上手工实现）
+# permutation and mean placeholder (implemented manually on the common subset)
 idxs = [i for i, s in enumerate(samples) if common(s)]
 Xav = {i: np.concatenate([samples[i]['marlin'], samples[i]['audio']]) for i in idxs}
 Pmat = np.stack([samples[i]['physio'] for i in idxs])
-# 置换（5 个种子）与均值占位对照，直接在共同子集索引上实现：
+# permutations (5 seeds) and mean-placeholder controls, implemented directly on the common-subset indices:
 def run_perm(tag, perm_map, tasks=('T1', 'T2')):
     for task in tasks:
         lmap = LABEL2 if task == 'T1' else LABEL3
@@ -195,15 +195,15 @@ for seed in range(5):
     r = np.random.default_rng(seed)
     perm = r.permutation(len(idxs))
     run_perm(f'C3-AVP-perm{seed}', {idxs[i]: Pmat[perm[i]] for i in range(len(idxs))})
-# 均值占位：所有样本生理向量 = 全体均值（维度不变、信息为零，控制"额外输入维度"效应）
+# mean placeholder: every sample's physio vector = the global mean (dimension unchanged, zero information; controls the "extra input dimension" effect)
 run_perm('C4-AVP-meanpad', {i: Pmat.mean(0) for i in idxs})
 
-print('\n===== Part D 跨批次：17-78 训练 -> 1-16 测试 =====', flush=True)
+print('\n===== Part D cross-batch: train 17-78 -> test 1-16 =====', flush=True)
 def load_wavlm(p):
     a = load(p)
     return None if a is None else (a.mean(axis=0) if a.ndim > 1 else a).astype(np.float32)
 
-# 1-16 试次级特征
+# 1-16 trial-level features
 pilot = {}
 for npy in (FE / 'wavlm/standalone/1-16').rglob('*.npy'):
     m = re.match(r'(\d+)-(CS|JQ|ZQ)-voice$', npy.stem)
@@ -219,7 +219,7 @@ for npy in sorted((FE / 'face_1_16_v2').glob('*.npy')):
         pilot.setdefault((int(m.group(1)), m.group(2), 'expression'), {})['pyfeat'] = load(npy)
 print('pilot trials:', len(pilot), {k: sum(1 for v in pilot.values() if k in v) for k in ('wavlm', 'marlin', 'pyfeat')}, flush=True)
 
-# 主批次试次级：WavLM voice / MARLIN expression 均值 / py-feat expression 均值
+# main batch trial-level: WavLM voice / MARLIN expression mean / py-feat expression mean
 main_voice = {}
 for npy in (FE / 'wavlm/standalone/17-78').rglob('*.npy'):
     m = re.match(r'(\d+)-(CS|JQ|ZQ)-voice$', npy.stem)

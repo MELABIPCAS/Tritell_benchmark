@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""extract_116_hsemotion_v62.py：1-16 批次片段级 HSEmotion 特征（仅提取，无探针）
-模型/预处理照抄 v22：enet_b0_8_best_vgaf，半精度，ImageNet 归一化
-输入: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg（12 帧 224×224）
-输出: features/hsemotion_seg/{trial}__seg{N}.npz（emb (12,1280), prob (12,8)，与 17-78 同构）
-用法: /home/lijt/deception_work/venv/bin/python extract_116_hsemotion_v62.py <gpu>
+"""extract_116_hsemotion_v62.py: batch 1-16 segment-level HSEmotion features (extraction only, no probe)
+model/preprocessing copied from v22: enet_b0_8_best_vgaf, half precision, ImageNet normalization
+input: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg (12 frames 224x224)
+output: features/hsemotion_seg/{trial}__seg{N}.npz (emb (12,1280), prob (12,8), isomorphic to 17-78)
+usage: /home/lijt/deception_work/venv/bin/python extract_116_hsemotion_v62.py <gpu>
 """
 
 import os
@@ -19,7 +19,7 @@ from PIL import Image
 import warnings
 warnings.filterwarnings('ignore')
 
-# torch 2.15 weights_only + 旧 timm 序列化兼容补丁（照抄 v22）
+# torch 2.15 weights_only + old timm serialization compatibility patch (copied from v22)
 _orig_load = torch.load
 def _patched_load(*a, **k):
     k.setdefault('weights_only', False)

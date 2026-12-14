@@ -1,29 +1,29 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""标注者一致性分析：双人标注的编号区间上比较情绪类别一致率与 AU 集合 Jaccard。"""
+"""Annotator agreement analysis: compare emotion-category agreement and AU-set Jaccard over the doubly-annotated id range."""
 import csv, re
 from collections import defaultdict
 
 rows = list(csv.DictReader(open('annotations_unified.csv', encoding='utf-8-sig')))
 
-# 只用单人标注者 sheet（排除"合并"及去重产生的联合名）
-annotators = ['6-25刘', '6-25美', '26-40梦', '36-45曹', '26-35、41-45蔡']
-rows = [r for r in rows if r['source_file'] == '实验一40人' and r['annotator_sheet'] in annotators]
+# use only single-annotator sheets (exclude "merged" and joint names produced by deduplication)
+annotators = ['6-25 Liu', '6-25 Mei', '26-40 Meng', '36-45 Cao', '26-35,41-45 Cai']
+rows = [r for r in rows if r['source_file'] == 'exp1_40subjects' and r['annotator_sheet'] in annotators]
 
 def au_set(s):
     return set(re.findall(r'\d+', s or ''))
 
 groups = defaultdict(dict)
 for r in rows:
-    if int(r['subject_id']) < 6:  # 排除被试1的示例行
+    if int(r['subject_id']) < 6:  # exclude the example row of subject 1
         continue
     key = (r['subject_id'], r['strategy'], r['modality'])
     groups[key].setdefault(r['annotator_sheet'], []).append(r)
 
-pairs = [('6-25刘', '6-25美'), ('26-40梦', '26-35、41-45蔡'),
-         ('26-40梦', '36-45曹'), ('36-45曹', '26-35、41-45蔡')]
+pairs = [('6-25 Liu', '6-25 Mei'), ('26-40 Meng', '26-35,41-45 Cai'),
+         ('26-40 Meng', '36-45 Cao'), ('36-45 Cao', '26-35,41-45 Cai')]
 
-print(f"{'标注者对':<26}{'共同组数':>7}{'片段数一致':>9}{'情绪一致率':>12}{'AU Jaccard':>12}")
+print(f"{'annotator pair':<26}{'shared groups':>7}{'seg-count match':>9}{'emotion agree':>12}{'AU Jaccard':>12}")
 for a, b in pairs:
     n_groups = n_match = n_emo = n_emo_hit = 0
     jacs = []

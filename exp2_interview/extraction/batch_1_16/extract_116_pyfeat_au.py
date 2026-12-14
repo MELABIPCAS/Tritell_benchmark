@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""extract_116_face_v15_v62.py：1-16 批次片段级 py-feat 逐帧 AU/表情
-输入: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg（12 帧 224×224）
-输出: features/face_v15_seg_frames/{trial}__seg{N}.npz（aus (12,20), emos (12,7)，
-      与 17-78 键/形状一致；np.savez 非压缩，同 v15c）
-用法: /home/lijt/deception_work/venv_face/bin/python extract_116_face_v15_v62.py <gpu>
+"""extract_116_face_v15_v62.py: batch 1-16 segment-level py-feat per-frame AU/expression
+input: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg (12 frames 224x224)
+output: features/face_v15_seg_frames/{trial}__seg{N}.npz (aus (12,20), emos (12,7),
+      keys/shapes consistent with 17-78; np.savez uncompressed, same as v15c)
+usage: /home/lijt/deception_work/venv_face/bin/python extract_116_face_v15_v62.py <gpu>
 """
 
 import os
@@ -18,7 +18,7 @@ os.environ['CUDA_VISIBLE_DEVICES'] = sys.argv[1] if len(sys.argv) > 1 else '3'
 from pathlib import Path
 import numpy as np
 try:
-    from feat import Detectorv2 as _Det  # 与 17-78 v15c 完全一致
+    from feat import Detectorv2 as _Det  # exactly the same as 17-78 v15c
 except ImportError:
     from feat import Detector as _Det
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 阶段三：T1/T2/CvsZ/ZvsJ 检测任务探针（与实验二同口径）
-特征: ① VideoMAE-CLS（360 样本全模态） ② OpenFace-AU（240 动态样本）
-模态分层: static / dyn_silent / dyn_speech / pooled（合并）
-协议: fixed（28/6/6）+ 5fold（5×8 人），被试级，logreg 探针
-输出: /home/lijt/exp1/stats_preds/exp1_{cfg}_{task}_{proto}.npz（y,pred,sids,seg_ids 同 v62 schema）
-结尾 EXP1_STATS_DONE
+"""Exp1 stage 3: probes for T1/T2/CvsZ/ZvsJ detection tasks (same protocol as Exp2)
+features: (1) VideoMAE-CLS (360 samples, all modalities)  (2) OpenFace-AU (240 dynamic samples)
+stratified by modality: static / dyn_silent / dyn_speech / pooled (merged)
+protocol: fixed (28/6/6) + 5fold (5x8 subjects), subject-level, logreg probes
+output: /home/lijt/exp1/stats_preds/exp1_{cfg}_{task}_{proto}.npz (y,pred,sids,seg_ids, same schema as v62)
+ends with EXP1_STATS_DONE
 """
 
 import os
@@ -28,7 +28,7 @@ meta['name'] = meta['subject_id'].astype(str) + '-' + meta['strategy_code'] + '-
 fixed = {int(r['subject_id']): r['split'] for r in csv.DictReader(open(E1 / 'split_exp1_fixed.csv', encoding='utf-8-sig'))}
 folds = {int(r['subject_id']): int(r['fold']) for r in csv.DictReader(open(E1 / 'split_exp1_5fold.csv', encoding='utf-8-sig'))}
 
-# ---------- 特征装配 ----------
+# ---------- Feature assembly ----------
 def load_videomae(df):
     X, keep = [], []
     for _, r in df.iterrows():
@@ -64,7 +64,7 @@ def load_videomae_large(df):
 
 FEATURES = {'videomae': load_videomae, 'openface-au': load_openface, 'videomae-large': load_videomae_large}
 
-LABEL3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}          # 与实验二 T2 类序一致
+LABEL3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}          # class order consistent with Exp2 T2
 PAIRS = {'CvsZ': ('CS', 'ZQ'), 'ZvsJ': ('ZQ', 'JQ')}
 
 def task_labels(df, task):
@@ -105,7 +105,7 @@ for cfg_name, loader in FEATURES.items():
                     tr = np.array([fixed[s] == 'train' for s in sids])
                     va = np.array([fixed[s] == 'val' for s in sids])
                     te = np.array([fixed[s] == 'test' for s in sids])
-                    trf = tr | va  # 探针无早停，train+val 合并
+                    trf = tr | va  # no early stopping for probes; merge train+val
                     splits_iter = [('fixed', trf, te)]
                 else:
                     splits_iter = [(f'fold{k}', np.array([folds[s] != k for s in sids]),

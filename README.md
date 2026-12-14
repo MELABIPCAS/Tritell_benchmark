@@ -1,174 +1,195 @@
-# deception-benchmark
+# TriTell: A Multimodal Benchmark for Deception Detection Across Three Communication Strategies
 
-多模态欺骗与策略识别基准代码库（中文三策略欺骗数据集 + 复旦 Joker Game 实验一）。
-本仓库公开全部 benchmark 代码与参考结果，供复现论文实验。原始数据（人脸视频 / 音频 / 腕带生理）涉及隐私与伦理审批，**不随仓库发布**，获取方式见下文「数据获取」。
+Official code and reference results for the TriTell benchmark.
+Raw data (face videos / audio / wrist-worn physiological recordings) are **not** included for privacy and ethics reasons — see [Data access](#6-data-access).
 
----
+## 1. Two datasets (important: they do NOT overlap)
 
-## 1. 两个数据集（重要：互不重叠）
-
-| | 实验二（访谈，主数据集） | 实验一（Joker Game） |
+| | Exp2 (interview, primary) | Exp1 (Joker Game) |
 |---|---|---|
-| 采集年份 | 2025 | 2021 |
-| 被试 | 76 人（编号 2-78，分两批存储：17-78 共 61 人 + 1-16 布局共 15 人） | 40 人（编号 6-45，复旦） |
-| 样本 | 466 段有效（标注 497 事件） | 401 事件（v1 全量标注） |
-| 模态 | 视频 30fps + 音频 16kHz + 腕带生理（仅 17-78） | 视频（**原始即无音轨**） |
-| 条件 | all（动态说话）/ expression（动态不说话）/ voice（纯语音）/ JX（静息基线） | 静态 / 动态不说话 / 动态说话 |
-| 策略 | CS（诚实）/ ZQ / JQ | 同策略体系，独立标注 |
+| Collected | 2025 | 2021 (Fudan) |
+| Subjects | 76 (ids 2-78; two storage layouts: 17-78 = 61 subjects, 1-16 layout = 15 subjects) | 40 (ids 6-45) |
+| Samples | 466 valid segments (497 annotated events) | 401 events (v1 full annotations) |
+| Modalities | video 30fps + audio 16kHz + wristband physio (17-78 only) | video (**originally silent, no audio track**) |
+| Conditions | all (dynamic speaking) / expression (dynamic silent) / voice (audio only) / JX (rest baseline) | static / dyn_silent / dyn_speech |
+| Strategies | CS=HTT (honest truth-telling) / ZQ=DTT (deceptive truth-telling) / JQ=FBD (falsehood-based deception) | same strategy scheme, independently annotated |
 
-> **v62 弃用声明**：`实验一40人.xlsx`（2021 复旦 Joker Game）与实验二**同编号不同人**。
-> v62 起不再用实验一标注切分实验二视频；凡旧文档/旧结果把两个数据集混用者一律作废
-> （详见 `docs/protocol.md` 与《实验总览表》沿革）。
+> **v62 deprecation notice**: `exp1_40subjects.xlsx` (2021 Fudan Joker Game) and Exp2 share
+> subject-id ranges but **are different people**. Since v62, Exp1 annotations are no longer
+> used to segment Exp2 videos; every earlier document/result that mixed the two datasets is
+> void (see `docs/protocol.md`).
 
-任务定义：
+Tasks (strategy labels encode the sender's assigned goal, not the receiver's choice):
 
-- **T1** 二分类：诚实（CS）vs 欺骗（ZQ+JQ）
-- **T2** 三分类：CS / ZQ / JQ 三策略
-- **CSvsZQ、ZQvsJQ**：配对二分类
-- **情绪三分类**：中性 / 高兴 / 厌恶（辅助任务）
+- **T1** binary intent: HTT vs (DTT + FBD), i.e. honest vs deceptive (CS vs ZQ+JQ)
+- **T2** three strategies: HTT / DTT / FBD (CS / ZQ / JQ)
+- **CSvsZQ** = HTT vs DTT — both statements are true; the contrast isolates misleading intent
+- **ZQvsJQ** = DTT vs FBD — both are misleading; the contrast isolates statement veracity
+- **Emotion** 3-class: neutral / happy / disgust (auxiliary task)
 
-划分协议：`fixed`（固定被试划分）、`5fold`（被试级 5 折）、`LOSO`（留一被试）、
-`repcv 10×5`（重复交叉验证）。划分文件见 `results/exp2_interview/split_*.csv`。
+Observation windows used across the pipeline:
 
-## 2. 主要结果速览（宏 F1，被试级 5-fold，v62 口径）
+- **Trial window**: full recording, including pre-/post-statement context (trial-level features)
+- **Facial-event window**: manually annotated event onset/offset (segment-level features)
+- **Target-statement window**: word-aligned speech; 50-ms padding at each end
+  (statement-window acoustics, `extract_opensmile_statement.py` / `cut_statement.py`)
 
-实验二（2-78 整合，冻结特征 + LogReg/浅层探针）：
+Split protocols: `fixed` (frozen subject split), `5fold` (subject-level 5-fold — main-table default),
+`LOSO` (leave-one-subject-out), `repcv 10x5` (repeated cross-validation).
+Split files: `results/exp2_interview/split_*.csv`.
 
-| 配置 | T1 | T2 | CSvsZQ | ZQvsJQ |
-|---|---|---|---|---|
-| S0 MAE-DFER-DFEW（单特征最优） | 见 `results/exp2_interview/v62_model_metrics.csv` | | | |
-| A2 四路视觉 | .600（ZQvsJQ） | | | |
-| B1 A3+声学 | **.548（T1 全表最优）** | | | |
-| B3 A3+声学+生理 | | | **.635（fixed .791）** | |
+## 2. Key results at a glance (macro F1, subject-level 5-fold, v62 protocol)
 
-- repcv 10×5 终值（`results/exp2_interview/repcv_final_10x5.csv`）：B3 CSvsZQ **.618±.059** 居首。
-- FiLMseg（n=366，v62f 口径）：T1 5-fold .556（`probes/train_aligned_film_v16.py`）。
-- Qwen3-Omni 零样本：音频条件 test 二分类 .554 最佳；视频条件 .292。
-- 适配方法（GenLie / PECL / AFFAKT）：GenLie 坍缩（balAcc≈0.5）、PECL 仅 T1 持平、AFFAKT 全任务落后。
-- 端到端微表情六方法（v48）：均不优于冻结特征 + 浅探针；HTNet ZQvsJQ fixed **.569**（旧值 .577/.687 作废）。
+Exp2 (subjects 2-78 combined, frozen features + LogReg / shallow probes):
 
-实验一（401 事件 / 40 人，`results/exp1_jokergame/`）：
+- Main-table best: **B1 (A3+acoustic), T1 .548**; CSvsZQ **B3 .635** (fixed .791);
+  repcv B3 CSvsZQ **.618+/-.059** (`results/exp2_interview/repcv_final_10x5.csv`).
+- FiLMseg (n=366, v62f protocol): T1 5-fold .556 (`probes/train_aligned_film_v16.py`).
+- Qwen3-Omni zero-shot: best in the audio condition (test binary .554); video-only .292.
+- Adapted methods (GenLie / PECL / AFFAKT): GenLie collapses (balAcc~0.5), PECL only ties on T1,
+  AFFAKT lags on all tasks — none beats frozen features + shallow probes.
+- End-to-end micro-expression methods (v48, six methods): none beats frozen features + probes;
+  HTNet ZQvsJQ fixed **.569** (old values .577/.687 are void).
+- T2 (3-strategy) is the hardest task: .38-.40 across configs.
 
-- 主表 88 行：`exp1_main_table_v1ann.csv`；**VideoMAE-large 融合 ZvsJ 5-fold .7414** 为实验一纪录。
-- 双向迁移（实验一 ↔ 实验二）：T1 .4961 / .4104，T2 .3162 / .1835（`exp1_transfer_results.csv`）。
-- 事件级辅助任务（`exp1_aux_tasks.csv`）：效价 .539、情绪 .534、AU Top8 micro .652。
+Exp1 (401 events / 40 subjects, `results/exp1_jokergame/`):
 
-> 数值口径与作废历史以 `docs/protocol.md` 为准；论文写作请以 `results/` 下 CSV 为唯一数据源。
+- Main table (88 rows): `exp1_main_table_v1ann.csv`;
+  **VideoMAE-large fusion, ZvsJ 5-fold .7414** is the Exp1 record.
+- Bidirectional transfer (Exp1 <-> Exp2): T1 .4961 / .4104, T2 .3162 / .1835 (`exp1_transfer_results.csv`).
+- Event-level auxiliary tasks (`exp1_aux_tasks.csv`): valence .539, emotion .534, AU Top8 micro .652.
 
-## 3. 仓库结构
+> Use the CSVs under `results/` as the single source of truth for paper numbers;
+> the protocol/void-history is documented in `docs/protocol.md`.
+
+## 3. Repository layout
 
 ```
 deception-benchmark/
 ├── README.md  LICENSE  requirements.txt
 ├── docs/
-│   ├── protocol.md        # 实验协议、命名、口径与作废声明
-│   └── datacard.md        # 实验二数据卡（v62 终版）
-├── exp2_interview/        # 实验二（访谈）全流程
+│   ├── protocol.md        # experimental protocol, naming, and deprecation list
+│   └── datacard.md        # Exp2 data card (v62 final)
+├── exp2_interview/        # Exp2 (interview) full pipeline
 │   ├── build_sample_index.py  clean_annotations.py
-│   ├── extraction/        # 冻结特征提取（VideoMAE/MARLIN/HSEmotion/MAE-DFER/AU/openSMILE/rPPG…）
-│   │   └── batch_1_16/    # 1-16 布局的同款提取（v62 对齐口径）
-│   ├── probes/            # 浅探针主表 / FiLM / 融合 / AU / 情绪 / stats
-│   ├── repcv/             # 10×5 重复交叉验证
+│   ├── extraction/        # frozen feature extraction (VideoMAE/MARLIN/HSEmotion/MAE-DFER/AU/openSMILE/rPPG...)
+│   │   └── batch_1_16/    # same extraction for the 1-16 layout (v62-aligned)
+│   ├── probes/            # shallow probes: main table / FiLM / fusion / AU / emotion / stats
+│   ├── repcv/             # 10x5 repeated cross-validation
 │   ├── adapted_methods/   # GenLie / PECL / AFFAKT
-│   ├── end2end_microexpr/ # 端到端微表情六方法（含 reference_impls 参考实现）
-│   ├── qwen/              # Qwen3-Omni 零样本 / LoRA SFT
-│   ├── analysis/          # 跨布局对照、宏微表情、t-SNE、情绪-欺骗耦合等
-│   └── figures/           # 论文图数据生成
-├── exp1_jokergame/        # 实验一（Joker Game）全流程
+│   ├── end2end_microexpr/ # six end-to-end micro-expression methods (with reference_impls/)
+│   ├── qwen/              # Qwen3-Omni zero-shot / LoRA SFT
+│   ├── analysis/          # cross-layout controls, micro/macro expressions, t-SNE, emotion-deception coupling...
+│   └── figures/           # paper figure data generation
+├── exp1_jokergame/        # Exp1 (Joker Game) full pipeline
 │   ├── build_stage1.py  build_event_meta.py
 │   ├── extraction/        # VideoMAE(base/large)/HSEmotion/OpenFace AU
-│   ├── probes/            # 主表、融合、辅助任务（效价/情绪/AU）
-│   ├── transfer/          # 实验一 ↔ 实验二 双向迁移
-│   └── analysis/          # AU·情绪·效价描述分析、Qwen 零样本
-└── results/               # 参考结果 CSV（复现对齐用，见各文件头注释）
+│   ├── probes/            # main table, fusion, auxiliary tasks (valence/emotion/AU)
+│   ├── transfer/          # Exp1 <-> Exp2 bidirectional transfer
+│   └── analysis/          # AU/emotion/valence descriptive analysis, Qwen zero-shot
+└── results/               # reference result CSVs (for reproduction alignment)
 ```
 
-## 4. 环境
+## 4. Environment
 
-- Python ≥ 3.10，CUDA ≥ 12（特征提取与端到端训练需 GPU；探针可 CPU）。
+- Python >= 3.10, CUDA >= 12 (GPU required for feature extraction and end-to-end training; probes run on CPU).
 - `pip install -r requirements.txt`
-- 两个例外（需源码安装，详见各自上游 README）：
-  - **py-feat**（AU 检测）：`pip install py-feat`
-  - **MARLIN**（人脸自监督表征）：clone [ControlNet/MARLIN](https://github.com/ControlNet/MARLIN) 按上游安装，权重放入 `$HF_CACHE`。
-- HuggingFace 模型缓存：代码默认 `HF_HUB_OFFLINE=1` + 本地缓存；国内网络可设
-  `HF_ENDPOINT=https://hf-mirror.com` 预下载。
+- Two exceptions (install from source, see their upstream READMEs):
+  - **py-feat** (AU detection): `pip install py-feat`
+  - **MARLIN** (face self-supervised representation): clone
+    [ControlNet/MARLIN](https://github.com/ControlNet/MARLIN), place weights under `$HF_CACHE`.
+- HuggingFace cache: the code defaults to `HF_HUB_OFFLINE=1` with a local cache; if huggingface.co
+  is unreachable, set `HF_ENDPOINT=https://hf-mirror.com` to pre-download.
 
-### 路径配置（环境变量，均有默认值，按本机覆盖即可）
+### Path configuration (environment variables; defaults point to the original server)
 
-| 变量 | 默认值（原始服务器） | 含义 |
+| Variable | Default (original server) | Meaning |
 |---|---|---|
-| `DECEPTION_WORK` | `/mnt/disk3/deception_work` | 实验二工作目录（features/splits/models） |
-| `DECEPTION_HOME` | `/home/lijt/deception_work` | venv 与杂项 |
-| `RAW_VIDEOS` | `/mnt/disk3/compressed_videos_raw` | 实验二原始视频（17-78 与 1-16 两种布局） |
-| `EXP1_OUT` | `/home/lijt/exp1` | 实验一工作目录 |
-| `EXP1_DATA` | `/mnt/disk3/experiment_40subjects_faces` | 实验一原始数据 |
-| `HF_CACHE` | `/home/lijt/hf_cache` | HF 模型缓存 |
+| `DECEPTION_WORK` | `/mnt/disk3/deception_work` | Exp2 working directory (features/splits/models) |
+| `DECEPTION_HOME` | `/home/lijt/deception_work` | venv and misc |
+| `RAW_VIDEOS` | `/mnt/disk3/compressed_videos_raw` | Exp2 raw videos (17-78 and 1-16 layouts) |
+| `EXP1_OUT` | `/home/lijt/exp1` | Exp1 working directory |
+| `EXP1_DATA` | `/mnt/disk3/experiment_40subjects_faces` | Exp1 raw data |
+| `HF_CACHE` | `/home/lijt/hf_cache` | HuggingFace model cache |
+| `BENCH_WORK` | `.` | workspace used by figure scripts |
+| `BENCH_FIGS` | `figures` | figure output directory |
 
-Shell 脚本里对应 `${VAR:-default}` 写法。
+Shell scripts use the `${VAR:-default}` form.
 
-## 5. 复现路径（各模块详见子目录 README）
+## 5. Reproduction (see module READMEs for details)
 
-实验二主表（最小链路）：
+Exp2 main table (minimal path):
 
 ```bash
-# 0) 数据准备（需原始视频与标注，见「数据获取」）
+# 0) data preparation (requires raw videos + annotations, see Data access)
 python exp2_interview/build_sample_index.py
 python exp2_interview/clean_annotations.py
 
-# 1) 冻结特征提取（GPU，可按卡并行；各脚本用法见文件头 docstring）
-bash exp2_interview/extraction/extract_audio.sh          # 音频切片
+# 1) frozen feature extraction (GPU; per-script usage in each file's docstring)
+bash exp2_interview/extraction/extract_audio.sh          # audio slicing
 python exp2_interview/extraction/extract_videomae_segments.py 0
 python exp2_interview/extraction/extract_marlin.py 0
 python exp2_interview/extraction/extract_hsemotion.py 0
 python exp2_interview/extraction/extract_maedfer_dfew.py 0
 python exp2_interview/extraction/extract_opensmile.py
 python exp2_interview/extraction/extract_pyfeat_au.py
-python exp2_interview/extraction/extract_physio_seg.py   # 生理（仅 17-78）
-python exp2_interview/extraction/batch_1_16/extract_116_videomae.py 0   # 1-16 布局同理
+python exp2_interview/extraction/extract_physio_seg.py   # physio (17-78 only)
+python exp2_interview/extraction/batch_1_16/extract_116_videomae.py 0   # same for the 1-16 layout
 
-# 2) 主表探针（v62 口径，输出逐样本折外预测）
+# 2) main-table probes (v62 protocol; per-sample out-of-fold predictions)
 python exp2_interview/probes/stats_main_v62.py 0
-#    → features/stats_preds/v62_*.npz；对照 results/exp2_interview/v62_model_metrics.csv
+#    -> features/stats_preds/v62_*.npz; compare with results/exp2_interview/v62_model_metrics.csv
 
-# 3) repcv / FiLM / 融合 / AU / 情绪 / 跨布局对照
+# 3) repcv / FiLM / cross-layout controls
 python exp2_interview/repcv/run_baseline_repcv_v54.py
 python exp2_interview/probes/train_aligned_film_v16.py   # FiLMseg n=366
-python exp2_interview/analysis/seg_crosslayout.py        # 8 行跨布局片段级对照
+python exp2_interview/analysis/seg_crosslayout.py        # 8-row cross-layout segment-level control
 ```
 
-实验一：
+Exp1:
 
 ```bash
 python exp1_jokergame/build_stage1.py && python exp1_jokergame/build_event_meta.py
-python exp1_jokergame/extraction/extract_videomae.py        # 及 _large / hsemotion / openface
-python exp1_jokergame/probes/stats_main.py                  # 主表
-python exp1_jokergame/probes/fuse_modalities.py             # 融合（VideoMAE-large 纪录 .7414）
-python exp1_jokergame/probes/train_aux_tasks.py             # 效价/情绪/AU
-python exp1_jokergame/transfer/train_exp1_exp2_transfer.py  # 双向迁移
+python exp1_jokergame/extraction/extract_videomae.py        # also _large / hsemotion / openface
+python exp1_jokergame/probes/stats_main.py                  # main table
+python exp1_jokergame/probes/fuse_modalities.py             # fusion (VideoMAE-large record .7414)
+python exp1_jokergame/probes/train_aux_tasks.py             # valence / emotion / AU
+python exp1_jokergame/transfer/train_exp1_exp2_transfer.py  # bidirectional transfer
 ```
 
-跑完后将输出与 `results/` 下同名 CSV 对比（允许 ±0.001 的浮点噪声）。
+After a run, compare your outputs against the same-named CSVs under `results/`
+(tolerate +/-0.001 floating-point noise).
 
-## 6. 数据获取
+## 6. Data access
 
-- 原始数据（人脸视频 / 音频 / 生理）因伦理审批与隐私**不公开发布**，学术用途请联系作者申请，
-  签署数据使用协议后提供脱敏特征或受限访问。
-- 标注与划分：`results/` 内含 `annotations_exp1_v1_401.csv`、`split_fixed.csv`、`split_5fold.csv`、
-  `exp1_event_meta.csv` 等非敏感元数据，可直接复用。
-- 若无法获得原始数据，可用 `results/` 的参考结果直接对齐论文表格。
+- Raw subject data (videos, audio, physiological recordings) are **not publicly released**
+  due to ethics approval and privacy. For academic use, contact the authors to sign a
+  data-use agreement; de-identified features or restricted access can be provided.
+- Non-sensitive metadata is shipped under `results/`: `annotations_exp1_v1_401.csv`,
+  `split_fixed.csv`, `split_5fold.csv`, `exp1_event_meta.csv`, etc.
+- Without raw data you can still align every paper table using the reference CSVs.
+- Note on `results/*/qwen_*.csv`: the `raw_output` column preserves the models' original
+  (Chinese) raw responses verbatim as artifacts; all labels/headers are in English.
 
-## 7. 引用
+## 7. Citation
 
 ```bibtex
-@misc{deception-benchmark,
-  title  = {A Multi-modal Benchmark for Deception and Strategy Recognition
-            in Chinese Interviews (with a Joker Game Cross-validation Set)},
-  author = {【待补充】},
-  year   = {2026},
-  note   = {Code and reference results: <repo url>}
+@inproceedings{tritell2026,
+  title     = {TriTell: A Multimodal Benchmark for Deception Detection
+               Across Three Communication Strategies},
+  author    = {Zhou, Xingchen and Li, Jingting and Qian, Yu and Wang, Su-Jing},
+  booktitle = {(venue TBD)},
+  year      = {2026},
+  note      = {Code and reference results: <repo url>}
 }
 ```
 
-## 8. 许可
+Affiliations: ¹ Liaoning Key Laboratory of Psychological Testing and Behavior Analysis,
+Liaoning University; ² State Key Laboratory of Cognitive Science and Mental Health,
+Institute of Psychology, Chinese Academy of Sciences; ³ Department of Psychology,
+University of the Chinese Academy of Sciences. Corresponding author: Jingting Li.
 
-代码以 [MIT](LICENSE) 发布；`results/` 数据与文档 CC-BY-4.0；原始受试者数据不在本许可范围内。
+## 8. License
+
+Code is released under [MIT](LICENSE); reference results and docs under CC-BY-4.0.
+Raw subject data are not covered by either license.

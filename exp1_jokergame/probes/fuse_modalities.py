@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 三模态融合配置（static/dyn_silent/dyn_speech 概率平均 → 全模态行）
-同被试同条件的三模态样本向量各自过 logreg 探针，softmax 概率平均后取 argmax。
-特征: feats_videomae (768 CLS) / feats_videomae_large (2048 mean+std) / openface(动态两模态, static 缺)
-协议: fixed + 5fold（被试级，与主表同套划分）
-输出: /home/lijt/exp1/exp1_fusion_table.csv  结尾 EXP1_FUSION_DONE
+"""Exp1 three-modality fusion configs (static/dyn_silent/dyn_speech probability averaging -> all-modality rows)
+the three modality sample vectors of the same subject and condition each go through a logreg probe; argmax over averaged softmax probabilities.
+features: feats_videomae (768 CLS) / feats_videomae_large (2048 mean+std) / openface (two dynamic modalities; static missing)
+protocol: fixed + 5fold (subject-level, same split set as the main table)
+output: /home/lijt/exp1/exp1_fusion_table.csv  ends with EXP1_FUSION_DONE
 """
 
 import os
@@ -86,7 +86,7 @@ for cfg in ('videomae', 'videomae-large', 'openface'):
                 clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, C=1.0))
                 clf.fit(X[idx][tr], y3[tr])
                 proba = clf.predict_proba(X[idx][te])
-                # 融合: 按 (subject, strategy) 组内三模态概率平均
+                # fusion: average the three modality probabilities within each (subject, strategy) group
                 df_te = sub.iloc[np.where(te)[0]][['subject_id', 'strategy_code']].reset_index(drop=True)
                 df_te['y'] = y3[te]
                 df_te['pi'] = range(len(df_te))

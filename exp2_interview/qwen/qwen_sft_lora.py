@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Qwen3-Omni LoRA-SFT 测谎主实验（W2）
-用法: python qwen_sft_lora.py <gpu_ids 如 0,1,2>
-条件: AVP（帧+音频+生理提示，提出）与 AV（消融），顺序训练
-数据: 被试级 split_fixed（train/test），与有监督基线完全一致
-输出: features/qwen_sft/sft_log.csv（逐 epoch 指标）
-     features/qwen_sft/preds_{cond}.csv（最终测试集逐条预测）
-     /home/lijt/deception_work/sft_adapters/{cond}/（LoRA 权重）
+"""Qwen3-Omni LoRA-SFT deception-detection main experiment (W2)
+usage: python qwen_sft_lora.py <gpu_ids, e.g. 0,1,2>
+conditions: AVP (frames+audio+physio prompts, proposed) and AV (ablation), trained in order
+data: subject-level split_fixed (train/test), exactly the same as the supervised baselines
+output: features/qwen_sft/sft_log.csv (per-epoch metrics)
+     features/qwen_sft/preds_{cond}.csv (final per-item test-set predictions)
+     /home/lijt/deception_work/sft_adapters/{cond}/ (LoRA weights)
 """
 
 import os
@@ -50,11 +50,11 @@ EPOCHS, LR, ACCUM = 2, 1e-4, 8
 MAX_NEW = 8
 LABEL2 = {'CS': 0, 'ZQ': 1, 'JQ': 1}
 LABEL3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
-ANSWER = {'CS': '诚实', 'ZQ': '说真话欺骗', 'JQ': '说假话欺骗'}
+ANSWER = {'CS': 'honest truth-telling', 'ZQ': 'deceptive truth-telling', 'JQ': 'falsehood-based deception'}
 
 random.seed(0); np.random.seed(0); torch.manual_seed(0)
 
-# ---------------- 数据 ----------------
+# ---------------- Data ----------------
 segs = list(csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv', encoding='utf-8-sig')))
 split = {int(r['subject_id']): r['split']
          for r in csv.DictReader(open(WORK / 'splits/split_fixed.csv', encoding='utf-8-sig'))}
@@ -79,15 +79,15 @@ def build_physio_text(sid, code, sfx):
     hr, hrs = v['heart_rate_mean'], v.get('heart_rate_std')
     ppg, spo2 = v.get('ppg_std'), v.get('spo2_mean')
     hr0 = rest_hr.get(sid)
-    rest_part = f'，其个人静息平均心率 {hr0:.0f} bpm（任务态较静息变化 {hr - hr0:+.0f} bpm）' if hr0 else ''
-    parts = [f'平均心率 {hr:.0f} bpm{rest_part}']
+    rest_part = f', their personal rest mean HR {hr0:.0f} bpm (task-vs-rest change {hr - hr0:+.0f} bpm)' if hr0 else ''
+    parts = [f'mean heart rate {hr:.0f} bpm{rest_part}']
     if hrs is not None:
-        parts.append(f'心率波动（标准差）{hrs:.2f}')
+        parts.append(f'heart-rate variability (std) {hrs:.2f}')
     if ppg is not None:
-        parts.append(f'PPG 脉搏波波动幅度 {ppg:.1f}')
+        parts.append(f'PPG pulse-wave fluctuation amplitude {ppg:.1f}')
     if spo2 is not None:
-        parts.append(f'血氧饱和度均值 {spo2:.1f}%')
-    return '【同步腕带生理数据（该试次整体统计）】' + '；'.join(parts) + '。'
+        parts.append(f'mean SpO2 {spo2:.1f}%')
+    return '[Synchronized wrist-worn physiological data (trial-level statistics)]' + '; '.join(parts) + '.'
 
 def get_frames(sid, code, sfx, t0, t1, n=N_FRAMES):
     png_dir = SRC / '17-78' / str(sid) / f'{sid}-{code}-{sfx}' / f'{sid}-{code}-{sfx}-PNG'
@@ -108,7 +108,7 @@ def get_frames(sid, code, sfx, t0, t1, n=N_FRAMES):
             return []
         idx = np.linspace(0, len(cand) - 1, min(n, len(cand))).astype(int)
         return [str(cand[i][1]) for i in idx]
-    # v62: 1-16 扁平 AVI 用 cv2 解码
+    # v62: decode 1-16 flat AVIs with cv2
     avi = SRC / '1-16' / f'{sid:03d}' / f'{sid}-{code}-{sfx}.avi'
     if not avi.exists():
         return []
@@ -160,12 +160,12 @@ def get_audio(sid, code, sfx, t0, t1, tag):
         return None
 
 PROMPT_TMPL = (
-    '这是一段被试回答问题的实验录像{mod}。该实验有三种情况：'
-    '【诚实】被试真实作答，没有欺骗意图；'
-    '【说真话欺骗】被试说的内容是真话，但带有误导/欺骗对方的意图；'
-    '【说假话欺骗】被试用虚构的假话欺骗对方。'
-    '请你综合{cue}判断：这名被试最可能属于哪种情况？\n'
-    '只输出以下三个标签之一，不要输出任何其他内容：诚实 / 说真话欺骗 / 说假话欺骗'
+    'This is an experimental recording {mod} of a subject answering questions. The experiment has three situations:'
+    '[Honest truth-telling (HTT)] The subject answers truthfully with no intent to deceive;'
+    '[Deceptive truth-telling (DTT)] The subject tells the truth but with the intent to mislead/deceive the other person;'
+    '[Falsehood-based deception (FBD)] The subject deceives the other person with fabricated lies.'
+    'Based on the {cue}, judge: which of the three situations does this subject most likely belong to?\n'
+    'Output only one of the following three labels, nothing else: honest truth-telling (HTT) / deceptive truth-telling (DTT) / falsehood-based deception (FBD)'
 )
 
 def build_sample(r, cond, tag):
@@ -182,11 +182,11 @@ def build_sample(r, cond, tag):
         if not audio_path:
             return None
         content.append({'type': 'audio', 'audio': audio_path})
-    mod = {'V': '的连续画面帧', 'A': '的语音', 'AV': '的画面帧和对应语音',
-           'AVP': '的画面帧、对应语音以及同步腕带生理数据'}[cond]
-    cue = {'V': '人物的表情、动作和画面内容', 'A': '语音内容、语气和停顿',
-           'AV': '表情、动作、语音内容和语气',
-           'AVP': '表情、动作、语音内容、语气，以及心率/PPG 等生理反应（如相对静息的唤起变化）'}[cond]
+    mod = {'V': ' consecutive frames', 'A': ' speech', 'AV': ' video frames and the corresponding speech',
+           'AVP': ' video frames, the corresponding speech, and synchronized wrist-worn physiological data'}[cond]
+    cue = {'V': "the person's facial expressions, body movements and the scene", 'A': 'speech content, tone of voice and pauses',
+           'AV': 'facial expressions, body movements, speech content and tone of voice',
+           'AVP': 'facial expressions, body movements, speech content, tone of voice, and physiological responses such as heart rate/PPG (e.g., arousal changes relative to rest)'}[cond]
     prompt = PROMPT_TMPL.format(mod=mod, cue=cue)
     if cond == 'AVP':
         ptxt = build_physio_text(sid, code, sfx)
@@ -198,20 +198,21 @@ def build_sample(r, cond, tag):
             'answer': ANSWER[code], 'code': code, 'seg_id': r['seg_id'], 'sid': sid}
 
 def parse_pred(text):
-    t = text.strip()
-    if '说真话' in t or '真话欺骗' in t:
+    t = text.strip().lower()
+    # order matters: the full label names contain the generic keywords
+    if 'falsehood' in t or 'fbd' in t:
+        return 'JQ'
+    if 'deceptive truth' in t or 'dtt' in t:
         return 'ZQ'
-    if '说假话' in t or '假话欺骗' in t:
-        return 'JQ'
-    if '诚实' in t:
+    if 'honest' in t or 'htt' in t:
         return 'CS'
-    if '欺骗' in t or '说谎' in t:
+    if 'decept' in t or 'lying' in t:
         return 'JQ'
-    if '真话' in t:
-        return 'CS'
+    if 'truth' in t:
+        return 'ZQ'
     return 'PARSE_FAIL'
 
-# ---------------- 模型 ----------------
+# ---------------- Model ----------------
 print('loading model...', flush=True)
 t0 = time.time()
 processor = AutoProcessor.from_pretrained(MODEL_ID)
@@ -231,7 +232,7 @@ print(f'model+lora ready in {time.time()-t0:.0f}s', flush=True)
 DEV = 'cuda:0'
 
 def proc_inputs(sample, answer=None):
-    """返回 dict(inputs) 与 prefix 长度（answer 为 None 时用于推理）。"""
+    """Return dict(inputs) and the prefix length (used for inference when answer is None)."""
     prompt_text = processor.apply_chat_template(sample['messages'], tokenize=False,
                                                 add_generation_prompt=True)
     full_text = prompt_text + (answer + '<|im_end|>' if answer else '')
@@ -285,7 +286,7 @@ def evaluate(samples, cond, tag):
 def LABEL3_to2(v):
     return 0 if v == 0 else 1
 
-# ---------------- 主流程 ----------------
+# ---------------- Main flow ----------------
 log_path = OUT_DIR / 'sft_log.csv'
 first_write = not log_path.exists()
 flog = open(log_path, 'a', newline='', encoding='utf-8-sig')
@@ -354,7 +355,7 @@ for cond in ('AVP', 'AV'):
     adir.mkdir(exist_ok=True)
     model.save_pretrained(str(adir))
     print(f'[{cond}] adapter saved to {adir}', flush=True)
-    # 重置 LoRA 为下一条件重新初始化
+    # reset LoRA to reinitialize for the next condition
     model = model.unload()
     model = get_peft_model(model, lora_cfg)
     model.gradient_checkpointing_enable()

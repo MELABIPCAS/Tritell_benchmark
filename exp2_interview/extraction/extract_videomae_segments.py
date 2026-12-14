@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""片段级 VideoMAE 特征：按标注的开始/结束时间（秒×30fps=帧号），只取片段内帧。
-用法: python3 extract_videomae_segments.py <gpu_id>
-输出: /mnt/disk3/deception_work/features/videomae_seg/<sid>/<视频名>/seg<i>.npy
+"""Segment-level VideoMAE features: use annotated start/end times (seconds x 30fps = frame index) and keep only within-segment frames.
+usage: python3 extract_videomae_segments.py <gpu_id>
+output: /mnt/disk3/deception_work/features/videomae_seg/<sid>/<video name>/seg<i>.npy
       /mnt/disk3/deception_work/features/videomae_seg_meta.csv
 """
 
@@ -31,9 +31,9 @@ device = 'cuda'
 proc = VideoMAEImageProcessor.from_pretrained('MCG-NJU/videomae-large')
 model = VideoMAEModel.from_pretrained('MCG-NJU/videomae-large').to(device).eval()
 
-# 标注元数据: (sid, code, suffix) -> [annotation rows]
-MOD_MAP = {'动态不说话': 'expression', '动态说话': 'all'}
-STRAT = {'诚实': 'CS', '说假话欺骗': 'JQ', '说真话欺骗': 'ZQ'}
+# annotation metadata: (sid, code, suffix) -> [annotation rows]
+MOD_MAP = {'dynamic silent': 'expression', 'dynamic speaking': 'all'}
+STRAT = {'honest truth-telling': 'CS', 'falsehood-based deception': 'JQ', 'deceptive truth-telling': 'ZQ'}
 ann = defaultdict_ann = {}
 from collections import defaultdict
 ann = defaultdict(list)
@@ -50,7 +50,7 @@ for (sid, code, sfx), rows in ann.items():
     if not png_dir.exists(): continue
     frames = sorted(png_dir.glob('*.PNG')) + sorted(png_dir.glob('*.png'))
     if not frames: continue
-    # 帧号映射
+    # frame-number mapping
     fidx = {}
     for fp in frames:
         try: fidx[int(fp.stem)] = fp
@@ -65,7 +65,7 @@ for (sid, code, sfx), rows in ann.items():
                       'png_dir': png_dir, 'fidx': fidx, 'sel': sel,
                       'row': r, 'n_frames_total': len(frames)})
 
-print(f'片段任务数: {len(tasks)}', flush=True)
+print(f'segment tasks: {len(tasks)}', flush=True)
 done = fail = 0
 for t in tasks:
     out = OUT_ROOT / str(t['sid']) / f"{t['sid']}-{t['code']}-{t['sfx']}" / f"seg{t['seg']}.npy"
@@ -79,7 +79,7 @@ for t in tasks:
                 fail += 1; continue
             idx = np.linspace(0, len(sel) - 1, min(N_FRAMES, len(sel))).astype(int)
             imgs = [Image.open(t['fidx'][int(sel[j])]).convert('RGB').resize((224, 224)) for j in idx]
-            while len(imgs) < N_FRAMES:  # 短片段复制补齐
+            while len(imgs) < N_FRAMES:  # pad short segments by duplication
                 imgs.append(imgs[-1])
             inputs = proc(imgs, return_tensors='pt').to(device)
             with torch.no_grad():

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v15a：mediapipe 人脸检测 + 对齐裁剪 224×224（全部人脸相关工作重做）
-两组输出：
-  A) 17-78 标注片段：553 段 × 12 帧 → features/face_crops_224/{seg_id}/f{j}.jpg
-  B) 1-16 expression 视频：42 试次 × 24 帧 → features/face_crops_224_116/{tag}/f{j}.jpg
-检测器：mediapipe Tasks FaceDetector（blaze_face_short_range），
-裁剪框外扩 30%，方形，resize 224×224。NOFACE 用中心裁剪兜底并记录。
-日志结尾打印 CROPS_DONE
+"""v15a: mediapipe face detection + aligned 224x224 crops (redo of all face-related work)
+Two groups of outputs:
+  A) 17-78 annotated segments: 553 segments x 12 frames -> features/face_crops_224/{seg_id}/f{j}.jpg
+  B) 1-16 expression videos: 42 trials x 24 frames -> features/face_crops_224_116/{tag}/f{j}.jpg
+detector: mediapipe Tasks FaceDetector (blaze_face_short_range),
+crop box expanded 30%, squared, resized to 224x224. NOFACE falls back to a center crop and is recorded.
+the log ends by printing CROPS_DONE
 """
 
 import os
@@ -51,13 +51,13 @@ def detect_box(img):
 
 def crop224(img, box):
     h, w = img.shape[:2]
-    if box is None:  # 兜底：中心方裁
+    if box is None:  # fallback: center square crop
         side = min(h, w)
         box = ((w - side) // 2, (h - side) // 2, (w + side) // 2, (h + side) // 2)
     x0, y0, x1, y1 = box
     return cv2.resize(img[y0:y1, x0:x1], (SIZE, SIZE), interpolation=cv2.INTER_LINEAR)
 
-# ---------- A: 17-78 标注片段 ----------
+# ---------- A: 17-78 annotated segments ----------
 segs = list(csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv', encoding='utf-8-sig')))
 n_a = noface_a = 0
 for i, r in enumerate(segs):
@@ -94,7 +94,7 @@ for i, r in enumerate(segs):
         print(f'[A] {i+1}/{len(segs)} noface={noface_a}', flush=True)
 print(f'[A] segments={n_a} noface_frames={noface_a}', flush=True)
 
-# ---------- B: 1-16 expression 视频 ----------
+# ---------- B: 1-16 expression videos ----------
 n_b = noface_b = 0
 for subj in sorted(p for p in (SRC / '1-16').iterdir() if p.is_dir()):
     for avi in sorted(subj.glob('*-expression.avi')):

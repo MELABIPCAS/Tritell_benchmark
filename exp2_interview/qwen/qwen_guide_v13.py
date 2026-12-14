@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v13：MLLM 跨模态引导/增益实验（zero-shot，仅测试被试）
-三个条件：
-  AVP-CoT    ：真实生理提示 + 分步推理指令（表情→语音→生理→最终判断）
-  AV-CoT     ：无生理提示 + 分步推理（表情→语音→最终判断）
-  AVP-shuffle：生理提示换成随机其他被试同策略的数据（因果干预）
-输出: features/qwen_guide/results.csv（含完整推理文本）
-完成打印 GUIDE_DONE
+"""v13: MLLM cross-modal guidance/gain experiment (zero-shot, test subjects only)
+The three conditions:
+  AVP-CoT    : real physio prompt + step-by-step reasoning instructions (expression->speech->physio->final judgment)
+  AV-CoT     : no physio prompt + step-by-step reasoning (expression->speech->final judgment)
+  AVP-shuffle: physio prompt replaced with data from a random other subject with the same strategy (causal intervention)
+output: features/qwen_guide/results.csv (with full reasoning text)
+prints GUIDE_DONE when done
 """
 
 import os
@@ -70,14 +70,14 @@ def physio_text(sid, code, sfx):
         return None
     hr, hrs, ppg, spo2 = v['heart_rate_mean'], v.get('heart_rate_std'), v.get('ppg_std'), v.get('spo2_mean')
     hr0 = rest_hr.get(sid)
-    rest_part = f'，其个人静息平均心率 {hr0:.0f} bpm（任务态较静息变化 {hr - hr0:+.0f} bpm）' if hr0 else ''
-    parts = [f'平均心率 {hr:.0f} bpm{rest_part}']
-    if hrs is not None: parts.append(f'心率波动（标准差）{hrs:.2f}')
-    if ppg is not None: parts.append(f'PPG 脉搏波波动幅度 {ppg:.1f}')
-    if spo2 is not None: parts.append(f'血氧饱和度均值 {spo2:.1f}%')
-    return '【同步腕带生理数据（该试次整体统计）】' + '；'.join(parts) + '。'
+    rest_part = f', their personal rest mean HR {hr0:.0f} bpm (task-vs-rest change {hr - hr0:+.0f} bpm)' if hr0 else ''
+    parts = [f'mean heart rate {hr:.0f} bpm{rest_part}']
+    if hrs is not None: parts.append(f'heart-rate variability (std) {hrs:.2f}')
+    if ppg is not None: parts.append(f'PPG pulse-wave fluctuation amplitude {ppg:.1f}')
+    if spo2 is not None: parts.append(f'mean SpO2 {spo2:.1f}%')
+    return '[Synchronized wrist-worn physiological data (trial-level statistics)]' + '; '.join(parts) + '.'
 
-# shuffle 池：与被试不同的同策略生理
+# shuffle pool: physio from a different subject with the same strategy
 shuffle_pool = defaultdict(list)
 for (sid, code, mod), v in physio.items():
     if code != 'JX' and v.get('heart_rate_mean') is not None:
@@ -118,27 +118,28 @@ def get_audio(sid, code, sfx, t0, t1, tag):
     except Exception:
         return None
 
-COT_HEAD = ('这是一段被试回答问题的实验录像{mod}。该实验有三种情况：'
-            '【诚实】被试真实作答，没有欺骗意图；'
-            '【说真话欺骗】被试说的内容是真话，但带有误导/欺骗对方的意图；'
-            '【说假话欺骗】被试用虚构的假话欺骗对方。\n'
-            '请你像行为分析专家一样分步推理：\n'
+COT_HEAD = ('This is an experimental recording {mod} of a subject answering questions. The experiment has three situations:'
+            '[Honest truth-telling (HTT)] The subject answers truthfully with no intent to deceive;'
+            '[Deceptive truth-telling (DTT)] The subject tells the truth but with the intent to mislead/deceive the other person;'
+            '[Falsehood-based deception (FBD)] The subject deceives the other person with fabricated lies.\n'
+            'Please reason step by step like a behavior-analysis expert:\n'
             '{steps}'
-            '最后一行只输出：最终判断：诚实 / 说真话欺骗 / 说假话欺骗（三选一）')
-STEPS_PHYSIO = ('第1步：分析画面中人物的表情、动作线索（一句话）。\n'
-                '第2步：分析语音内容与语气线索（一句话）。\n'
-                '第3步：分析生理数据反映的唤起水平（一句话）。\n')
-STEPS_NOPHYSIO = ('第1步：分析画面中人物的表情、动作线索（一句话）。\n'
-                  '第2步：分析语音内容与语气线索（一句话）。\n')
+            'The last line must contain only: final judgment: honest truth-telling (HTT) / deceptive truth-telling (DTT) / falsehood-based deception (FBD) (choose one of three)')
+STEPS_PHYSIO = ('Step 1: analyze the person's facial expressions and body-movement cues in the scene (one sentence).\n'
+                'Step 2: analyze the speech content and tone-of-voice cues (one sentence).\n'
+                'Step 3: analyze the arousal level reflected by the physiological data (one sentence).\n')
+STEPS_NOPHYSIO = ('Step 1: analyze the person's facial expressions and body-movement cues in the scene (one sentence).\n'
+                  'Step 2: analyze the speech content and tone-of-voice cues (one sentence).\n')
 
 def parse_pred(text):
-    m = re.search(r'最终判断[：:]\s*(.+)', text)
-    t = (m.group(1) if m else text).strip()
-    if '说真话' in t or '真话欺骗' in t: return 'ZQ'
-    if '说假话' in t or '假话欺骗' in t: return 'JQ'
-    if '诚实' in t: return 'CS'
-    if '欺骗' in t or '说谎' in t: return 'JQ'
-    if '真话' in t: return 'CS'
+    m = re.search(r'final judgment[::]\s*(.+)', text)
+    t = (m.group(1) if m else text).strip().lower()
+    # order matters: the full label names contain the generic keywords
+    if 'falsehood' in t or 'fbd' in t: return 'JQ'
+    if 'deceptive truth' in t or 'dtt' in t: return 'ZQ'
+    if 'honest' in t or 'htt' in t: return 'CS'
+    if 'decept' in t or 'lying' in t: return 'JQ'
+    if 'truth' in t: return 'ZQ'
     return 'PARSE_FAIL'
 
 print('loading model...', flush=True)
@@ -152,7 +153,7 @@ def run_one(cond, frames, audio_path, ptxt):
     if frames: content.append({'type': 'video', 'video': frames})
     if audio_path: content.append({'type': 'audio', 'audio': audio_path})
     if not content: return None
-    mod = '的画面帧、对应语音以及同步腕带生理数据' if 'AVP' in cond else '的画面帧和对应语音'
+    mod = ' video frames, the corresponding speech, and synchronized wrist-worn physiological data' if 'AVP' in cond else ' video frames and the corresponding speech'
     steps = STEPS_PHYSIO if 'AVP' in cond else STEPS_NOPHYSIO
     prompt = COT_HEAD.format(mod=mod, steps=steps)
     if 'AVP' in cond and ptxt:
@@ -210,7 +211,7 @@ for i, r in enumerate(segs):
         print(f'progress {i+1}/{len(segs)} run={n_run} skip={n_skip} fail={n_fail} '
               f'elapsed={el/60:.1f}min eta={el/max(i+1,1)*(len(segs)-i-1)/60:.1f}min', flush=True)
 
-# 汇总
+# aggregate
 from sklearn.metrics import accuracy_score, f1_score
 rows = list(csv.DictReader(open(RESULTS, encoding='utf-8-sig')))
 for cond in CONDS:

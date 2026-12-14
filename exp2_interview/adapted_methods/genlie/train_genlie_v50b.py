@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v50b：GenLie（ICASSP 2026）在本数据集上的适配实现（adapted implementation）
-官方：https://github.com/AliasDictusZ1/GenLie
-保留官方：GenLieModel（ReEmbed 768→512→256 + 分类头 + 身份对抗头 GRL）、
+"""v50b: adapted implementation of GenLie (ICASSP 2026) on this dataset
+official: https://github.com/AliasDictusZ1/GenLie
+kept from official: GenLieModel (ReEmbed 768->512->256 + classification head + identity adversarial head GRL),
   cls CE + 0.1*id CE + 0.1*triplet(margin1.0)、AdamW lr=1e-5 wd=1e-4、batch 64、
-  300 epochs、fp16 autocast、WeightedRandomSampler、mean-pool 片段特征。
-适配点（论文须披露）：
-  ① 官方协议为留一视频交叉验证 + 测试集上选最优 epoch（best-on-test）——违反本项目
-    统计纪律，改为本项目冻结被试级 fixed+5fold + 终轮评估；
-  ② 分类头支持 3 类（T2），官方仅二元；
-  ③ 官方特征为整视频 ≤128 帧，本实现为事件级片段帧（face_crops_224，~12 帧）；
-  ④ seeds 用本项目惯例 42/1/7（官方 42）。
-输出：/home/lijt/genlie/oof/{task}_{proto}_seed{s}.npz；日志行 [GenLie/...]；结尾 GENLIE_ALL_DONE
-用法: venv/bin/python train_genlie_v50b.py [--tasks T1,T2,CSvsZQ,ZQvsJQ]
+  300 epochs, fp16 autocast, WeightedRandomSampler, mean-pooled segment features.
+adaptation points (must be disclosed in the paper):
+  (1) the official protocol is leave-one-video CV + selecting the best epoch on the test set (best-on-test) -- violating this project's
+    statistical discipline; changed to this project's frozen subject-level fixed+5fold + final-round evaluation;
+  (2) the classification head supports 3 classes (T2); the official one is binary only;
+  (3) official features cover whole videos (<=128 frames); this implementation uses event-level segment frames (face_crops_224, ~12 frames);
+  (4) seeds follow this project's convention 42/1/7 (official: 42).
+output: /home/lijt/genlie/oof/{task}_{proto}_seed{s}.npz; log lines [GenLie/...]; ends with GENLIE_ALL_DONE
+usage: venv/bin/python train_genlie_v50b.py [--tasks T1,T2,CSvsZQ,ZQvsJQ]
 """
 
 import os
@@ -58,7 +58,7 @@ for r in csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv', encoding='
         samples.append(dict(sid=sid, code=r['strategy_code'], name=name))
 print('samples with feats:', len(samples), flush=True)
 
-# ---------------- 官方模型组件 ----------------
+# ---------------- Official model components ----------------
 class GradReverse(torch.autograd.Function):
     @staticmethod
     def forward(ctx, x, lam):
@@ -131,7 +131,7 @@ def run_split(task, proto_tag, tr_items, te_items, num_classes, seed):
     pid2idx = {p: i for i, p in enumerate(tr_pids)}
     tr_ds, te_ds = FeatDS(tr_items), FeatDS(te_items)
     cnt = Counter(it['y'] for it in tr_items)
-    # 官方 WeightedRandomSampler：所有样本同一权重 = 有放回均匀采样
+    # official WeightedRandomSampler: all samples share one weight = uniform sampling with replacement
     maj = max(cnt.values()); min_ = min(cnt.values())
     w = [maj / min_ for _ in tr_items]
     spl = WeightedRandomSampler(w, len(tr_items), True)
@@ -156,7 +156,7 @@ def run_split(task, proto_tag, tr_items, te_items, num_classes, seed):
             scaler.step(opt)
             scaler.update()
             opt.zero_grad()
-    # 终轮评估
+    # final-round evaluation
     model.eval()
     probs, ys, names, sids = [], [], [], []
     with torch.no_grad():

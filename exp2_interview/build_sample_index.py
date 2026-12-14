@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成训练用样本索引：视频 × 被试 × 策略 × 模态 × 标注区间。"""
+"""Generate the sample index for training: video x subject x strategy x modality x annotated interval."""
 import csv, re, json
 from collections import defaultdict
 
-STRAT = {'诚实': 'CS', '说假话欺骗': 'JQ', '说真话欺骗': 'ZQ', '静息': 'JX'}
+STRAT = {'honest truth-telling': 'CS', 'falsehood-based deception': 'JQ', 'deceptive truth-telling': 'ZQ', 'rest': 'JX'}
 STRAT_R = {v: k for k, v in STRAT.items()}
-MOD = {'动态不说话': 'expression', '动态说话': 'all', '静态图片': 'static'}
+MOD = {'dynamic silent': 'expression', 'dynamic speaking': 'all', 'static image': 'static'}
 
-# ---------- 1. 解析视频路径 ----------
+# ---------- 1. resolve video paths ----------
 videos = []
 unparsed = []
 for r in csv.DictReader(open('video_manifest.csv', encoding='utf-8-sig')):
@@ -29,10 +29,10 @@ for r in csv.DictReader(open('video_manifest.csv', encoding='utf-8-sig')):
         continue
     unparsed.append(p)
 
-print(f'视频解析: {len(videos)} 个成功, {len(unparsed)} 个未识别')
-for p in unparsed: print('  未识别:', p)
+print(f'video parsing: {len(videos)} succeeded, {len(unparsed)} unrecognized')
+for p in unparsed: print('  unrecognized:', p)
 
-# ---------- 2. 加载标注 ----------
+# ---------- 2. load annotations ----------
 ann = list(csv.DictReader(open('annotations_unified.csv', encoding='utf-8-sig')))
 ann_by_key = defaultdict(list)
 skipped = 0
@@ -49,20 +49,20 @@ for r in ann:
         'valence': r['valence'], 'emotion': r['emotion'],
         'expr_intensity': r['expr_intensity'],
         'experiment': r['source_file'], 'annotator': r['annotator_sheet']})
-print(f'标注: {len(ann)} 条, 跳过(无法映射) {skipped} 条')
+print(f'annotations: {len(ann)} rows, skipped (unmappable) {skipped}')
 
 # ---------- 3. join ----------
 n_with_ann = 0
 out_rows = []
 for v in sorted(videos, key=lambda x: (x['sid'], x['code'], x['suffix'])):
     anns = ann_by_key.get((v['sid'], v['code'], v['suffix']), [])
-    # 主标注 = 与布局对应实验的标注；若该实验没有（如被试2-5无实验一标注），回退到另一实验
+    # primary annotation = the annotation of the experiment matching the layout; if missing (e.g. subjects 2-5 have no Exp1 annotation), fall back to the other experiment
     if v['layout'] == '17-78':
-        primary = [a for a in anns if a['experiment'] == '实验二76人'] or \
-                  [a for a in anns if a['experiment'] == '实验一40人']
+        primary = [a for a in anns if a['experiment'] == 'exp2_76subjects'] or \
+                  [a for a in anns if a['experiment'] == 'exp1_40subjects']
     else:
-        primary = [a for a in anns if a['experiment'] == '实验一40人'] or \
-                  [a for a in anns if a['experiment'] == '实验二76人']
+        primary = [a for a in anns if a['experiment'] == 'exp1_40subjects'] or \
+                  [a for a in anns if a['experiment'] == 'exp2_76subjects']
     extra = [a for a in anns if a not in primary]
     if primary: n_with_ann += 1
     intervals = [[a['t_start'], a['t_end']] for a in primary if a['t_start'] not in ('', 'None') and a['t_end'] not in ('', 'None')]
@@ -79,40 +79,40 @@ with open('sample_index.csv', 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.DictWriter(f, fieldnames=list(out_rows[0].keys()))
     w.writeheader()
     w.writerows(out_rows)
-print(f'\n已写出 sample_index.csv: {len(out_rows)} 个视频样本')
-print(f'其中有主标注的: {n_with_ann} 个; 无标注的: {len(out_rows)-n_with_ann} 个')
+print(f'\nsample_index.csv written: {len(out_rows)} video samples')
+print(f'with primary annotation: {n_with_ann}; without annotation: {len(out_rows)-n_with_ann}')
 
-# ---------- 4. 覆盖度统计 ----------
-print('\n=== 按布局 × 策略 × 模态的样本数 ===')
+# ---------- 4. coverage statistics ----------
+print('\n=== sample counts by layout x strategy x modality ===')
 cnt = defaultdict(int)
 for r in out_rows:
     cnt[(r['layout'], r['strategy_code'], r['modality'])] += 1
 for k in sorted(cnt): print(f'  {k}: {cnt[k]}')
 
-print('\n=== 无主标注的视频（前15个）===')
+print('\n=== videos without primary annotation (first 15) ===')
 n = 0
 for r in out_rows:
     if r['n_ann_segments'] == 0:
         print(f"  {r['video_path']}"); n += 1
         if n >= 15: break
-print(f'  ... 共 {sum(1 for r in out_rows if r["n_ann_segments"]==0)} 个')
+print(f'  ... {sum(1 for r in out_rows if r["n_ann_segments"]==0)} in total')
 
-# ---------- 5. 标注区间越界复核（全量，正确映射） ----------
+# ---------- 5. out-of-range re-check of annotation intervals (full set, correct mapping) ----------
 n_over = 0
 for r in out_rows:
     for iv in json.loads(r['ann_intervals_s']):
         try:
             if float(iv[1]) > r['duration_s'] + 0.5:
                 n_over += 1
-                print(f"越界: {r['video_path']} 标注至 {iv[1]}s, 视频 {r['duration_s']}s")
+                print(f"out of range: {r['video_path']} annotated to {iv[1]}s, video {r['duration_s']}s")
         except (TypeError, ValueError):
             pass
-print(f'\n标注区间越界总数: {n_over}')
+print(f'\ntotal out-of-range annotation intervals: {n_over}')
 
-# ---------- 6. 每被试视频完整度 ----------
-print('\n=== 视频数不足7个的受试者（17-78布局）===')
+# ---------- 6. per-subject video completeness ----------
+print('\n=== subjects with fewer than 7 videos (17-78 layout) ===')
 per_sub = defaultdict(int)
 for r in out_rows:
     if r['layout'] == '17-78': per_sub[r['subject_id']] += 1
 for sid in sorted(per_sub):
-    if per_sub[sid] != 7: print(f'  被试 {sid}: {per_sub[sid]} 个')
+    if per_sub[sid] != 7: print(f'  subject {sid}: {per_sub[sid]} items')

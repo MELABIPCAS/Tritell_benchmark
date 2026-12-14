@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v49：PECL（ICCV 2023）在本数据集上的适配实现（adapted implementation）
-官方：https://github.com/NMS05/Audio-Visual-Deception-Detection-DOLOS-Dataset-and-Parameter-Efficient-Crossmodal-Learning
-保留官方：模型结构（cnn_face+ViT-B/16 前4层 efficient_conv adapter；Wav2Vec2-base 前4层
-  efficient_conv adapter；PAVF cross2 逐层交叉融合；64 token；batch16；30 epochs；Adam；
-  plain CE；seeds 2222/321；音频重采样定长公式 321.893491124260*num_tokens/duration）。
-适配点（论文须披露）：
-  ① torchaudio 在 torch2.15 环境不可用 → Wav2Vec2-base 改用 transformers 加载
-    （facebook/wav2vec2-base，同一官方 checkpoint），音频读/重采样用 soundfile/librosa；
-  ② 分类头支持 3 类（T2），官方仅二元；
-  ③ 官方在测试集上选最优 epoch（best-on-test）——违反本项目统计纪律，改为终轮评估、
-    不做 checkpoint 选择；lr 由训练集内部被试级 val 选定（--lr_select 模式）；
-  ④ 数据为本数据集 all 条件片段（同次说话视频，视听同步），online 按 t_start/t_end 切音频；
-  ⑤ MUMIN 辅助监督未复现（本数据集无 MUMIN 标注）。
-输出：/home/lijt/pecl/oof/{task}_{proto}_seed{s}.npz（names/y/sid/prob/config）
-      日志行 [PECL/{task}/{proto}]；结尾 PECL_ALL_DONE
-用法: venv/bin/python train_pecl_v49.py <gpu> [--tasks T1,T2,CSvsZQ,ZQvsJQ] [--lr 1e-4]
+"""v49: adapted implementation of PECL (ICCV 2023) on this dataset
+official: https://github.com/NMS05/Audio-Visual-Deception-Detection-DOLOS-Dataset-and-Parameter-Efficient-Crossmodal-Learning
+kept from official: model structure (cnn_face + ViT-B/16 first-4-layer efficient_conv adapter; Wav2Vec2-base first 4 layers
+  efficient_conv adapter; PAVF cross2 layer-wise cross fusion; 64 tokens; batch16; 30 epochs; Adam;
+  plain CE; seeds 2222/321; audio resampling fixed-length formula 321.893491124260*num_tokens/duration).
+adaptation points (must be disclosed in the paper):
+  (1) torchaudio is unavailable in the torch 2.15 environment -> load Wav2Vec2-base via transformers instead
+    (facebook/wav2vec2-base, the same official checkpoint); audio reading/resampling via soundfile/librosa;
+  (2) the classification head supports 3 classes (T2); the official one is binary only;
+  (3) the official code selects the best epoch on the test set (best-on-test) -- violating this project's statistical discipline; changed to final-round evaluation,
+    no checkpoint selection; lr is chosen by a subject-level val inside the training set (--lr_select mode);
+  (4) data are all-condition segments of this dataset (same-session speaking videos, audio-visual synchronized); audio sliced online by t_start/t_end;
+  (5) MUMIN auxiliary supervision is not reproduced (this dataset has no MUMIN annotations).
+output: /home/lijt/pecl/oof/{task}_{proto}_seed{s}.npz (names/y/sid/prob/config)
+      log lines [PECL/{task}/{proto}]; ends with PECL_ALL_DONE
+usage: venv/bin/python train_pecl_v49.py <gpu> [--tasks T1,T2,CSvsZQ,ZQvsJQ] [--lr 1e-4]
       [--lr_select] [--smoke]
 """
 
@@ -51,7 +51,7 @@ NUM_TOKENS = 64
 FRAME_SIZE = 160
 TARGET_SAMPLES = int(round(321.893491124260 * NUM_TOKENS))  # 20601
 
-# ---------------- 数据 ----------------
+# ---------------- Data ----------------
 segs_meta = {f"{int(r['subject_id'])}-{r['strategy_code']}-{r['modality']}__{r['seg_id'].split('/')[-1]}":
              (float(r['t_start']), float(r['t_end']),
               f"{int(r['subject_id'])}-{r['strategy_code']}-{r['modality']}",
@@ -63,7 +63,7 @@ LABEL_BIN = {'truth': 0, 'deception': 1}
 LABEL_T2 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 
 class PeclDataset(Dataset):
-    """适配版 AudioVisualDataset：本数据集布局 + 多类标签；重采样/取帧逻辑同官方"""
+    """Adapted AudioVisualDataset: this dataset's layout + multi-class labels; resampling/frame-sampling logic same as official"""
     def __init__(self, csv_path, task):
         self.task = task
         self.items = []
@@ -101,7 +101,7 @@ class PeclDataset(Dataset):
             w = w[:TARGET_SAMPLES]
         else:
             w = np.pad(w, (0, TARGET_SAMPLES - len(w)))
-        # 64 帧均匀采样（官方 linspace+round 逻辑）
+        # 64-frame uniform sampling (official linspace+round logic)
         idx = np.linspace(0, it['nfr'] - 1, NUM_TOKENS).round().astype(int)
         frames = []
         files = sorted(Path(it['fdir']).glob('f*.jpg'))
@@ -123,9 +123,9 @@ def collate(batch):
     sids = [b[4] for b in batch]
     return torch.stack(waves), faces, ys, names, sids
 
-# ---------------- 模型（结构同官方，W2V2 换 transformers 加载） ----------------
+# ---------------- Model (structure same as official; W2V2 loaded via transformers) ----------------
 class AttnOnly(nn.Module):
-    """HF Wav2Vec2Attention 返回 tuple，包一层以对齐 torchaudio SelfAttention 行为"""
+    """HF Wav2Vec2Attention returns a tuple; wrap it to match torchaudio SelfAttention behavior"""
     def __init__(self, attn):
         super().__init__()
         self.attn = attn
@@ -147,7 +147,7 @@ class Efficient_Conv_Pass(nn.Module):
         return self.adapter_norm(up + x)
 
 class w2v2_adapter_conv_hf(nn.Module):
-    """官方 w2v2_adapter_conv，输入层换成 HF Wav2Vec2EncoderLayer 的属性"""
+    """Official w2v2_adapter_conv with input layers replaced by HF Wav2Vec2EncoderLayer attributes"""
     def __init__(self, layer):
         super().__init__()
         self.attention = nn.Sequential(AttnOnly(layer.attention), layer.dropout, layer.layer_norm)
@@ -163,7 +163,7 @@ class w2v2_adapter_conv_hf(nn.Module):
         return self.adapter_norm2(ffn)
 
 class vit_adapter_conv(nn.Module):
-    """官方 vit_adapter_conv（torchvision EncoderBlock 属性 ln_1/self_attention/dropout/ln_2/mlp）"""
+    """Official vit_adapter_conv (torchvision EncoderBlock attributes ln_1/self_attention/dropout/ln_2/mlp)"""
     def __init__(self, layer):
         super().__init__()
         self.ln1 = layer.ln_1
@@ -232,7 +232,7 @@ class CrossFusionModule(nn.Module):
         return self.project_bottleneck(torch.cat((atten_audio, atten_visual), dim=1).transpose(1, 2))
 
 class PeclFusion(nn.Module):
-    """官方 Fusion(cross2, num_encoders=4, adapter=efficient_conv)，分类头支持 num_classes"""
+    """Official Fusion(cross2, num_encoders=4, adapter=efficient_conv); the classification head supports num_classes"""
     def __init__(self, num_classes=2, num_encoders=4):
         super().__init__()
         from transformers import Wav2Vec2Model
@@ -265,7 +265,7 @@ class PeclFusion(nn.Module):
                                         nn.Dropout(p=0.5), nn.Linear(64, num_classes))
 
     def forward(self, wave, faces):
-        # 音频前端（官方冻结链路；HF 结构等价拆解）
+        # audio frontend (official frozen pipeline; HF structurally-equivalent decomposition)
         x = self.w2v2_feature_extractor(wave)
         if isinstance(x, tuple):
             x = x[0]
@@ -275,7 +275,7 @@ class PeclFusion(nn.Module):
             x = x[0]
         x = x + self.w2v2_pos_conv(x)
         audios = self.w2v2_drop(self.w2v2_ln(x))                # (B,64,768)
-        # 视觉前端
+        # visual frontend
         b_s, nf, C, H, W = faces.shape
         f = self.cnn_feature_extractor(faces.reshape(b_s * nf, C, H, W))
         f = f.reshape(b_s, nf, 256)
@@ -288,7 +288,7 @@ class PeclFusion(nn.Module):
         fused = torch.cat(feat_ls, dim=-1)
         return torch.mean(self.classifier(fused), 1)
 
-# ---------------- 训练/评估 ----------------
+# ---------------- Training/evaluation ----------------
 def run_split(task, proto, tr_csv, te_csv, num_classes, lr, seed, epochs, tag_extra=''):
     random.seed(seed); np.random.seed(seed)
     torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
@@ -298,8 +298,8 @@ def run_split(task, proto, tr_csv, te_csv, num_classes, lr, seed, epochs, tag_ex
     te_dl = DataLoader(te_ds, batch_size=16, shuffle=False, num_workers=4,
                        collate_fn=collate)
     model = PeclFusion(num_classes=num_classes).to(DEV)
-    opt = torch.optim.Adam(model.parameters(), lr=lr)   # 官方：全可训练参数一个 Adam
-    ce = nn.CrossEntropyLoss()                          # 官方：plain CE
+    opt = torch.optim.Adam(model.parameters(), lr=lr)   # official: one Adam over all trainable parameters
+    ce = nn.CrossEntropyLoss()                          # official: plain CE
     for ep in range(epochs):
         model.train()
         for waves, faces, ys, _, _ in tr_dl:
@@ -309,7 +309,7 @@ def run_split(task, proto, tr_csv, te_csv, num_classes, lr, seed, epochs, tag_ex
             loss = ce(model(waves, faces), ys)
             loss.backward()
             opt.step()
-    # 终轮评估（不选 checkpoint）
+    # final-round evaluation (no checkpoint selection)
     model.eval()
     probs, ys_all, names, sids = [], [], [], []
     with torch.no_grad():
@@ -353,7 +353,7 @@ def main():
     SEEDS = (2222,) if args.smoke else (2222, 321)
 
     if args.lr_select:
-        # 训练集内部被试级 val（fixed/train 的 212 段按被试 85/15 切，seed 0）选 lr
+        # subject-level val inside the training set (the 212 fixed/train segments split 85/15 by subject, seed 0) for lr selection
         base = list(csv.DictReader(open(PROTO / 'T1/fixed__train.csv', encoding='utf-8')))
         sids = sorted({int(segs_meta[r['file_name']][4]) for r in base})
         rng = np.random.default_rng(0)

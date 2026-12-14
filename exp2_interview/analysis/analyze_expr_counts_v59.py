@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v59：说谎 vs 诚实条件下表情/AU 激活次数与强度的组间比较
-问题：说谎时表情/微表情（以 AU 激活与表情切换为代理）次数是否更多？
-数据：face_v15_seg_frames/*.npz（549 段 × 12 帧：aus(12,20) 概率、emos(12,7)）
-指标（每段）：
-  au_events   = 20 个 AU 的 0/1(>0.5) 序列中 0→1 跳变总数（激活事件次数）
-  au_density  = 每帧平均激活 AU 数（p>0.5）
-  au_breadth  = 段内曾激活的 AU 种类数
-  au_intens   = AU 强度总和均值
-  emo_switches= 12 帧 argmax 表情的切换次数（表情变化次数）
-  emo_nonneut = 非中性帧比例
-  emo_intens  = 每帧最大表情概率均值
-检验：CS vs (ZQ+JQ) Mann-Whitney + 被试级配对 Wilcoxon（CS/ZQ、CS/JQ、CS/ deception 均值）；
-      三策略 Kruskal-Wallis + BH-FDR；按 modality（all/expression）分层。
-输出：/home/lijt/v59_expr_counts.csv + 控制台汇总；结尾 V59_DONE
+"""v59: group comparison of expression/AU activation counts and intensities between deceptive and HTT conditions
+question: are expressions/micro-expressions (proxied by AU activations and expression switches) more frequent when lying?
+data: face_v15_seg_frames/*.npz (549 segments x 12 frames: aus(12,20) probabilities, emos(12,7))
+metrics (per segment):
+  au_events   = total number of 0->1 transitions in the 0/1 (>0.5) sequences of the 20 AUs (activation events)
+  au_density  = mean number of active AUs per frame (p>0.5)
+  au_breadth  = number of distinct AUs ever activated within the segment
+  au_intens   = mean of summed AU intensities
+  emo_switches= number of argmax-expression switches over 12 frames (expression changes)
+  emo_nonneut = proportion of non-neutral frames
+  emo_intens  = mean of the max expression probability per frame
+tests: CS vs (ZQ+JQ) Mann-Whitney + subject-level paired Wilcoxon (CS/ZQ, CS/JQ, CS/deception means);
+      three-strategy Kruskal-Wallis + BH-FDR; stratified by modality (all/expression).
+output: /home/lijt/v59_expr_counts.csv + console summary; ends with V59_DONE
 """
 
 import os
@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import mannwhitneyu, kruskal, wilcoxon
 def multipletests(pvals, method='fdr_bh'):
-    """BH-FDR 内置实现（服务器无 statsmodels）"""
+    """Built-in BH-FDR implementation (statsmodels not available on the server)"""
     p = np.asarray(pvals, dtype=float); n = len(p)
     order = np.argsort(p)
     ranked = p[order] * n / (np.arange(n) + 1)
@@ -61,37 +61,37 @@ for f in sorted(glob.glob(f'{FE}/face_v15_seg_frames/*.npz')):
                      emo_intens=float(emos.max(1).mean())))
 
 df = pd.DataFrame(rows)
-print('n =', len(df), ' 策略分布:', df.code.value_counts().to_dict(), flush=True)
+print('n =', len(df), ' strategy distribution:', df.code.value_counts().to_dict(), flush=True)
 df['grp'] = np.where(df.code == 'CS', 'truth', 'deception')
 METRICS = ['au_events', 'au_density', 'au_breadth', 'au_intens',
            'emo_switches', 'emo_nonneut', 'emo_intens']
 
-# 描述统计（中位数）
+# descriptive statistics (median)
 desc = df.groupby('code')[METRICS].median().round(3)
-print('\n== 各策略中位数 ==\n', desc.to_string(), flush=True)
+print('\n== medians by strategy ==\n', desc.to_string(), flush=True)
 
-# 三策略 KW + FDR
+# three-strategy KW + FDR
 p_kw = []
 for m in METRICS:
     gs = [df.loc[df.code == c, m] for c in ['CS', 'ZQ', 'JQ']]
     p_kw.append(kruskal(*gs).pvalue)
 rej, p_fdr, _, _ = multipletests(p_kw, method='fdr_bh')
-print('\n== 三策略 Kruskal-Wallis（BH-FDR） ==', flush=True)
+print('\n== three-strategy Kruskal-Wallis (BH-FDR) ==', flush=True)
 for m, p, q, r in zip(METRICS, p_kw, p_fdr, rej):
     print(f'  {m:14s} p={p:.4f} q={q:.4f} {"*" if r else ""}', flush=True)
 
-# 说谎 vs 诚实 Mann-Whitney + 被试配对 Wilcoxon
-print('\n== 诚实(CS) vs 说谎(ZQ+JQ) ==', flush=True)
+# lying vs HTT Mann-Whitney + subject-paired Wilcoxon
+print('\n== honest truth-telling (CS) vs lying (ZQ+JQ) ==', flush=True)
 p_mw = []
 for m in METRICS:
     a = df.loc[df.grp == 'truth', m]; b = df.loc[df.grp == 'deception', m]
     p_mw.append(mannwhitneyu(a, b).pvalue)
-    print(f'  {m:14s} 中位 {a.median():.3f} vs {b.median():.3f}  MW p={p_mw[-1]:.4f}', flush=True)
+    print(f'  {m:14s} median {a.median():.3f} vs {b.median():.3f}  MW p={p_mw[-1]:.4f}', flush=True)
 rej, p_fdr2, _, _ = multipletests(p_mw, method='fdr_bh')
 for m, q, r in zip(METRICS, p_fdr2, rej):
     print(f'    {m:14s} q={q:.4f} {"*" if r else ""}', flush=True)
 
-print('\n== 被试级配对（每人策略均值，Wilcoxon） ==', flush=True)
+print('\n== subject-level pairing (per-person strategy means, Wilcoxon) ==', flush=True)
 piv = df.pivot_table(index='sid', columns='code', values=METRICS, aggfunc='mean')
 for m in METRICS:
     line = f'  {m:14s}'
@@ -103,8 +103,8 @@ for m in METRICS:
             line += f'  {pair[0]}vs{pair[1]}: {a.median():.2f}→{b.median():.2f} p={w.pvalue:.4f} (n={len(a)})'
     print(line, flush=True)
 
-# 分模态
-print('\n== 分模态：说谎-诚实 中位差（deception − truth） ==', flush=True)
+# by modality
+print('\n== by modality: lying-honest median difference (deception - truth) ==', flush=True)
 for mod in ['all', 'expression']:
     sub = df[df['mod'] == mod]
     if len(sub) < 30:

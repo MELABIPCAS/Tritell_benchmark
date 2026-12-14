@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v51a：AFFAKT 源域特征提取——FERV39k（38,935 段）经 MAE-DFER（DFEW 监督权重）
-官方 AFFAKT 要求：HDF5 {features (N,512), labels (N,), probs (N,1,7)}。
-披露点：官方 FERV39k 微调权重发布于 Google Drive，本机/服务器均不可达，
-改用同源 DFEW 5 折监督权重（与项目 S0 基线同一提取器），5 折特征/概率取均值。
-并行：按 22 个 scene 目录分片，每 GPU 一个进程。
-用法: venv/bin/python extract_ferv39k_source_v51a.py <gpu> <worker_idx> <n_workers>
+"""v51a: AFFAKT source-domain feature extraction -- FERV39k (38,935 clips) through MAE-DFER (DFEW-supervised weights)
+official AFFAKT requirement: HDF5 {features (N,512), labels (N,), probs (N,1,7)}.
+disclosure: the official FERV39k fine-tuned weights are released on Google Drive, unreachable from both the local machine and the server,
+instead use the same-source DFEW 5-fold supervised weights (the same extractor as the project's S0 baseline); average features/probabilities over the 5 folds.
+parallelism: shard by the 22 scene directories, one process per GPU.
+usage: venv/bin/python extract_ferv39k_source_v51a.py <gpu> <worker_idx> <n_workers>
 """
 import os, sys, types
 GPU = sys.argv[1] if len(sys.argv) > 1 else '2'
@@ -34,7 +34,7 @@ from modeling_finetune import vit_base_dim512_no_depth_patch16_160
 SRC = Path('/data/FERV39k/0_7_LabelClips')
 OUT = Path('/home/lijt/ferv39k_feats_official')
 OUT.mkdir(exist_ok=True)
-CKPTS = [f'{REPO}/saved/model/finetuning/ferv39k_supervised/ferv39k.pth']  # 官方 FERV39k 监督权重
+CKPTS = [f'{REPO}/saved/model/finetuning/ferv39k_supervised/ferv39k.pth']  # official FERV39k supervised weights
 EMOS = sorted(['Angry', 'Disgust', 'Fear', 'Happy', 'Neutral', 'Sad', 'Surprise'])
 E2I = {e: i for i, e in enumerate(EMOS)}
 MEAN = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1)
@@ -53,8 +53,8 @@ for sc in my_scenes:
 print(f'worker{W_IDX} gpu{GPU}: scenes={my_scenes} clips={len(items)}', flush=True)
 
 def load_clip(path):
-    """ffmpeg CLI 子进程解码（cv2/ffmpeg 句柄在多进程重复 open/close 下线程泄漏死等）。
-    scale=160:160 不保持宽高比（与原 cv2.resize 行为一致）。"""
+    """Decode via ffmpeg CLI subprocess (cv2/ffmpeg handles deadlock from thread leaks under repeated open/close in multiprocessing).
+    scale=160:160 without preserving aspect ratio (consistent with the original cv2.resize behavior)."""
     try:
         out = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path),
                               '-vf', 'scale=160:160', '-f', 'rawvideo',
@@ -84,7 +84,7 @@ def load_model(cp):
     model.load_state_dict(sd, strict=False)
     return model.eval().cuda().half()
 
-# 断点续跑：按折保存，加载旧分片后从下一折继续
+# resume: save per fold, load old shards and continue from the next fold
 keys, embs, probs, labels = [], [], [], []
 pos = {}
 fold0 = 0

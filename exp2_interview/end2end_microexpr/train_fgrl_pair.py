@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v20d：FGRL（CVPRW 2021，面部图表征学习 + AU 融合）适配本数据集
-输入：features/fgrl_patches/{name}.npy（30×7×7，MagNet 放大 + mediapipe 30 节点补丁缓存）
-邻接矩阵：9×9 AU 共现矩阵（AU_CODE=[1,2,4,10,12,14,15,17,25]），按官方 compute_adj.py
-         的归一化方式（共现计数 / 各 AU 出现数），每个划分用训练集统计生成
-模型：models/FMER.py FMER（图学习 + AU-GCN + 融合）
-训练：Adam lr=1e-4，100 epochs，batch 64，类权重 CE，3 seeds
-任务：T1/T2/情绪 × fixed/5fold；结尾 FGRL_DONE
-用法: venv/bin/python train_fgrl_v20d.py <gpu>
+"""v20d: FGRL (CVPRW 2021, facial graph representation learning + AU fusion) adapted to this dataset
+input: features/fgrl_patches/{name}.npy (30x7x7, MagNet magnification + mediapipe 30-node patch cache)
+adjacency matrix: 9x9 AU co-occurrence matrix (AU_CODE=[1,2,4,10,12,14,15,17,25]), following the official compute_adj.py
+         normalization (co-occurrence counts / per-AU occurrence counts), generated from training-set statistics for each split
+model: models/FMER.py FMER (graph learning + AU-GCN + fusion)
+training: Adam lr=1e-4, 100 epochs, batch 64, class-weighted CE, 3 seeds
+tasks: T1/T2/emotion x fixed/5fold; ends with FGRL_DONE
+usage: venv/bin/python train_fgrl_v20d.py <gpu>
 """
 
 import os
@@ -117,7 +117,7 @@ def run_task(tag, labels, num_classes):
               f'F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
 
-# ---- v48：配对任务（CSvsZQ / ZQvsJQ），复用上方 run_task 与数据装配 ----
+# ---- v48: pairwise tasks (CSvsZQ / ZQvsJQ), reusing run_task and data assembly above ----
 for pair_name, (ca, cb) in [('CSvsZQ', ('CS', 'ZQ')), ('ZQvsJQ', ('ZQ', 'JQ'))]:
     idx = [i for i, s in enumerate(samples) if s['code'] in (ca, cb)]
     X_all, samples_all = X, samples

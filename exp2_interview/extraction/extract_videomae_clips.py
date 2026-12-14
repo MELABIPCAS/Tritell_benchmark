@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""片段内 clip 序列特征：把每个标注片段切成最多 4 个连续 clip，每 clip 16 帧过 VideoMAE，
-输出 (4, 1024) 序列特征（mean 池化，不带 std），供时序模型使用。
-用法: python extract_videomae_clips.py <gpu_id>
-输出: features/videomae_clips/<sid>/<名字>/seg<i>.npy  shape=(4,1024)，不足补零 + mask 行
+"""Within-segment clip-sequence features: cut each annotated segment into at most 4 consecutive clips, 16 frames each through VideoMAE,
+output (4, 1024) sequence features (mean pooling, no std) for temporal models.
+usage: python extract_videomae_clips.py <gpu_id>
+output: features/videomae_clips/<sid>/<name>/seg<i>.npy  shape=(4,1024), zero-padded + mask rows
       features/videomae_clips_mask/...seg<i>.npy  shape=(4,) 0/1
 """
 
@@ -35,7 +35,7 @@ proc = VideoMAEImageProcessor.from_pretrained('MCG-NJU/videomae-large')
 model = VideoMAEModel.from_pretrained('MCG-NJU/videomae-large').to(device).eval()
 
 segs = list(csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv', encoding='utf-8-sig')))
-print(f'片段数: {len(segs)}', flush=True)
+print(f'segments: {len(segs)}', flush=True)
 
 done = fail = 0
 for i, r in enumerate(segs):
@@ -54,7 +54,7 @@ for i, r in enumerate(segs):
                       and f0 <= int(fp.stem) <= f1)
         if not cand:
             fail += 1; continue
-        # 均分成 N_CLIPS 段，每段采 16 帧
+        # split evenly into N_CLIPS parts, sampling 16 frames each
         chunks = np.array_split(np.arange(len(cand)), N_CLIPS)
         feats, mask = [], []
         for ch in chunks:

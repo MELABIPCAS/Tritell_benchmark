@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""extract_116_marlin_v62.py：1-16 批次片段级 MARLIN 特征 (768d)
-输入: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg（12 帧 224×224）
-预处理照抄 v19：RGB/255，(B,3,16,224,224)；16 帧窗步长 8；<16 帧复制尾帧补齐；多窗均值池化
-输出: features/marlin_seg/{trial}__seg{N}.npy（扁平命名，与 17-78 既有 549 个文件同构）
-用法: /home/lijt/deception_work/venv/bin/python extract_116_marlin_v62.py <gpu>
+"""extract_116_marlin_v62.py: batch 1-16 segment-level MARLIN features (768d)
+input: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg (12 frames 224x224)
+preprocessing copied from v19: RGB/255, (B,3,16,224,224); 16-frame windows stride 8; pad short clips by duplicating the last frame; multi-window mean pooling
+output: features/marlin_seg/{trial}__seg{N}.npy (flat naming, isomorphic to the existing 549 files of 17-78)
+usage: /home/lijt/deception_work/venv/bin/python extract_116_marlin_v62.py <gpu>
 """
 
 import os

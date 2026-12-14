@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""extract_116_videomae_v62.py：1-16 批次片段级 VideoMAE-large 特征
-输入: splits/seg_master_1_16_exp2.csv（t_start/t_end 秒，30fps）
-解码: 被试16 expression 优先用同目录 -PNG 逐帧；其余 cv2 顺序解码 AVI
-窗口内均匀采 16 帧（不足复制尾帧补齐），mean‖std 拼接 2048d
-输出: features/videomae_seg/{sid}/{sid}-{code}-{sfx}/segN.npy（与 17-78 同构）
-注意: 不写 videomae_seg_meta.csv
-用法: python extract_116_videomae_v62.py <gpu>
+"""extract_116_videomae_v62.py: batch 1-16 segment-level VideoMAE-large features
+input: splits/seg_master_1_16_exp2.csv (t_start/t_end seconds, 30fps)
+decoding: for subject 16 expression prefer the -PNG per-frame files in the same directory; otherwise decode the AVI sequentially with cv2
+uniformly sample 16 frames within the window (pad by duplicating the last frame if short), mean||std concat to 2048d
+output: features/videomae_seg/{sid}/{sid}-{code}-{sfx}/segN.npy (isomorphic to 17-78)
+note: do not write videomae_seg_meta.csv
+usage: python extract_116_videomae_v62.py <gpu>
 """
 
 import os
@@ -59,7 +59,7 @@ def pick_indices(f0, f1, avail):
     return [int(sel[j]) for j in idx]
 
 
-# 按 video_path 分组，一次解码服务同试次全部片段
+# group by video_path: one decode serves all segments of the same trial
 groups = defaultdict(list)
 for r in segs:
     groups[r['video_path']].append(r)

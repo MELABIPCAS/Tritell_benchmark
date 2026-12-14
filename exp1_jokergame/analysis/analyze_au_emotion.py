@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 全量标注(401事件/40人) AU·情绪·效价 描述性分析
-输入: /home/lijt/exp1/annotations_exp1.csv (v1 全量)
-输出: /home/lijt/exp1/au_emotion_v1/ 下 6 个 CSV + 控制台摘要
+"""Exp1 full-annotation (401 events / 40 subjects) descriptive analysis of AU, emotion, and valence
+input: /home/lijt/exp1/annotations_exp1.csv (v1 full)
+output: 6 CSVs under /home/lijt/exp1/au_emotion_v1/ + console summary
 """
 
 import os
@@ -18,8 +18,8 @@ os.makedirs(OUT, exist_ok=True)
 
 ann = pd.read_csv(f'{E1}/annotations_exp1.csv', encoding='utf-8-sig')
 ann['subject_id'] = ann['subject_id'].astype(int)
-STRAT = {'CS': '诚实', 'JQ': '说假话欺骗', 'ZQ': '说真话欺骗'}
-MOD = {'static': '静态图片', 'dyn_silent': '动态不说话', 'dyn_speech': '动态说话'}
+STRAT = {'CS': 'honest truth-telling', 'JQ': 'falsehood-based deception', 'ZQ': 'deceptive truth-telling'}
+MOD = {'static': 'static image', 'dyn_silent': 'dynamic silent', 'dyn_speech': 'dynamic speaking'}
 
 def split_au(s):
     if pd.isna(s): return []
@@ -35,22 +35,22 @@ def parse_au_intensity(s):
         if m: out[int(m.group(1))] = INT_MAP[m.group(2).upper()]
     return out
 
-# ---------- 1) 事件数 策略×模态 ----------
+# ---------- 1) event counts strategy x modality ----------
 ct = ann.groupby(['strategy_code','modality']).size().unstack(fill_value=0)
-ct['合计'] = ct.sum(axis=1)
+ct['total'] = ct.sum(axis=1)
 ct.to_csv(f'{OUT}/events_by_strategy_modality.csv', encoding='utf-8-sig')
 
-# ---------- 2) 情绪类别 × 策略 ----------
+# ---------- 2) emotion category x strategy ----------
 em = ann.groupby(['strategy_code','emotion'], dropna=False).size().unstack(fill_value=0)
 em_pct = (em.T / em.sum(axis=1)).T.round(4)
 em.to_csv(f'{OUT}/emotion_by_strategy.csv', encoding='utf-8-sig')
 em_pct.to_csv(f'{OUT}/emotion_by_strategy_pct.csv', encoding='utf-8-sig')
 
-# ---------- 3) 效价 × 策略 ----------
+# ---------- 3) valence x strategy ----------
 va = ann.groupby(['strategy_code','valence'], dropna=False).size().unstack(fill_value=0)
 va.to_csv(f'{OUT}/valence_by_strategy.csv', encoding='utf-8-sig')
 
-# ---------- 4) AU 频次与平均强度（表情/视线/头转） ----------
+# ---------- 4) AU frequency and mean intensity (expression/gaze/head-turn) ----------
 rows = []
 for strat in ['CS','JQ','ZQ']:
     sub = ann[ann.strategy_code==strat]
@@ -79,7 +79,7 @@ for strat in ['CS','JQ','ZQ']:
 audf = pd.DataFrame(rows)
 audf.to_csv(f'{OUT}/au_freq_by_strategy.csv', index=False, encoding='utf-8-sig')
 
-# ---------- 5) 窗口时长与表情强度 ----------
+# ---------- 5) window duration and expression intensity ----------
 dyn = ann[ann.modality!='static'].copy()
 dyn['dur'] = dyn['t_end'] - dyn['t_start']
 dur = dyn.groupby(['strategy_code','modality'])['dur'].agg(['count','mean','std','min','max']).round(3)
@@ -87,25 +87,25 @@ dur.to_csv(f'{OUT}/window_duration_by_strategy_modality.csv', encoding='utf-8-si
 inten = ann.groupby('strategy_code')['expr_intensity'].agg(['count','mean','std']).round(3)
 inten.to_csv(f'{OUT}/expr_intensity_by_strategy.csv', encoding='utf-8-sig')
 
-# ---------- 6) 被试级事件覆盖 ----------
+# ---------- 6) per-subject event coverage ----------
 persub = ann.groupby('subject_id').size().rename('events').reset_index()
 persub.to_csv(f'{OUT}/events_per_subject.csv', index=False, encoding='utf-8-sig')
 
-# ---------- 摘要 ----------
-print('=== 事件数 策略×模态 ===');  print(ct.to_string())
-print('\n=== 情绪类别 × 策略(行%) ===');  print(em_pct.to_string())
-print('\n=== 效价 × 策略 ===');  print(va.to_string())
-print('\n=== 各策略 Top8 表情AU (count/rate/mean_intensity) ===')
+# ---------- Summary ----------
+print('=== event counts strategy x modality ===');  print(ct.to_string())
+print('\n=== emotion category x strategy (row %) ===');  print(em_pct.to_string())
+print('\n=== valence x strategy ===');  print(va.to_string())
+print('\n=== Top8 expression AUs by strategy (count/rate/mean_intensity) ===')
 for s in ['CS','JQ','ZQ']:
     top = audf[(audf.strategy==s)&(audf.au_type=='expression')].head(8)
     print(s, ':', ', '.join(f"AU{r.au}({r.count},{r.rate:.2f},{r.mean_intensity:.1f})" if pd.notna(r.mean_intensity) else f"AU{r.au}({r.count},{r.rate:.2f})" for _,r in top.iterrows()))
-print('\n=== 视线/头转 AU 出现 ===')
+print('\n=== gaze/head-turn AU occurrence ===')
 for s in ['CS','JQ','ZQ']:
     g = audf[(audf.strategy==s)&(audf.au_type=='gaze')]
     h = audf[(audf.strategy==s)&(audf.au_type=='head')]
     print(s, 'gaze:', dict(zip(g.au, g['count'])), '| head:', dict(zip(h.au, h['count'])))
-print('\n=== 动态窗口时长(秒) ===');  print(dur.to_string())
-print('\n=== 表情强度1-5 ===');  print(inten.to_string())
-print('\n=== 被试覆盖 ===')
-print('40人 每人事件 min/mean/max: %d/%.1f/%d' % (persub.events.min(), persub.events.mean(), persub.events.max()))
+print('\n=== dynamic window duration (seconds) ===');  print(dur.to_string())
+print('\n=== expression intensity 1-5 ===');  print(inten.to_string())
+print('\n=== subject coverage ===')
+print('40 subjects, events per person min/mean/max: %d/%.1f/%d' % (persub.events.min(), persub.events.mean(), persub.events.max()))
 print('EXP1_AU_EMOTION_DONE')

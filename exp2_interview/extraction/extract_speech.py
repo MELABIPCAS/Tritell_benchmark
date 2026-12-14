@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v18b：语音相位特征 v2（基于 v18 诊断改进）
-诊断结论：录音是被试近讲麦克风，提问者语音不可见（能量包络只有一个语音突发=被试回答）。
-因此：
-  A) 应答潜伏期改用代理指标 onset_delay = 试次开始 → 首个语音突发起点
-     （录制在提问前后开始，该延迟反映"听到问题→开口作答"的反应时）
-  B) 回答内部停顿结构：对 standalone voice 音轨用细粒度 VAD（min_silence=150ms）
-     提取 n_pauses / pause_mean / pause_max / pause_total / speech_ratio /
+"""v18b: speech-phase features v2 (improved from v18 diagnostics)
+diagnosis: the recording is from the subject's close-talk microphone; the interviewer's speech is not visible (the energy envelope has only one speech burst = the subject's answer).
+Therefore:
+  A) response latency uses the proxy metric onset_delay = trial start -> first speech burst onset
+     (the recording starts around the question, so this latency reflects the reaction time from "hearing the question" to "starting to answer")
+  B) within-answer pause structure: fine-grained VAD (min_silence=150ms) on standalone voice tracks
+     extract n_pauses / pause_mean / pause_max / pause_total / speech_ratio /
      articulation_ratio / burst_dur
-输出：
-  features/speech_onset_v18b.csv   onset_delay（all 音轨 + voice 音轨）
-  features/voice_pause_v18b.csv   回答内停顿结构（voice 音轨，17-78 + 1-16）
-日志输出 KW + FDR 组间检验，结尾 V18B_DONE
-用法: venv/bin/python extract_speech_v18b.py
+output:
+  features/speech_onset_v18b.csv   onset_delay (all track + voice track)
+  features/voice_pause_v18b.csv   within-answer pause structure (voice track, 17-78 + 1-16)
+the log outputs KW + FDR group tests; ends with V18B_DONE
+usage: venv/bin/python extract_speech_v18b.py
 """
 
 import os
@@ -39,7 +39,7 @@ def fdrcorrection(ps):
     q_full = np.empty(n); q_full[order] = q
     return q_full <= 0.05, q_full
 
-# ---------------- VAD（silero，细粒度） ----------------
+# ---------------- VAD (silero, fine-grained) ----------------
 import torch
 torch.set_num_threads(4)
 silero, utils = torch.hub.load(repo_or_dir='snakers4/silero-vad', model='silero_vad',
@@ -61,7 +61,7 @@ def load_wav(wav):
         y = librosa.resample(y.astype(np.float32), orig_sr=sr, target_sr=SR); sr = SR
     return y.astype(np.float32), sr
 
-# ---------------- A) onset_delay：all 音轨 + voice 音轨 ----------------
+# ---------------- A) onset_delay: all-track + voice-track ----------------
 onset_rows = []
 sources = []
 for wav in sorted((WORK / 'audio16k/video_tracks/17-78').rglob('*-all.wav')):
@@ -90,8 +90,8 @@ for i, (wav, sid, code, src) in enumerate(sources):
                            'onset_ratio': round(onset/dur, 4),
                            'n_speech_segs': len(segs),
                            'speech_total': round(sum(e-s for s, e in segs), 3)})
-        # 回答主体 = 覆盖最大能量的连续区（用最长 seg 起止外扩为 burst）
-        # 停顿结构：整个音轨内 seg 间隔（回答内停顿）
+        # answer body = the continuous region covering the maximum energy (extend the longest seg boundaries outward into a burst)
+        # pause structure: seg gaps within the whole track (within-answer pauses)
         pauses = [segs[j+1][0]-segs[j][1] for j in range(len(segs)-1)]
         speech_t = sum(e-s for s, e in segs)
         burst_start, burst_end = segs[0][0], segs[-1][1]
@@ -131,12 +131,12 @@ def kw_report(rows, feats, tag):
     if names:
         rej, q = fdrcorrection(ps)
         for j in np.argsort(q):
-            sig = ' *显著*' if rej[j] else ''
+            sig = ' *significant*' if rej[j] else ''
             print(f'{names[j]}: p={ps[j]:.4f} q={q[j]:.4f}{sig} medians={meds[names[j]]}', flush=True)
 
-kw_report(onset_rows, ['onset_delay', 'onset_ratio'], '应答潜伏期代理（onset_delay）')
+kw_report(onset_rows, ['onset_delay', 'onset_ratio'], 'response latency proxy (onset_delay)')
 kw_report([r for r in pause_rows if r['source'].startswith('voice')],
           ['burst_dur', 'n_pauses', 'pause_mean', 'pause_max', 'pause_total',
-           'speech_ratio', 'speech_total'], '回答内停顿结构（voice 音轨）')
+           'speech_ratio', 'speech_total'], 'within-answer pause structure (voice track)')
 
 print('\nV18B_DONE', flush=True)

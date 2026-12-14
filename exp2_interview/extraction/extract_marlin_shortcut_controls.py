@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v36：采集捷径对照的特征提取（IJCV 执行清单 8/10）
-Phase 1（清单10 固定窗口）：为每个标注片段，在同一视频内抽取【等长、随机位置】的对照窗口，
-    同样 12 帧 subsample + mediapipe 检测裁剪 224×224 → features/face_crops_224_fixedwin/{seg_id}/
-Phase 2a（清单8 乱帧）：face_crops_224 打乱帧序后 MARLIN 提取 → features/marlin_seg_shuffled/
-Phase 2b：固定窗口裁剪上 MARLIN 提取 → features/marlin_seg_fixedwin/
-窗口与标注窗尽量不重叠（最多重抽 10 次；放不下则接受重叠并计数）。
-结尾 V36_DONE。用法: venv/bin/python extract_marlin_v36.py <gpu>
+"""v36: feature extraction for acquisition-shortcut controls (IJCV checklist items 8/10)
+Phase 1 (checklist 10 fixed windows): for each annotated segment, sample an [equal-length, random-position] control window within the same video,
+    same 12-frame subsample + mediapipe detection crop 224x224 -> features/face_crops_224_fixedwin/{seg_id}/
+Phase 2a (checklist 8 shuffled frames): shuffle frame order of face_crops_224, then MARLIN extraction -> features/marlin_seg_shuffled/
+Phase 2b: MARLIN extraction on fixed-window crops -> features/marlin_seg_fixedwin/
+the window should overlap the annotated window as little as possible (resample at most 10 times; accept overlap and count it if unavoidable).
+ends with V36_DONE. Usage: venv/bin/python extract_marlin_v36.py <gpu>
 """
 
 import os
@@ -35,7 +35,7 @@ for d in (CROPS_FW, MAR_SHUF, MAR_FW):
     d.mkdir(parents=True, exist_ok=True)
 SIZE, MARGIN, FPS = 224, 0.30, 30.0
 
-# ---------------- Phase 1: 固定窗口裁剪（CPU） ----------------
+# ---------------- Phase 1: fixed-window cropping (CPU) ----------------
 import mediapipe as mp
 from mediapipe.tasks.python import vision
 opts = vision.FaceDetectorOptions(
@@ -84,11 +84,11 @@ for i, r in enumerate(segs):
     f0, f1 = int(float(r['t_start']) * FPS), int(float(r['t_end']) * FPS)
     L = max(f1 - f0, 30)
     if T <= L + 30:
-        continue  # 视频太短放不下对照窗
+        continue  # video too short to fit a control window
     start = None
     for _ in range(10):
         c = int(rng.integers(0, T - L))
-        if c + L < f0 or c > f1:  # 不重叠
+        if c + L < f0 or c > f1:  # no overlap
             start = c
             break
     if start is None:
@@ -111,7 +111,7 @@ for i, r in enumerate(segs):
         print(f'[FW] {i+1}/{len(segs)} done={n_fw} overlap={overlap_cnt}', flush=True)
 print(f'[FW] fixed-window crops done={n_fw} overlap_fallback={overlap_cnt}', flush=True)
 
-# ---------------- Phase 2: MARLIN 提取（GPU） ----------------
+# ---------------- Phase 2: MARLIN extraction (GPU) ----------------
 import torch
 from marlin_pytorch import Marlin
 model = Marlin.from_online('marlin_vit_base_ytf').to('cuda').eval()
@@ -123,7 +123,7 @@ def load_frames(d, shuffle=False):
     if len(files) < 4:
         return None
     if shuffle:
-        r = np.random.default_rng(12345)  # 固定种子：所有片段同一置换逻辑
+        r = np.random.default_rng(12345)  # fixed seed: same permutation logic for all segments
         files = [files[k] for k in r.permutation(len(files))]
     imgs = [np.asarray(Image.open(f).convert('RGB'), dtype=np.float32) / 255.0 for f in files]
     arr = torch.from_numpy(np.stack(imgs))

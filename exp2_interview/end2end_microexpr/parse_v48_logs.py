@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""解析 v48 三个训练日志 → data_checklist/v48_pair_e2e.csv"""
+"""Parse the three v48 training logs -> data_checklist/v48_pair_e2e.csv"""
 import re
 import pandas as pd
 

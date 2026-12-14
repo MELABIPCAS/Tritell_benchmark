@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""基线 v3：在 split_5fold（5折）与 split_loso（留一被试）协议下复跑 v2 的特征组合。
-- 5fold: LogReg / SVM / MLP，9 种特征组合 × 2 任务
-- LOSO : LogReg / SVM（省去 MLP 控制耗时），同样配置
-输出: 每个组合打印 mean±std；结尾 BASELINES_V3_DONE
+"""Baseline v3: rerun the v2 feature combinations under split_5fold (5-fold) and split_loso (leave-one-subject-out) protocols.
+- 5fold: LogReg / SVM / MLP, 9 feature combinations x 2 tasks
+- LOSO : LogReg / SVM (MLP skipped to save time), same configs
+output: print mean+/-std for each combination; ends with BASELINES_V3_DONE
 """
 
 import os
@@ -25,7 +25,7 @@ WORK = Path(DECEPTION_WORK)
 LABEL3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 LABEL2 = {'CS': 0, 'ZQ': 1, 'JQ': 1}
 
-# ---------- 切分 ----------
+# ---------- Splits ----------
 folds_5 = {}
 for r in csv.DictReader(open(WORK / 'splits/split_5fold.csv', encoding='utf-8-sig')):
     folds_5[int(r['subject_id'])] = int(r['fold'])
@@ -33,7 +33,7 @@ K5 = sorted(set(folds_5.values()))
 
 loso_rows = list(csv.DictReader(open(WORK / 'splits/split_loso.csv', encoding='utf-8-sig')))
 
-# ---------- 特征加载（与 v2 相同） ----------
+# ---------- Feature loading (same as v2) ----------
 physio = {}
 with open(WORK / 'features/physio_features.csv', encoding='utf-8-sig') as f:
     rd = csv.DictReader(f)
@@ -85,7 +85,7 @@ for npy in sorted((WORK / 'features/wavlm/video_tracks/17-78').rglob('*.npy')):
     samples.append({'kind': 'audio_track', 'sid': sid, 'code': code, 'mod': sfx,
                     'video': None, 'audio_track': load(npy), 'audio_vt': None,
                     'physio': physio.get((sid, code, sfx))})
-print('样本分布:', dict(Counter(s['kind'] for s in samples)), flush=True)
+print('sample distribution:', dict(Counter(s['kind'] for s in samples)), flush=True)
 
 def fuse(mods):
     def fn(s):
@@ -105,14 +105,14 @@ atrack = [s for s in samples if s['kind'] == 'audio_track']
 a_all = avoice + atrack
 
 CONFIGS = [
-    ('视频-整段', vwhole, fuse(['video'])),
-    ('视频-片段', vseg, fuse(['video'])),
-    ('语音-纯语音', avoice, fuse(['audio_voice'])),
-    ('语音-视频音轨', atrack, fuse(['audio_track'])),
-    ('语音-总合并', a_all, lambda s: s.get('audio_voice') if s.get('audio_voice') is not None else s.get('audio_track')),
-    ('融合-整段视+音轨+生理', vwhole, fuse(['video', 'audio_vt', 'physio'])),
-    ('融合-片段视+生理', vseg, fuse(['video', 'physio'])),
-    ('融合-纯语音+生理', avoice, fuse(['audio_voice', 'physio'])),
+    ('video-whole', vwhole, fuse(['video'])),
+    ('video-segment', vseg, fuse(['video'])),
+    ('speech-voice-only', avoice, fuse(['audio_voice'])),
+    ('speech-video-audio-track', atrack, fuse(['audio_track'])),
+    ('speech-combined', a_all, lambda s: s.get('audio_voice') if s.get('audio_voice') is not None else s.get('audio_track')),
+    ('fusion-whole video+audio track+physio', vwhole, fuse(['video', 'audio_vt', 'physio'])),
+    ('fusion-segment video+physio', vseg, fuse(['video', 'physio'])),
+    ('fusion-voice-only+physio', avoice, fuse(['audio_voice', 'physio'])),
 ]
 
 def build_xy(subset, feat_fn, label_map):
@@ -134,7 +134,7 @@ def make_clfs(with_mlp):
     return clfs
 
 def run_cv(proto, fold_iter, subset, feat_fn, label_map, with_mlp):
-    """fold_iter: 迭代 (train_sid_set, test_sid_set)"""
+    """fold_iter: iterate over (train_sid_set, test_sid_set)"""
     X, y, g = build_xy(subset, feat_fn, label_map)
     if len(X) < 30:
         return
@@ -167,7 +167,7 @@ def loso_iter():
         tr = {int(x) for x in r['train_subjects'].split(';')}
         yield tr, te
 
-for task, lmap in [('T1二分类', LABEL2), ('T2三分类', LABEL3)]:
+for task, lmap in [('T1 binary', LABEL2), ('T2 3-class', LABEL3)]:
     print(f'\n================ {task} / 5fold ================', flush=True)
     for name, subset, fn in CONFIGS:
         print(f'-- {name}', flush=True)

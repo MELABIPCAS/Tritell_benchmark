@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 阶段二：OpenFace 逐帧 csv → 样本级 AU 特征向量
-每样本输出：17 个 AU 强度的 mean/max + 注视角 mean + 有效帧比例 + 帧数。
-对应 2023 文口径（video 取 max 为主指标，mean 作补充）。
-仅动态模态（D/S）有 OpenFace csv；静态图无 csv → 不参与 AU 基线。
-输出: /home/lijt/exp1/openface_au_features.csv 结尾 EXP1_OPENFACE_DONE
+"""Exp1 stage 2: OpenFace per-frame csv -> sample-level AU feature vectors
+per-sample outputs: mean/max of 17 AU intensities + mean gaze angle + valid-frame ratio + frame count.
+corresponding to the 2023 paper's protocol (video max as the main metric, mean as supplementary).
+only dynamic modalities (D/S) have OpenFace csv; static images have no csv -> excluded from the AU baseline.
+output: /home/lijt/exp1/openface_au_features.csv  ends with EXP1_OPENFACE_DONE
 """
 
 import os
@@ -17,8 +17,8 @@ import pandas as pd
 
 ROOT = EXP1_DATA
 OUT = EXP1_OUT
-BATCH2CODE = {'honest': 'CS', 'lie_deception': 'JQ', 'truth_deception': 'ZQ'}
-BATCH2COND = {'honest': 'C', 'lie_deception': 'J', 'truth_deception': 'Z'}
+BATCH2CODE = {'honest truth-telling': 'CS', 'lie_deception': 'JQ', 'truth_deception': 'ZQ'}
+BATCH2COND = {'honest truth-telling': 'C', 'lie_deception': 'J', 'truth_deception': 'Z'}
 AUS = [1, 2, 4, 5, 6, 7, 9, 10, 12, 14, 15, 17, 20, 23, 25, 26, 45]
 
 rows_out = []

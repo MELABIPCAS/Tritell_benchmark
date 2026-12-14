@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v43：双窗口声学分支融合（整段语境 + 纯陈述发音实现）
-动机：v42c 发现信号定位解离——CSvsZQ 靠时机（整段强）、ZQvsJQ 靠发音（纯陈述强）。
-Part A（voice 试次级 LogReg）：单窗口 vs 双窗口 vs +内容时机3维（onset/speech_dur/duration）
-Part B（all 片段级，复刻 v34/v40 协议）：B1（5视觉+opensmile）± 试次级双窗口声学广播
-任务：T1 / T2 / CSvsZQ / ZQvsJQ × fixed/5fold
-输出：features/stats_preds/v43_*.npz；结尾 V43_DONE
-用法: echo melab123 | sudo -S venv/bin/python stats_v43.py
+"""v43: dual-window acoustic-branch fusion (full-segment context + statement-only articulation)
+motivation: v42c found a signal-localization dissociation -- CSvsZQ relies on timing (whole segment strong), ZQvsJQ on articulation (statement-only strong).
+Part A (voice trial-level LogReg): single-window vs dual-window vs +content-timing 3d (onset/speech_dur/duration)
+Part B (all segment-level, replicating the v34/v40 protocol): B1 (5-visual+opensmile) +/- trial-level dual-window acoustic broadcast
+tasks: T1 / T2 / CSvsZQ / ZQvsJQ x fixed/5fold
+output: features/stats_preds/v43_*.npz; ends with V43_DONE
+usage: echo melab123 | sudo -S venv/bin/python stats_v43.py
 """
 
 import os
@@ -82,7 +82,7 @@ def load_npy(p):
     except Exception:
         return None
 
-# ============ 共享特征加载（试次级，voice + all） ============
+# ============ Shared feature loading (trial-level, voice + all) ============
 content3 = {}
 with open(FE / 'transcripts_v39.csv', encoding='utf-8-sig') as f:
     for r in csv.DictReader(f):
@@ -134,8 +134,8 @@ print('loaded: wavlm_full_v', len(wavlm_full_v), 'wavlm_stmt_v', len(wavlm_stmt_
       'wavlm_stmt_a', len(wavlm_stmt_a), 'os_full_v', len(os_full_v),
       'os_stmt_v', len(os_stmt_v), 'os_stmt_a', len(os_stmt_a), flush=True)
 
-# ============ Part A：voice 试次级 双窗口 ============
-print('\n===== Part A voice 试次级双窗口 =====', flush=True)
+# ============ Part A: voice trial-level dual-window ============
+print('\n===== Part A voice trial-level dual-window =====', flush=True)
 keys = sorted(set(wavlm_stmt_v) & set(wavlm_full_v) & set(os_stmt_v) & set(os_full_v)
               & {k2 for k2 in content3 if k2[2] == 'voice'} - CONTAM)
 keys = [k for k in keys if (k[0], k[1], 'voice') in content3]
@@ -160,8 +160,8 @@ run('A-dual+content3', pa_entries(lambda k: [wavlm_full_v.get(k), wavlm_stmt_v.g
 run('A-all4+content3', pa_entries(lambda k: [wavlm_full_v.get(k), wavlm_stmt_v.get(k),
                                              os_full_v.get(k), os_stmt_v.get(k), c3v(k)]))
 
-# ============ Part B：all 片段级 B1 ± 双窗口广播 ============
-print('\n===== Part B all 片段级 B1 ± 双窗口广播 =====', flush=True)
+# ============ Part B: all segment-level B1 +/- dual-window broadcast ============
+print('\n===== Part B all segment-level B1 +/- dual-window broadcast =====', flush=True)
 segs_meta = list(csv.DictReader(open(FE / 'videomae_seg_meta.csv'.replace('videomae_seg_meta.csv', __import__('os').environ.get('SEG_META', 'videomae_seg_meta.csv')), encoding='utf-8-sig')))
 samples = [{'sid': int(r['subject_id']), 'code': r['strategy_code'], 'mod': r['modality'],
             'seg_id': r['seg_id'],
@@ -198,7 +198,7 @@ blocks['opensmile'] = [
     None if seg2row.get(s['seg_id']) is None else
     np.nan_to_num(pd.to_numeric(seg2row[s['seg_id']][os_cols], errors='coerce').values.astype(np.float32))
     for s in samples]
-# 试次级广播块（仅 all 条件）
+# trial-level broadcast block (all condition only)
 def broadcast(trial_map):
     return [trial_map.get((s['sid'], s['code'])) if s['mod'] == 'all' else None for s in samples]
 blocks['wavlm_stmt'] = broadcast(wavlm_stmt_a)
@@ -220,7 +220,7 @@ def build_entries(bnames):
     return entries
 
 n_all = len(build_entries(B1))
-print('PartB B1(all 条件) n =', n_all, flush=True)
+print('PartB B1 (all condition) n =', n_all, flush=True)
 run('B-B1all', build_entries(B1))
 run('B-B1+stmt2', build_entries(B1 + ['wavlm_stmt', 'os_stmt']))
 run('B-B1+stmt2+content3', build_entries(B1 + ['wavlm_stmt', 'os_stmt', 'content3']))

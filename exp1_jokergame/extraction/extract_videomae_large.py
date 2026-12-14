@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 阶段二：VideoMAE CLS 特征提取（360 样本：240 视频 + 120 静态图）
-- 动态视频：均匀抽 16 帧成 tube
-- 静态图片：单帧复制铺满 16 帧成伪 tube（image-as-video）
-输出: /home/lijt/exp1/feats_videomae/{sid}-{code}-{mod}__seg0.npy (2048,) 与实验二 videomae_seg 同构
+"""Exp1 stage 2: VideoMAE CLS feature extraction (360 samples: 240 videos + 120 static images)
+- dynamic videos: uniformly sample 16 frames into a tube
+- static images: duplicate the single frame to fill 16 frames into a pseudo tube (image-as-video)
+output: /home/lijt/exp1/feats_videomae/{sid}-{code}-{mod}__seg0.npy (2048,) isomorphic to Exp2 videomae_seg
      /home/lijt/exp1/videomae_large_extract_meta.csv
-日志含 embedding norm 分布（静态伪 tube 质量核查）。结尾 EXP1_VIDEOMAE_LARGE_DONE
-用法: CUDA_VISIBLE_DEVICES=6 python extract_exp1_videomae_large.py
+the log includes the embedding-norm distribution (quality check of static pseudo tubes). Ends with EXP1_VIDEOMAE_LARGE_DONE
+usage: CUDA_VISIBLE_DEVICES=6 python extract_exp1_videomae_large.py
 """
 
 import os
@@ -70,7 +70,7 @@ for k, r in enumerate(rows):
         inp = processor(frames, return_tensors='pt').to(DEV)
         with torch.no_grad():
             h = model(**inp).last_hidden_state
-        feat = torch.cat([h.mean(1), h.std(1)], dim=-1).squeeze(0).cpu().numpy()  # (2048,) mean+std 池化，与实验二一致
+        feat = torch.cat([h.mean(1), h.std(1)], dim=-1).squeeze(0).cpu().numpy()  # (2048,) mean+std pooling, same as Exp2
         np.save(out_f, feat.astype(np.float32))
         norms.append(float(np.linalg.norm(feat)))
         n_done += 1

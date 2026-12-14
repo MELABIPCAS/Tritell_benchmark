@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""stats_main_v62：实验二（2-78 被试）冻结特征 + 浅探针主表（v62 口径，实验一被试已剔除）
-导出 6 个关键配置在 T1/T2/CSvsZQ/ZQvsJQ 上的逐样本预测（fixed 测试集预测 + 5-fold 折外预测，
-每样本恰好一次测试预测）：
-  ① 各配置 per-fold Acc/F1
-  ② 输出折外预测供配对检验：McNemar（校正二项检验）+ Wilcoxon 符号秩
-配置：S0=MAE-DFER-DFEW emb_avg（单特征最优）、S1=HSEmotion emb、
-      A2=4 路视觉、B1=A3+声学、B2=A3+生理、B3=A3+声学+生理
-输出：features/stats_preds/v62_{config}_{task}_{proto}.npz（y, pred, sids, seg_ids）
-结尾 STATS_DONE v62
-用法: venv/bin/python stats_main_v62.py <gpu>
-（docstring 继承自 v26 统计脚本，v62 版主体已改为实验二-only 口径与 v62_ 输出前缀）
+"""stats_main_v62: Exp2 (subjects 2-78) frozen features + shallow probes main table (v62 protocol; Exp1 subjects removed)
+export per-sample predictions of the 6 key configs on T1/T2/CSvsZQ/ZQvsJQ (fixed test-set predictions + 5-fold out-of-fold predictions,
+exactly one test prediction per sample):
+  (1) per-fold Acc/F1 of each config
+  (2) export out-of-fold predictions for paired tests: McNemar (corrected binomial test) + Wilcoxon signed-rank
+configs: S0=MAE-DFER-DFEW emb_avg (best single feature), S1=HSEmotion emb,
+      A2=4-way visual, B1=A3+acoustic, B2=A3+physio, B3=A3+acoustic+physio
+output: features/stats_preds/v62_{config}_{task}_{proto}.npz (y, pred, sids, seg_ids)
+ends with STATS_DONE v62
+usage: venv/bin/python stats_main_v62.py <gpu>
+(the docstring is inherited from the v26 statistics script; the v62 version's body has been changed to the exp2-only protocol and the v62_ output prefix)
 """
 
 import os
@@ -97,9 +97,9 @@ CONFIGS = {
     'S0-maedfer_dfew': ['maedfer_dfew'],
     'S1-hsem_emb': ['hsem_emb'],
     'A2-visual4': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew'],
-    'B1-A3+声学': VIS + ['opensmile'],
-    'B2-A3+生理': VIS + ['physio'],
-    'B3-A3+声学+生理': VIS + ['opensmile', 'physio'],
+    'B1-A3+acoustic': VIS + ['opensmile'],
+    'B2-A3+physio': VIS + ['physio'],
+    'B3-A3+acoustic+physio': VIS + ['opensmile', 'physio'],
 }
 
 def mlp_fit_pred(Xtr, ytr, Xte, ncls, seed):
@@ -140,13 +140,13 @@ def run_config(cfg, bnames, task, labels, num_classes):
     tr = np.array([x in tr_s for x in g]); te = np.array([x in te_s for x in g])
     for proto, fold_list in [('fixed', [(tr, te, 0)])]:
         pass
-    # 统一处理 fixed + 5fold
+    # unified handling of fixed + 5fold
     split_defs = [('fixed', [(tr, te, 0)])] + [
         ('5fold', [(np.array([x in {s2 for s2, f in folds_5.items() if f != k} for x in g]),
                     np.array([x in {s2 for s2, f in folds_5.items() if f == k} for x in g]), k)
                    for k in K5])]
     for proto, fdefs in split_defs:
-        # 折外预测（5fold：每样本一次测试预测；fixed：测试集预测）
+        # out-of-fold predictions (5fold: one test prediction per sample; fixed: test-set predictions)
         oof = np.full(len(y), -1)
         fold_f1, fold_acc = [], []
         for tr_m, te_m, k in fdefs:
@@ -167,12 +167,12 @@ def run_config(cfg, bnames, task, labels, num_classes):
                             y=y, pred=oof, sids=g, seg_ids=seg_ids)
         fa, ff = np.mean(fold_acc), np.mean(fold_f1)
         print(f'[{cfg}/{task}/{proto}] n={len(y)} acc={fa:.3f}±{np.std(fold_acc):.3f} '
-              f'F1={ff:.3f}±{np.std(fold_f1):.3f}（LogReg 复核）', flush=True)
+              f'F1={ff:.3f}+/-{np.std(fold_f1):.3f} (LogReg verification)', flush=True)
 
 y2 = [LABEL2[s['code']] for s in samples]
 y3 = [LABEL3[s['code']] for s in samples]
 codes = [s['code'] for s in samples]
-# T2 配对二分类：CS vs ZQ、ZQ vs JQ（各自子集内重跑）
+# T2 pairwise binary tasks: CS vs ZQ, ZQ vs JQ (rerun within each subset)
 PAIR_TASKS = {'CSvsZQ': ('CS', 'ZQ'), 'ZQvsJQ': ('ZQ', 'JQ')}
 
 for cfg, bnames in CONFIGS.items():
@@ -180,15 +180,15 @@ for cfg, bnames in CONFIGS.items():
     run_config(cfg, bnames, 'T2', y3, 3)
     for tname, (ca, cb) in PAIR_TASKS.items():
         sub = np.array([c in (ca, cb) for c in codes])
-        # 临时改写 samples 粒度：用掩码版本 run
+        # temporarily rewrite at samples granularity: run with the masked version
         y_pair = [0 if c == ca else 1 for c in codes]
-        # 备份原 samples 级别标签映射，通过全局掩码实现
+        # back up the original samples-level label mapping, implemented via a global mask
         import builtins
         orig_samples = samples
         sub_idx = np.where(sub)[0]
         samples_bak = globals().get('samples')
         globals()['samples'] = [orig_samples[i] for i in sub_idx]
-        # blocks 需要同步掩码
+        # blocks need the same mask applied
         blocks_bak = {k: v for k, v in blocks.items()}
         for k in blocks:
             blocks[k] = [blocks_bak[k][i] for i in sub_idx]
@@ -197,4 +197,4 @@ for cfg, bnames in CONFIGS.items():
         for k in blocks:
             blocks[k] = blocks_bak[k]
 
-print('STATS_DONE v62 (实验二only, n=%d)' % len(samples), flush=True)
+print('STATS_DONE v62 (exp2 only, n=%d)' % len(samples), flush=True)

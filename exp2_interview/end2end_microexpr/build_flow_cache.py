@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v20：共享全脸光流缓存（供 STSTNet/BCDNN/MMNet 等微表情 SOTA 方法复用）
-对每个标注片段：onset=首帧、apex=AU 幅度最大帧（无 npz 回退中帧），
-在 224×224 对齐人脸上计算 Farneback 稠密光流（0-255 尺度输入），
-保存 u / v / optical strain(os) / HSV 可视化(vis)。
-输出: features/flow_full/{trial}__{seg}.npz  (u,v,os float16 224×224; vis uint8 224×224×3)
-结尾打印 FLOW_V20_DONE
+"""v20: shared full-face optical-flow cache (reused by micro-expression SOTA methods: STSTNet/BCDNN/MMNet)
+for each annotated segment: onset=first frame, apex=frame with max AU magnitude (fall back to the middle frame when no npz),
+compute Farneback dense optical flow on the 224x224 aligned faces (0-255 scale input),
+saves u / v / optical strain (os) / HSV visualization (vis).
+output: features/flow_full/{trial}__{seg}.npz  (u,v,os float16 224x224; vis uint8 224x224x3)
+prints FLOW_V20_DONE at the end
 """
 
 import os

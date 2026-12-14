@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 事件级 OpenFace 窗口聚合（动态事件 277 条）
-窗口 [t_start, t_end] 秒 → 用 OpenFace timestamp 列筛帧 → 17 AU mean/max + 注视角 mean + 有效帧比例。
-静态事件无 csv → 不参与（与主表 openface 仅动态口径一致）。
-输出: /home/lijt/exp1/openface_au_event_features.csv 结尾 EXP1_EVENTS_OPENFACE_DONE
+"""Exp1 event-level OpenFace window aggregation (277 dynamic events)
+window [t_start, t_end] seconds -> filter frames by the OpenFace timestamp column -> 17 AU mean/max + gaze-angle mean + valid-frame ratio.
+static events have no csv -> excluded (consistent with the main table's openface dynamic-only protocol).
+output: /home/lijt/exp1/openface_au_event_features.csv  ends with EXP1_EVENTS_OPENFACE_DONE
 """
 
 import os
@@ -16,7 +16,7 @@ import pandas as pd
 
 ROOT = EXP1_DATA
 E1 = EXP1_OUT
-BATCH = {'CS': 'honest', 'JQ': 'lie_deception', 'ZQ': 'truth_deception'}
+BATCH = {'CS': 'honest truth-telling', 'JQ': 'lie_deception', 'ZQ': 'truth_deception'}
 COND = {'CS': 'C', 'JQ': 'J', 'ZQ': 'Z'}
 MODSUF = {'dyn_silent': 'D', 'dyn_speech': 'S'}
 AUS = [1, 2, 4, 5, 6, 7, 9, 10, 12, 14, 15, 17, 20, 23, 25, 26, 45]

@@ -1,21 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v16：片段级对齐底座融合实验（统一 seg_id 粒度）
-特征底座（全部片段级，键 = seg_id 如 17-CS-expression/seg0）：
-  face    : features/face_v15_seg/{seg_id}.npy（94d，mediapipe 对齐 224×224 + py-feat）
+"""v16: segment-level aligned-backbone fusion experiment (unified seg_id granularity)
+feature backbone (all segment-level, key = seg_id such as 17-CS-expression/seg0):
+  face    : features/face_v15_seg/{seg_id}.npy (94d, mediapipe-aligned 224x224 + py-feat)
   video   : features/videomae_seg/{sid}/{trial}/{seg}.npy（1024d VideoMAE-large）
   audio   : features/opensmile_seg.csv（88d eGeMAPS）
-  physio  : features/physio_seg_features.csv（21d，片段级，含 delta_rest）
-  physio_trialΔ : features/physio_features.csv（试次级，静息归一化，对照用）
-实验组（T1 二分类 / T2 三分类 × fixed/5fold × LogReg/SVM/MLP）：
-  A. face 单独（对齐人脸 AU）
+  physio  : features/physio_seg_features.csv (21d, segment-level, includes delta_rest)
+  physio_trial delta : features/physio_features.csv (trial-level, rest-normalized, for control)
+experiment groups (T1 binary / T2 3-class x fixed/5fold x LogReg/SVM/MLP):
+  A. face alone (aligned-face AU)
   B. face + video
-  C. face + video + audio + physio_seg        ← 全对齐片段级融合（主结果）
-  D. video + audio + physio_seg（无 face）    ← AU 增益对照
-  E. face + video + audio + physio_trialΔ     ← 片段级 vs 试次级生理对照
-  F. 多任务 FiLM（video + physio_seg + AU 辅助头 vs 无辅助对照）
-附：1-16 v2 融合（voice + face_1_16_v2，复刻 v11b 换对齐人脸）
-用法: venv/bin/python train_aligned_v16.py <gpu_id>
+  C. face + video + audio + physio_seg        <- fully aligned segment-level fusion (main result)
+  D. video + audio + physio_seg (no face)    <- AU gain control
+  E. face + video + audio + physio_trial delta     <- segment-level vs trial-level physio control
+  F. multi-task FiLM (video + physio_seg + AU auxiliary head vs no-aux control)
+appendix: 1-16 v2 fusion (voice + face_1_16_v2, replicating v11b with aligned faces)
+usage: venv/bin/python train_aligned_v16.py <gpu_id>
 """
 
 import os
@@ -49,7 +49,7 @@ folds_5 = {int(r['subject_id']): int(r['fold'])
            for r in csv.DictReader(open(WORK / 'splits/split_5fold.csv', encoding='utf-8-sig'))}
 K5 = sorted(set(folds_5.values()))
 
-# ---- AU 标注词表 ----
+# ---- AU annotation vocabulary ----
 segs_meta = list(csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv'.replace('videomae_seg_meta.csv', __import__('os').environ.get('SEG_META', 'videomae_seg_meta.csv')), encoding='utf-8-sig')))
 def split_aus(s):
     return [x.strip() for x in re.split(r'[、,，;；\s]+', s or '') if x.strip()]
@@ -69,7 +69,7 @@ def safe_row(r, keys):
         vals.append(v)
     return np.array(vals, dtype=np.float32)
 
-# ---- 片段级生理 ----
+# ---- Segment-level physio ----
 physio_seg, ps_keys = {}, None
 with open(WORK / 'features/physio_seg_features.csv', encoding='utf-8-sig') as f:
     rd = csv.DictReader(f)
@@ -78,7 +78,7 @@ with open(WORK / 'features/physio_seg_features.csv', encoding='utf-8-sig') as f:
     for r in rd:
         physio_seg[r['seg_id']] = safe_row(r, ps_keys)
 
-# ---- 片段级声学（eGeMAPS） ----
+# ---- Segment-level acoustics (eGeMAPS) ----
 opensmile, os_keys = {}, None
 with open(WORK / 'features/opensmile_seg.csv', encoding='utf-8-sig') as f:
     rd = csv.DictReader(f)
@@ -86,7 +86,7 @@ with open(WORK / 'features/opensmile_seg.csv', encoding='utf-8-sig') as f:
     for r in rd:
         opensmile[r['seg_id']] = safe_row(r, os_keys)
 
-# ---- 试次级生理Δ（对照） ----
+# ---- Trial-level physio delta (control) ----
 physio_t, pt_keys = {}, None
 with open(WORK / 'features/physio_features.csv', encoding='utf-8-sig') as f:
     rd = csv.DictReader(f)
@@ -134,7 +134,7 @@ for r in segs_meta:
             auv[AUIDX[a]] = 1.0
     samples.append({'sid': sid, 'code': code, 'mod': mod, 'face': fv, 'video': vv,
                     'audio': aud, 'physio_seg': pseg, 'physio_trial': ptrial, 'au_label': auv})
-print('样本:', len(samples),
+print('samples:', len(samples),
       'face=', sum(s['face'] is not None for s in samples),
       'video=', sum(s['video'] is not None for s in samples),
       'audio=', sum(s['audio'] is not None for s in samples),
@@ -183,7 +183,7 @@ def run_sklearn(tag, subset, feat_fn, lmap):
             print(f'[{tag}/{cname}/{proto}] n={len(X)} acc={np.mean(accs):.3f}±{np.std(accs):.3f} '
                   f'F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
-# ---- 多任务 FiLM（video + physio_seg + AU 辅助头） ----
+# ---- Multi-task FiLM (video + physio_seg + AU auxiliary head) ----
 H = 256
 class FiLM_MT(nn.Module):
     def __init__(self, dv, dp, nc, n_au, use_au):
@@ -245,21 +245,21 @@ def run_multitask(lmap, use_au, epochs=80, lam=0.3):
                     pred = model(Vt[te], Pt[te])[0].argmax(1).cpu().numpy()
                 seed_a.append(accuracy_score(y[te], pred)); seed_f.append(f1_score(y[te], pred, average='macro'))
             accs.append(np.mean(seed_a)); f1s.append(np.mean(seed_f))
-        tag = 'FiLMseg+AU辅助' if use_au else 'FiLMseg对照'
+        tag = 'FiLMseg+AU-aux' if use_au else 'FiLMseg-control'
         print(f'[{tag}/{proto}] n={len(sub)} acc={np.mean(accs):.3f}±{np.std(accs):.3f} '
               f'F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
-for task, lmap in [('T1二分类', LABEL2), ('T2三分类', LABEL3)]:
+for task, lmap in [('T1 binary', LABEL2), ('T2 3-class', LABEL3)]:
     print(f'\n================ {task} ================', flush=True)
-    run_sklearn('A-face_v15seg单独', samples, fuse(['face']), lmap)
+    run_sklearn('A-face_v15seg-alone', samples, fuse(['face']), lmap)
     run_sklearn('B-face+video', samples, fuse(['face', 'video']), lmap)
-    run_sklearn('C-全对齐融合', samples, fuse(['face', 'video', 'audio', 'physio_seg']), lmap)
-    run_sklearn('D-无face对照', samples, fuse(['video', 'audio', 'physio_seg']), lmap)
-    run_sklearn('E-试次级生理对照', samples, fuse(['face', 'video', 'audio', 'physio_trial']), lmap)
+    run_sklearn('C-fully-aligned-fusion', samples, fuse(['face', 'video', 'audio', 'physio_seg']), lmap)
+    run_sklearn('D-no-face-control', samples, fuse(['video', 'audio', 'physio_seg']), lmap)
+    run_sklearn('E-trial-level-physio-control', samples, fuse(['face', 'video', 'audio', 'physio_trial']), lmap)
     run_multitask(lmap, use_au=False)
     run_multitask(lmap, use_au=True)
 
-# ================= 1-16 v2 融合（对齐人脸版，复刻 v11b） =================
+# ================= 1-16 v2 fusion (aligned-face version, replicating v11b) =================
 print('\n================ 1-16 v2（voice + face_1_16_v2） ================', flush=True)
 def load_wavlm(p):
     a = np.load(p).astype(np.float32)

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v42a：切出纯陈述窗口音频（onset_latency → onset+speech_dur）
-输入：features/transcripts_v39.csv + audio16k/{video_tracks,standalone}/17-78/**/{sid}-{code}-{mod}.wav
-输出：audio16k/statement_windows/{mod}/{sid}-{code}-{mod}-stmt.wav（16k mono）
-跳过：3 个污染试次；窗口 <0.3s 的异常试次登记。
-结尾 V42A_DONE
-用法: venv/bin/python cut_statement_v42a.py（纯CPU，写盘需 sudo）
+"""v42a: cut out statement-only audio windows (onset_latency -> onset+speech_dur)
+input: features/transcripts_v39.csv + audio16k/{video_tracks,standalone}/17-78/**/{sid}-{code}-{mod}.wav
+output: audio16k/statement_windows/{mod}/{sid}-{code}-{mod}-stmt.wav (16k mono)
+skipped: 3 contaminated trials; abnormal trials with windows <0.3s are registered.
+ends with V42A_DONE
+usage: venv/bin/python cut_statement_v42a.py (pure CPU, disk writes need sudo)
 """
 
 import os
@@ -20,7 +20,7 @@ WORK = Path(DECEPTION_WORK)
 FE = WORK / 'features'
 OUT = WORK / 'audio16k/statement_windows'
 CONTAM = {('58', 'ZQ', 'voice'), ('61', 'JQ', 'voice'), ('75', 'ZQ', 'voice')}
-PAD = 0.05  # 窗口两侧各留 50ms 余量，避免切掉首尾音素
+PAD = 0.05  # 50ms margin on each side of the window to avoid cutting leading/trailing phonemes
 
 wav_dirs = {'all': WORK / 'audio16k/video_tracks/17-78',
             'voice': WORK / 'audio16k/standalone/17-78'}

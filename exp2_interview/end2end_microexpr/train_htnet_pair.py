@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v19b：HTNet（Neurocomputing 2024，微表情识别基准网络）适配本数据集
-做法：
-  - 输入构造复刻 HTNet 管线：onset=片段首帧，apex=AU 幅度最大帧（face_v15_seg_frames
-    无 npz 时回退中间帧）；Farneback 稠密光流 onset→apex，归一化到 [0,1] 三通道
-    (u,v,mag)，resize 28×28；按 HTNet 硬编码平均 5 点坐标裁 4 个 14×14 区块
-    （左眼/左唇/右眼/右唇，我们的裁剪已对齐聚抠），拼回 28×28×3
-  - 模型：HTNet(image_size=28, patch_size=7, dim=256, heads=3,
-    num_hierarchies=3, block_repeats=(2,2,10))，与论文一致
-  - 任务：T1 欺骗二分类 / T2 欺骗三分类 / E 情绪识别（≥10 样本的类别）
-  - 协议：fixed + 5fold（被试级），3 seeds 均值
-输出日志 [HTNet/...] 结果行，结尾 HTNET_DONE；光流缓存 features/htnet_flow/
-用法: venv_face/bin/python train_htnet_v19b.py <gpu>
+"""v19b: HTNet (Neurocomputing 2024, micro-expression recognition baseline network) adapted to this dataset
+Approach:
+  - input construction replicates the HTNet pipeline: onset=segment first frame, apex=frame with max AU magnitude (face_v15_seg_frames
+    fall back to the middle frame when no npz); Farneback dense optical flow onset->apex, normalized to [0,1] three channels
+    (u,v,mag), resize 28x28; crop four 14x14 blocks at the 5-point coordinates hardcoded in HTNet
+    (left eye/left lips/right eye/right lips; our crops are already aligned and cut accordingly), reassembled to 28x28x3
+  - model: HTNet(image_size=28, patch_size=7, dim=256, heads=3,
+    num_hierarchies=3, block_repeats=(2,2,10)), same as the paper
+  - tasks: T1 deception binary / T2 deception 3-class / E emotion recognition (categories with >=10 samples)
+  - protocols: fixed + 5fold (subject-level), averaged over 3 seeds
+log lines [HTNet/...] result rows; ends with HTNET_DONE; optical-flow cache features/htnet_flow/
+usage: venv_face/bin/python train_htnet_v19b.py <gpu>
 """
 
 import os
@@ -40,10 +40,10 @@ FRAMES_DIR = WORK / 'features/face_v15_seg_frames'
 DEV = 'cuda'
 LABEL3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 LABEL2 = {'CS': 0, 'ZQ': 1, 'JQ': 1}
-# HTNet 硬编码平均 5 点（row=y, col=x，28×28 坐标系）
+# HTNet hardcodes the mean of 5 points (row=y, col=x, in the 28x28 coordinate system)
 PTS = {'l_eye': (9.5, 11.1), 'l_lips': (21.4, 10.9), 'nose': (15.4, 17.4),
        'r_eye': (10.3, 22.1), 'r_lips': (20.6, 22.3)}
-ORDER = ['l_eye', 'l_lips', 'r_eye', 'r_lips']  # nose 不用
+ORDER = ['l_eye', 'l_lips', 'r_eye', 'r_lips']  # nose unused
 
 split_fixed = {int(r['subject_id']): r['split']
                for r in csv.DictReader(open(WORK / 'splits/split_fixed.csv', encoding='utf-8-sig'))}
@@ -72,7 +72,7 @@ def flow_input(trial_dir, seg, name):
     if len(files) < 4:
         return None
     ai = apex_index(name, len(files))
-    # Farneback 对输入强度量纲敏感：必须用 0-255 尺度，[0,1] 会导致光流退化为零
+    # Farneback is sensitive to input intensity scale: must use 0-255; [0,1] degenerates the optical flow to zero
     onset = cv2.imread(str(files[0]), cv2.IMREAD_GRAYSCALE).astype(np.float32)
     apex = cv2.imread(str(files[ai]), cv2.IMREAD_GRAYSCALE).astype(np.float32)
     flow = cv2.calcOpticalFlowFarneback(onset, apex, None, 0.5, 3, 15, 3, 5, 1.2, 0)
@@ -92,7 +92,7 @@ def flow_input(trial_dir, seg, name):
     np.save(cache, out)
     return out
 
-# ---------------- 组装样本 ----------------
+# ---------------- Assemble samples ----------------
 samples = []
 for r in segs_meta:
     sid, code = int(r['subject_id']), r['strategy_code']
@@ -110,7 +110,7 @@ for i, s in enumerate(samples):
         X.append(v); keep.append(i)
     if (i+1) % 100 == 0:
         print(f'flow {i+1}/{len(samples)}', flush=True)
-X = torch.from_numpy(np.stack(X)).permute(0, 3, 1, 2).float() * 255.0  # (N,3,28,28)，对齐官方 0-255 量纲
+X = torch.from_numpy(np.stack(X)).permute(0, 3, 1, 2).float() * 255.0  # (N,3,28,28), matching the official 0-255 scale
 samples = [samples[i] for i in keep]
 print('usable:', len(samples), flush=True)
 DEBUG = os.environ.get('HTNET_DEBUG') == '1'
@@ -169,7 +169,7 @@ def run_task(tag, labels, num_classes):
         print(f'[HTNet/{tag}/{proto}] n={len(y)} acc={np.mean(accs):.3f}±{np.std(accs):.3f} '
               f'F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
-# ---- v48：配对任务（CSvsZQ / ZQvsJQ），复用上方 run_task 与数据装配 ----
+# ---- v48: pairwise tasks (CSvsZQ / ZQvsJQ), reusing run_task and data assembly above ----
 for pair_name, (ca, cb) in [('CSvsZQ', ('CS', 'ZQ')), ('ZQvsJQ', ('ZQ', 'JQ'))]:
     idx = [i for i, s in enumerate(samples) if s['code'] in (ca, cb)]
     X_all, samples_all = X, samples

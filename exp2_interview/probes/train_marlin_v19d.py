@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v19d：MARLIN 特征在线性探针/融合分类上的评估（与 VideoMAE、py-feat AU 对比）
-统一片段级底座（键=seg_id）：
-  marlin : features/marlin_seg/{seg_id}.npy（768d，人脸专用 SSL）
-  videomae_seg（1024d，通用视频 SSL）/ face_v15_seg（94d AU）/
+"""v19d: evaluation of MARLIN features with linear probes / fusion classification (vs VideoMAE and py-feat AU)
+unified segment-level backbone (key=seg_id):
+  marlin : features/marlin_seg/{seg_id}.npy (768d, face-specific SSL)
+  videomae_seg (1024d, generic video SSL) / face_v15_seg (94d AU) /
   opensmile_seg（88d）/ physio_seg（21d）
-实验组（T1/T2 × fixed/5fold × LogReg/SVM/MLP）：
-  M1. marlin 单独
+experiment groups (T1/T2 x fixed/5fold x LogReg/SVM/MLP):
+  M1. marlin alone
   M2. marlin + audio + physio_seg
-  M3. videomae 单独（对照，已在 v16 出现，此处复算同条件）
-  M4. marlin + videomae + audio + physio_seg（双视觉融合）
+  M3. videomae alone (control, already in v16; recomputed here under the same conditions)
+  M4. marlin + videomae + audio + physio_seg (dual-visual fusion)
   M5. marlin + AU(face_v15_seg)
-结尾 MARLIN_EVAL_DONE
-用法: venv/bin/python train_marlin_v19d.py
+ends with MARLIN_EVAL_DONE
+usage: venv/bin/python train_marlin_v19d.py
 """
 
 import os
@@ -140,11 +140,11 @@ def run(tag, feat_fn, lmap):
             print(f'[{tag}/{cname}/{proto}] n={len(X)} acc={np.mean(accs):.3f}±{np.std(accs):.3f} '
                   f'F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
-for task, lmap in [('T1二分类', LABEL2), ('T2三分类', LABEL3)]:
+for task, lmap in [('T1 binary', LABEL2), ('T2 3-class', LABEL3)]:
     print(f'\n================ {task} ================', flush=True)
-    run('M1-marlin单独', fuse(['marlin']), lmap)
+    run('M1-marlin-alone', fuse(['marlin']), lmap)
     run('M2-marlin+audio+physio', fuse(['marlin', 'audio', 'physio']), lmap)
-    run('M3-videomae单独', fuse(['video']), lmap)
+    run('M3-videomae-alone', fuse(['video']), lmap)
     run('M4-marlin+videomae+audio+physio', fuse(['marlin', 'video', 'audio', 'physio']), lmap)
     run('M5-marlin+AU', fuse(['marlin', 'au']), lmap)
 

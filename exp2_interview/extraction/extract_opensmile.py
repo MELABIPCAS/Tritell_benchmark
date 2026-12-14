@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v17a：openSMILE 声学特征提取（eGeMAPSv02 functionals, 88d）
-A) 试次级：1-16 + 17-78 全部 standalone voice → features/opensmile_trial.csv
-B) 片段级：553 标注片段，按 t_start/t_end 从对应 wav 切片 → features/opensmile_seg.csv
-   （<0.5s 的片段跳过并计数）
+"""v17a: openSMILE acoustic feature extraction (eGeMAPSv02 functionals, 88d)
+A) trial-level: all standalone voice of 1-16 + 17-78 -> features/opensmile_trial.csv
+B) segment-level: 553 annotated segments, sliced from the corresponding wav by t_start/t_end -> features/opensmile_seg.csv
+   (segments <0.5s are skipped and counted)
 """
 
 import os
@@ -24,7 +24,7 @@ smile = opensmile.Smile(feature_set=opensmile.FeatureSet.eGeMAPSv02,
 FEATS = list(smile.feature_names)
 print(f'features={len(FEATS)}', flush=True)
 
-# ---------- A: 试次级 ----------
+# ---------- A: trial-level ----------
 rows = []
 for root in ('1-16', '17-78'):
     base = WORK / 'audio16k/standalone' / root
@@ -44,7 +44,7 @@ with open(OUT_T, 'w', newline='', encoding='utf-8-sig') as f:
     w.writeheader(); w.writerows(rows)
 print(f'trial-level: n={len(rows)} -> {OUT_T}', flush=True)
 
-# ---------- B: 片段级 ----------
+# ---------- B: segment-level ----------
 segs = list(csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv', encoding='utf-8-sig')))
 rows_s, n_short = [], 0
 for i, r in enumerate(segs):
@@ -58,7 +58,7 @@ for i, r in enumerate(segs):
     else:
         wav = WORK / f'audio16k/video_tracks/17-78/{sid}/{sid}-{code}-{sfx}/{sid}-{code}-{sfx}.wav'
         if not wav.exists():
-            # expression 视频无独立音轨：回退到同试次 all 音轨的同一时间窗
+            # expression videos have no separate audio track: fall back to the same trial's all-track audio over the same time window
             wav = WORK / f'audio16k/video_tracks/17-78/{sid}/{sid}-{code}-all/{sid}-{code}-all.wav'
     if not wav.exists():
         continue

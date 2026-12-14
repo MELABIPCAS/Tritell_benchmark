@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""exp1->exp2 迁移的同口径域内基线：
-exp2 固定划分 train+val 被试训练（videomae-large 池化 2048d）→ 同样的 fixed test 79 段测试。
-logreg + StandardScaler，与 transfer 探针一致。输出 IN_DOMAIN_79_DONE"""
+"""Same-protocol in-domain baseline for exp1->exp2 transfer:
+Train on exp2 fixed-split train+val subjects (videomae-large pooled 2048d) -> test on the same fixed-test 79 segments.
+logreg + StandardScaler, same as the transfer probe. Outputs IN_DOMAIN_79_DONE"""
 
 import os
 DECEPTION_WORK = os.environ.get("DECEPTION_WORK", "/mnt/disk3/deception_work")

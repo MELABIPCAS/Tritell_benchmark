@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v45：B1 vs B1+双窗口 的重复交叉验证（10 seeds × 5 folds，配对划分）
-统计口径与 v26/v34 一致——分析单位为折/重复（非样本），避免伪重复：
-  输出每次重复每折两配置的宏 F1，供本地做 Wilcoxon（重复均值）+ NB 校正 t 检验。
-划分：与 split_5fold 同方式（被试级随机），seed 0..9；两配置共享同一划分（配对）。
-任务：T1、CSvsZQ（v43 增益所在的两项）。
-输出：features/stats_preds/v45_rep_folds.csv（seed, fold, cfg, task, acc, f1）；结尾 V45_DONE
-用法: echo melab123 | sudo -S venv/bin/python stats_v45.py
+"""v45: repeated cross-validation of B1 vs B1+dual-window (10 seeds x 5 folds, paired splits)
+statistics protocol consistent with v26/v34 -- the unit of analysis is the fold/repeat (not the sample), avoiding pseudo-replication:
+  outputs macro F1 of both configs per fold per repeat, for local Wilcoxon (repeat means) + NB corrected t-test.
+splits: generated the same way as split_5fold (subject-level random), seeds 0..9; the two configs share the same splits (paired).
+tasks: T1, CSvsZQ (the two tasks where the v43 gain lives).
+output: features/stats_preds/v45_rep_folds.csv (seed, fold, cfg, task, acc, f1); ends with V45_DONE
+usage: echo melab123 | sudo -S venv/bin/python stats_v45.py
 """
 
 import os
@@ -33,7 +33,7 @@ def load_npy(p):
     except Exception:
         return None
 
-# ---- 片段级 B1 块 + 双窗口广播块（同 v43 Part B） ----
+# ---- Segment-level B1 block + dual-window broadcast block (same as v43 Part B) ----
 segs_meta = list(csv.DictReader(open(FE / 'videomae_seg_meta.csv'.replace('videomae_seg_meta.csv', __import__('os').environ.get('SEG_META', 'videomae_seg_meta.csv')), encoding='utf-8-sig')))
 samples = [{'sid': int(r['subject_id']), 'code': r['strategy_code'], 'mod': r['modality'],
             'seg_id': r['seg_id'],
@@ -87,7 +87,7 @@ blocks['os_stmt'] = [os_stmt_a.get((s['sid'], s['code'])) if s['mod'] == 'all' e
 B1 = ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile']
 CFGS = {'B1': B1, 'B1+stmt2': B1 + ['wavlm_stmt', 'os_stmt']}
 
-# 共同子集（all 条件且全部块可用）
+# common subset (all condition with all blocks available)
 ok_idx = [i for i, s in enumerate(samples)
           if s['mod'] == 'all' and all(blocks[b][i] is not None for b in CFGS['B1+stmt2'])]
 print('common subset:', len(ok_idx), flush=True)

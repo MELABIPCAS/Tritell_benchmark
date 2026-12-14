@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""v31: 情绪识别 × 欺骗检测 的协同/解离分析（模块A耦合诊断 + 模块B迁移/子空间）
-配置: S0=maedfer_dfew / S1=hsem_emb / B1=A3+声学（与 v25/v26 同口径，LogReg C=1，块级z-score）
-输出打印 + /home/lijt/v31_results.csv，结尾 V31_DONE
+"""v31: synergy/dissociation analysis of emotion recognition x deception detection (module A coupling diagnostics + module B transfer/subspace)
+configs: S0=maedfer_dfew / S1=hsem_emb / B1=A3+acoustic (same protocol as v25/v26, LogReg C=1, block-level z-score)
+prints output + /home/lijt/v31_results.csv; ends with V31_DONE
 """
 
 import os
@@ -19,8 +19,8 @@ WORK = Path(DECEPTION_WORK)
 FE = WORK / 'features'
 L3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 L2 = {'CS': 0, 'ZQ': 1, 'JQ': 1}
-EMO = {'中性': 0, '高兴': 1, '厌恶': 2}
-EMO_NAME = {0: '中性', 1: '高兴', 2: '厌恶'}
+EMO = {'neutral': 0, 'happy': 1, 'disgust': 2}
+EMO_NAME = {0: 'neutral', 1: 'happy', 2: 'disgust'}
 
 split_fixed = {int(r['subject_id']): r['split']
                for r in csv.DictReader(open(WORK / 'splits/split_fixed.csv', encoding='utf-8-sig'))}
@@ -76,7 +76,7 @@ B = {
     'opensmile': csv_block(FE / 'opensmile_seg.csv', ['seg_id', 'subject_id', 'strategy_code', 'modality']),
 }
 CONFIGS = {'S0-maedfer_dfew': ['maedfer_dfew'], 'S1-hsem_emb': ['hsem_emb'],
-           'B1-A3+声学': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile']}
+           'B1-A3+acoustic': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile']}
 
 def build(keys, idx, scaler_fit_idx):
     parts = []
@@ -91,17 +91,17 @@ def log(cfg, analysis, task, proto, metric, value, note=''):
     rows.append([cfg, analysis, task, proto, metric, f'{value:.4f}', note])
     print(f'[{cfg}|{analysis}|{task}|{proto}] {metric}={value:.4f} {note}', flush=True)
 
-# ===== A0: 情绪×策略联合分布（全样本，有情绪标注子集） =====
+# ===== A0: emotion x strategy joint distribution (full sample, emotion-annotated subset) =====
 m = ye >= 0
 ct = pd.crosstab(pd.Series(y3[m], name='strategy'), pd.Series(ye[m], name='emotion'))
-print('=== A0 情绪×策略联合分布 ===')
+print('=== A0 emotion x strategy joint distribution ===')
 print(ct, flush=True)
 n = ct.values.sum()
 chi2 = ((ct.values - np.outer(ct.sum(1), ct.sum(0)) / n) ** 2 /
         (np.outer(ct.sum(1), ct.sum(0)) / n)).sum()
 cramv = np.sqrt(chi2 / (n * (min(ct.shape) - 1)))
 print(f'chi2={chi2:.2f} CramérV={cramv:.3f}', flush=True)
-rows.append(['-', 'A0-联合分布', 'T2', '-', 'CramérV', f'{cramv:.4f}', f'chi2={chi2:.2f},n={n}'])
+rows.append(['-', 'A0-joint-distribution', 'T2', '-', 'CramerV', f'{cramv:.4f}', f'chi2={chi2:.2f},n={n}'])
 
 fold_splits = []
 te = np.array([i for i in range(N) if split_fixed.get(samples[i]['sid']) == 'test'])
@@ -117,7 +117,7 @@ fold_splits.append(('5fold', cv))
 for cfg, keys in CONFIGS.items():
     for task, y in [('T1', y2), ('T2', y3)]:
         for proto, splits in fold_splits:
-            # 收集全部 OOF/测试 预测（含情绪探针/擦除/情绪only变体）
+            # collect all OOF/test predictions (including emotion-probe / erased / emotion-only variants)
             P_orig, P_erase, P_emoonly, P_logit = [], [], [], []
             Y_true, E_true, I_idx = [], [], []
             W_emo_all, W_dec_all = [], []
@@ -127,10 +127,10 @@ for cfg, keys in CONFIGS.items():
                 Xtr, Xte = build(keys, ok_tr, ok_tr), build(keys, ok_te, ok_tr)
                 clf = LogisticRegression(C=1, max_iter=2000).fit(Xtr, y[ok_tr])
                 P_orig.extend(clf.predict(Xte))
-                # 情绪探针（训练集内有标注者）
+                # emotion probe (for those annotated within the training set)
                 em_tr = [j for j, i in enumerate(ok_tr) if ye[i] >= 0]
                 clf_e = LogisticRegression(C=1, max_iter=2000).fit(Xtr[em_tr], ye[[ok_tr[j] for j in em_tr]])
-                # 线性擦除：情绪权重行空间的零空间投影
+                # linear erasure: null-space projection of the emotion weight row space
                 W = clf_e.coef_                      # (2 or 3, d)
                 u, s, vt = np.linalg.svd(W, full_matrices=True)
                 rank = int((s > 1e-6 * s[0]).sum())
@@ -138,11 +138,11 @@ for cfg, keys in CONFIGS.items():
                 Xtr_e, Xte_e = Xtr @ Q, Xte @ Q
                 clf2 = LogisticRegression(C=1, max_iter=2000).fit(Xtr_e, y[ok_tr])
                 P_erase.extend(clf2.predict(Xte_e))
-                # 情绪 logits 作为唯一特征 → 欺骗
+                # emotion logits as the only features -> deception
                 Ltr, Lte = clf_e.decision_function(Xtr), clf_e.decision_function(Xte)
                 clf3 = LogisticRegression(C=1, max_iter=2000).fit(Ltr, y[ok_tr])
                 P_logit.extend(clf3.predict(Lte))
-                # 仅情绪 one-hot → 欺骗
+                # emotion one-hot only -> deception
                 em_tr_lab = ye[ok_tr]
                 oh_tr = np.zeros((len(ok_tr), 3)); oh_te = np.zeros((len(ok_te), 3))
                 for j, i in enumerate(ok_tr):
@@ -151,7 +151,7 @@ for cfg, keys in CONFIGS.items():
                     if ye[i] >= 0: oh_te[j, ye[i]] = 1
                 clf4 = LogisticRegression(C=1, max_iter=2000).fit(oh_tr[em_tr_lab >= 0], y[ok_tr][em_tr_lab >= 0])
                 P_emoonly.extend(clf4.predict(oh_te))
-                # 子空间重叠（W_emo × W_dec 主方向余弦）
+                # subspace overlap (principal-direction cosine of W_emo x W_dec)
                 Wd = clf.coef_ if clf.coef_.shape[0] > 1 else np.vstack([-clf.coef_, clf.coef_])
                 M = W @ Wd.T
                 sv = np.linalg.svd(M, compute_uv=False)
@@ -161,18 +161,18 @@ for cfg, keys in CONFIGS.items():
             P_orig, P_erase, P_emoonly, P_logit = map(np.array, (P_orig, P_erase, P_emoonly, P_logit))
             f1o = f1_score(Y_true, P_orig, average='macro')
             f1e = f1_score(Y_true, P_erase, average='macro')
-            log(cfg, 'A4-原始', task, proto, 'macroF1', f1o, f'n={len(Y_true)}')
-            log(cfg, 'A4-情绪擦除后', task, proto, 'macroF1', f1e, f'情绪介导比例={(f1o - f1e) / max(f1o - (1/len(np.unique(Y_true))), 1e-9):.1%}')
-            log(cfg, 'A2-仅情绪one-hot', task, proto, 'macroF1', f1_score(Y_true, P_emoonly, average='macro'))
-            log(cfg, 'B2-情绪logits→欺骗', task, proto, 'macroF1', f1_score(Y_true, P_logit, average='macro'))
-            log(cfg, 'B1-子空间重叠', task, proto, 'top1主方向余弦', float(np.mean(W_emo_all)), '均值(各折)')
-            # A1: 情绪分层表现
+            log(cfg, 'A4-original', task, proto, 'macroF1', f1o, f'n={len(Y_true)}')
+            log(cfg, 'A4-after-emotion-erasure', task, proto, 'macroF1', f1e, f'emotion-mediated proportion={(f1o - f1e) / max(f1o - (1/len(np.unique(Y_true))), 1e-9):.1%}')
+            log(cfg, 'A2-emotion-onehot-only', task, proto, 'macroF1', f1_score(Y_true, P_emoonly, average='macro'))
+            log(cfg, 'B2-emotion-logits->deception', task, proto, 'macroF1', f1_score(Y_true, P_logit, average='macro'))
+            log(cfg, 'B1-subspace-overlap', task, proto, 'top1 principal-direction cosine', float(np.mean(W_emo_all)), 'mean (per fold)')
+            # A1: emotion-stratified performance
             for e in [0, 1, 2]:
                 mm = E_true == e
                 if mm.sum() >= 10:
-                    log(cfg, f'A1-分层[{EMO_NAME[e]}]', task, proto, 'macroF1',
+                    log(cfg, f'A1-stratified[{EMO_NAME[e]}]', task, proto, 'macroF1',
                         f1_score(Y_true[mm], P_orig[mm], average='macro'), f'n={mm.sum()}')
-                    log(cfg, f'A1-分层[{EMO_NAME[e]}]', task, proto, 'recall各类',
+                    log(cfg, f'A1-stratified[{EMO_NAME[e]}]', task, proto, 'recall per class',
                         recall_score(Y_true[mm], P_orig[mm], average='macro'), '')
 
 with open('/home/lijt/v31_results.csv', 'w', newline='', encoding='utf-8-sig') as f:

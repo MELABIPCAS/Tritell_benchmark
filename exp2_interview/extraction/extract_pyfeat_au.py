@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v15c（修复版）：在 224×224 对齐人脸裁剪上按【片段】重跑 py-feat 特征提取
-修复 v15b 的命名碰撞：v15b 输出按外层 trial 命名，多 seg 互相跳过，只剩每 trial 首个 seg。
-本版输出按 {trial}__{seg} 命名：
+"""v15c (fixed): rerun py-feat feature extraction per [segment] on the 224x224 aligned face crops
+fix the v15b naming collision: v15b named outputs by the outer trial, so multiple segs skipped each other and only the first seg of each trial survived.
+this version names outputs as {trial}__{seg}:
   features/face_crops_224/{trial}/{seg}/ → features/face_v15_seg/{trial}__{seg}.npy（94d）
-    + features/face_v15_seg_frames/{trial}__{seg}.npz（逐帧 AU+表情序列）
-用法: python extract_face_v15c.py <gpu>
+    + features/face_v15_seg_frames/{trial}__{seg}.npz (per-frame AU+expression sequences)
+usage: python extract_face_v15c.py <gpu>
 """
 
 import os

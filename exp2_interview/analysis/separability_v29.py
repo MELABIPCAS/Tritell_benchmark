@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""v29: 四种视觉表征在原始特征空间的类可分性定量（silhouette / Davies-Bouldin /
-线性探针10次重采样macro-F1），回答"t-SNE 没有簇"的定量对照。
-输出 /home/lijt/separability_v29.csv
+"""v29: class-separability metrics of the four visual representations in the original feature space (silhouette / Davies-Bouldin /
+linear-probe macro-F1 over 10 resamples), a quantitative companion answering "t-SNE shows no clusters".
+outputs /home/lijt/separability_v29.csv
 """
 
 import os
@@ -53,7 +53,7 @@ for name, disp in [('marlin_seg', 'MARLIN'), ('maedfer_seg', 'MAE-DFER(ssl)'),
             y = np.array([L3[meta[k]['strategy_code']] for k in keys])
             mask = np.ones(len(y), bool)
         else:
-            keep = {'中性': 0, '高兴': 1, '厌恶': 2}
+            keep = {'neutral': 0, 'happy': 1, 'disgust': 2}
             mask = np.array([meta[k]['emotion'] in keep for k in keys])
             y = np.array([keep.get(meta[k]['emotion'], -1) for k in keys])
         X2, y2 = Xs[mask], y[mask]

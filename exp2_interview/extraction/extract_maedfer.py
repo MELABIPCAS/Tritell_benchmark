@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v23：MAE-DFER（ACM MM 2023，VoxCeleb2 自监督预训练 LGI-Former）冻结特征 + 探针
-模型：vit_base_dim512_no_depth_patch16_160，depth=16，attn_type=local_global，
+"""v23: MAE-DFER (ACM MM 2023, LGI-Former self-supervised on VoxCeleb2) frozen features + probe
+model: vit_base_dim512_no_depth_patch16_160, depth=16, attn_type=local_global,
       lg_region_size=(2,5,10)，lg_classify_token_type=region
-权重：VoxCeleb2 预训练 checkpoint-49.pth（用户提供，官方 Google Drive 同款）
-输入：features/face_crops_224/{trial}/{seg}/f*.jpg（12 帧 224×224 → 重采样 16 帧，resize 160）
-输出：features/maedfer_seg/{trial}__{seg}.npz（emb 512 维，region token 均值）
-探针：LogReg(C=1) / MLP(256)，T1/T2/情绪 × fixed/5fold，MLP 3 seeds
-结尾 MAEDFER_DONE
-用法: venv/bin/python extract_probe_maedfer_v23.py <gpu>
+weights: VoxCeleb2 pretrained checkpoint-49.pth (user-provided, same as the official Google Drive one)
+input: features/face_crops_224/{trial}/{seg}/f*.jpg (12 frames 224x224 -> resample to 16 frames, resize 160)
+output: features/maedfer_seg/{trial}__{seg}.npz (emb 512-d, region token mean)
+probes: LogReg(C=1) / MLP(256), T1/T2/emotion x fixed/5fold, MLP 3 seeds
+ends with MAEDFER_DONE
+usage: venv/bin/python extract_probe_maedfer_v23.py <gpu>
 """
 
 import os
@@ -27,7 +27,7 @@ from sklearn.metrics import accuracy_score, f1_score
 import warnings
 warnings.filterwarnings('ignore')
 
-# timm 1.x 兼容 shim：modeling_finetune 引用旧路径 timm.models.layers
+# timm 1.x compatibility shim: modeling_finetune references the old timm.models.layers path
 import timm.layers as _tl
 _m = types.ModuleType('timm.models.layers')
 for _a in ('drop_path', 'to_2tuple', 'trunc_normal_', 'DropPath'):
@@ -68,7 +68,7 @@ for r in segs_meta:
                         'emotion': r['emotion'], 'dir': d, 'name': f"{trial}__{seg}"})
 print('usable:', len(samples), flush=True)
 
-# ---------- 模型 ----------
+# ---------- Model ----------
 model = vit_base_dim512_no_depth_patch16_160(
     num_classes=7, depth=16, all_frames=16, tubelet_size=2,
     attn_type='local_global', lg_region_size=(2, 5, 10),
@@ -80,7 +80,7 @@ print('missing:', len(missing), [k for k in missing if 'head' not in k and 'fc_n
       '| unexpected:', len(unexpected), flush=True)
 model = model.eval().cuda().half()
 
-# ---------- 提取 ----------
+# ---------- Extraction ----------
 def load_clip(d):
     fs = sorted(d.glob('f*.jpg'))
     idx = np.linspace(0, len(fs) - 1, 16).round().astype(int)
@@ -107,7 +107,7 @@ with torch.no_grad():
         if (i // B + 1) % 20 == 0:
             print(f'extract {min(i+B, len(todo))}/{len(todo)}', flush=True)
 
-# ---------- 组装 ----------
+# ---------- Assembly ----------
 X, keep = [], []
 for s in samples:
     p = OUT / f"{s['name']}.npz"
@@ -118,7 +118,7 @@ samples = keep
 X = np.stack(X).astype(np.float32)
 print('feature shape:', X.shape, flush=True)
 
-# ---------- 探针 ----------
+# ---------- Probes ----------
 def mlp_probe(Xtr, ytr, Xte, yte, ncls, seed):
     torch.manual_seed(seed); np.random.seed(seed)
     net = nn.Sequential(nn.Linear(Xtr.shape[1], 256), nn.ReLU(),
@@ -167,8 +167,8 @@ def run_task(tag, labels, num_classes):
               f'MLP acc={accs[:,1].mean():.3f}±{accs[:,1].std():.3f} F1={f1s[:,1].mean():.3f}±{f1s[:,1].std():.3f}',
               flush=True)
 
-run_task('T1二分类', [LABEL2[s['code']] for s in samples], 2)
-run_task('T2三分类', [LABEL3[s['code']] for s in samples], 3)
+run_task('T1 binary', [LABEL2[s['code']] for s in samples], 2)
+run_task('T2 3-class', [LABEL3[s['code']] for s in samples], 3)
 emo_cnt = Counter(s['emotion'] for s in samples)
 emos = sorted([e for e, c in emo_cnt.items() if c >= 10])
 if len(emos) >= 2:
@@ -177,6 +177,6 @@ if len(emos) >= 2:
     samples = [samples[i] for i in idx]
     X = X[idx]
     print('emotion classes:', {e: emo_cnt[e] for e in emos}, flush=True)
-    run_task('情绪识别', [EMAP[s['emotion']] for s in samples], len(emos))
+    run_task('emotion recognition', [EMAP[s['emotion']] for s in samples], len(emos))
 
 print('\nMAEDFER_DONE', flush=True)

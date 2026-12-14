@@ -1,37 +1,48 @@
-# 数据卡｜中文三策略欺骗数据集（实验二，76 人）
+# Data card — Chinese three-strategy deception dataset (Exp2, 76 subjects)
 
-> 版本：2026-12-09（v62 口径终版）
+> Version: 2026-12-09 (v62 final protocol)
 
-## 概览
+## Overview
 
-- **规模**：78 人录制 → **76 人有效**（编号 2-78；1 号无划分、76 号无有效片段）→ v62 分析底座
-  **466 段 / 76 人**，分两批存储：**17-78 号 61 人（369 段）**与 **1-16 号 15 人（97 段）**。
-  事件级标注 **497 条**（`annotations_exp2.csv`）；其中 367 段有腕带生理（仅 17-78）、
-  464 段有可用音频、362 段三模态齐全（共同样本口径）。
-- **模态**：同步视频（30fps）+ 音频（16kHz）+ 腕带生理（PPG/HR/SpO₂，仅 17-78）。
-- **条件**：动态说话 all / 动态不说话 expression / 纯语音 voice / 静息基线 JX。
-- **任务**：T1 二分类（诚实 vs 欺骗）衔接既有研究；T2 三分类（CS/ZQ/JQ）考察三种策略可分性；
-  配对任务 CSvsZQ 与 ZQvsJQ；情绪三分类（中性/高兴/厌恶）。
-- **1-16 的定位（v62 更正）**：1-16 号不是独立先导批次，而是**实验二同一批被试（2-16 号）的
-  另一采集/存储布局**（扁平 AVI，无腕带生理），与 17-78 合并构成 2-78 全集；
-  跨布局对照为同一实验内的设备/会话泛化证据。
-- **v62 弃用声明**：《实验一40人.xlsx》属 2021 年复旦 Joker Game 独立实验（40 人，编号 6-45），
-  与本数据集同编号不同人；v62 起不再用于切分/标注本数据集视频，相关旧结果一律作废。
+- **Scale**: 78 recorded subjects -> **76 valid** (ids 2-78; id 1 has no split, id 76 has no
+  valid segments) -> the v62 analysis base has **466 segments / 76 subjects**, stored in two
+  batches: **17-78 (61 subjects, 369 segments)** and **1-16 (15 subjects, 97 segments)**.
+  Event-level annotations: **497 events** (`annotations_exp2.csv`); 367 segments have wristband
+  physio (17-78 only), 464 have usable audio, 362 have all three modalities (common-subset protocol).
+- **Modalities**: synchronized video (30fps) + audio (16kHz) + wristband physio (PPG/HR/SpO2,
+  17-78 only).
+- **Conditions**: dynamic speaking `all` / dynamic silent `expression` / audio-only `voice` /
+  rest baseline `JX`.
+- **Tasks**: T1 binary intent (HTT vs DTT+FBD) connecting to prior work; T2 three strategies
+  (HTT/DTT/FBD = CS/ZQ/JQ) probing strategy separability; pairwise contrasts HTT vs DTT
+  (both true: misleading intent) and DTT vs FBD (both misleading: statement veracity);
+  emotion 3-class (neutral/happy/disgust). Labels encode the sender's assigned goal.
+- **Position of 1-16 (v62 correction)**: 1-16 is not an independent pilot batch; it is
+  **another acquisition/storage layout of the same Exp2 subjects (ids 2-16)** (flat AVI, no
+  wristband physio). It is merged with 17-78 into the 2-78 full set; cross-layout controls are
+  device/session-generalization evidence within the same experiment.
+- **v62 deprecation**: `exp1_40subjects.xlsx` belongs to the independent 2021 Fudan Joker Game
+  experiment (40 subjects, ids 6-45) — same id range, different people. Since v62 it is no longer
+  used to split/annotate Exp2 videos; all related old results are void.
 
-## 标注
+## Annotation
 
-- 本数据集（实验二，2025）为单人分段负责 + 合并裁决。策略标签来自实验指令（目录命名），
-  标注者**不盲于**策略。v62 注：早年曾参考的"实验一标注"（双人标注+裁决，情绪 κ=0.377、
-  AU12 正例一致率 0.82）属 2021 年复旦 Joker Game 独立实验（40 人），不适用于本数据集。
-- 两个越界片段（43-CS-expression/seg1、72-ZQ-all/seg1）已在样本清单登记。
+- This dataset (Exp2, 2025) was annotated by dividing segments among annotators followed by a
+  merged adjudication. Strategy labels come from the experimental instructions (directory naming);
+  annotators are **not blind** to strategy. v62 note: the "Exp1 annotations" consulted in earlier
+  years (dual annotation + adjudication; emotion kappa=0.377, AU12 positive agreement 0.82) belong
+  to the independent 2021 Fudan Joker Game (40 subjects) and do not apply to this dataset.
+- Two out-of-range segments (43-CS-expression/seg1, 72-ZQ-all/seg1) are registered in the sample manifest.
 
-## 已知混淆与局限
+## Known confounds and limitations
 
-- 片段时长与策略相关（ZQ 中位 3.68s > CS 2.79s，被试内 p<1e-4）——时长基线已量化（T2 F1 0.33，高于类别先验 0.17）。
-- 情绪与策略耦合（Cramér V=0.236）：ZQ 多"高兴"、JQ 多"厌恶"。
-- 生理探针增益在 fixed 协议 +1.0 F1、5-fold 打平、LOSO 反转——协议依赖，需谨慎解释。
-- 厌恶类仅 41 样本，情绪任务限三分类。
+- Segment duration correlates with strategy (ZQ median 3.68s > CS 2.79s, within-subject p<1e-4) —
+  the duration baseline is quantified (T2 F1 0.33, above the class prior 0.17).
+- Emotion-strategy coupling (Cramér V=0.236): ZQ is mostly "happy", JQ mostly "disgust".
+- The physio-probe gain is +1.0 F1 under the fixed protocol, ties under 5-fold, and reverses under
+  LOSO — protocol-dependent, interpret with caution.
+- The disgust class has only 41 samples; the emotion task is limited to 3 classes.
 
-## 伦理与发布
+## Ethics and release
 
-- 伦理批件：【待补充】；分模态发布范围见《分模态发布范围核对表》。
+- Ethics approval: 【TBD】; per-modality release scope is documented in the release checklist.

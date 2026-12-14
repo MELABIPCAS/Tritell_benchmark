@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v20a：STSTNet（MER 经典浅层网络, Liong et al. 2019）适配本数据集
-输入：共享光流缓存 features/flow_full/*.npz 的 (u, v, os)，各自 minmax→[0,1]，
-     resize 28×28 后按 HTNet 同款四区块（左眼/左唇/右眼/右唇）裁 14×14 拼回 28×28×3
-模型：FR/reproduce/STSTNet.py 原版（3 流 conv + fc）
-训练：Adam lr=1e-3 wd=1e-4，100 epochs，batch 64，类权重 CE，3 seeds
-任务：T1/T2/情绪 × fixed/5fold
-结尾 STSTNET_DONE
-用法: venv/bin/python train_ststnet_v20a.py <gpu>
+"""v20a: STSTNet (classic shallow MER network, Liong et al. 2019) adapted to this dataset
+input: (u, v, os) from the shared optical-flow cache features/flow_full/*.npz, each minmax->[0,1],
+     resize to 28x28, then crop the HTNet-style four blocks (left eye/left lips/right eye/right lips) at 14x14 and reassemble to 28x28x3
+model: FR/reproduce/STSTNet.py original version (3-stream conv + fc)
+training: Adam lr=1e-3 wd=1e-4, 100 epochs, batch 64, class-weighted CE, 3 seeds
+tasks: T1/T2/emotion x fixed/5fold
+ends with STSTNET_DONE
+usage: venv/bin/python train_ststnet_v20a.py <gpu>
 """
 
 import os
@@ -127,7 +127,7 @@ def run_task(tag, labels, num_classes):
               f'F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
 
-# ---- v48：配对任务（CSvsZQ / ZQvsJQ），复用上方 run_task 与数据装配 ----
+# ---- v48: pairwise tasks (CSvsZQ / ZQvsJQ), reusing run_task and data assembly above ----
 for pair_name, (ca, cb) in [('CSvsZQ', ('CS', 'ZQ')), ('ZQvsJQ', ('ZQ', 'JQ'))]:
     idx = [i for i, s in enumerate(samples) if s['code'] in (ca, cb)]
     X_all, samples_all = X, samples

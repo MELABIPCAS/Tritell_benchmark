@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v49 数据准备：PECL 协议 CSV 生成（本数据集适配）
-- 片段宇宙：videomae_seg_meta.csv 中 modality=='all' 的片段（同次说话视频，视听同步）
-- 文件命名：{trial}__{seg}（与 face_crops_224/{trial}/{seg}/ 对应；音频在线切）
-- 任务：T1（truth=CS / deception=ZQ|JQ）、T2（CS/ZQ/JQ 三类，适配扩展）、
+"""v49 data preparation: PECL protocol CSV generation (adapted to this dataset)
+- segment universe: segments with modality=='all' in videomae_seg_meta.csv (same-session speaking videos, audio-visual synchronized)
+- file naming: {trial}__{seg} (corresponds to face_crops_224/{trial}/{seg}/; audio sliced online)
+- tasks: T1 (truth=CS / deception=ZQ|JQ), T2 (CS/ZQ/JQ 3-class, adaptation extension),
         CSvsZQ（truth=CS / deception=ZQ）、ZQvsJQ（truth=ZQ / deception=JQ）
-- 划分：split_fixed（train/test）、split_5fold（fold1..5），被试级冻结
-输出：pecl_protocols/{task}/{proto}__{train|test|fold{k}tr|fold{k}te}.csv
+- splits: split_fixed (train/test), split_5fold (fold1..5), subject-level frozen
+output: pecl_protocols/{task}/{proto}__{train|test|fold{k}tr|fold{k}te}.csv
 """
 import csv
 from pathlib import Path
@@ -22,7 +22,7 @@ folds_5 = {int(r['subject_id']): int(r['fold'])
            for r in csv.DictReader(open(ROOT / 'split_5fold.csv', encoding='utf-8-sig'))}
 K5 = sorted(set(folds_5.values()))
 
-# 仅 all 条件（同次说话视频）
+# all-condition only (same speaking video)
 rows = []
 for r in segs:
     if r['modality'] != 'all':
@@ -35,7 +35,7 @@ print('all-condition segments:', len(rows))
 
 TASKS = {
     'T1': lambda c: ('truth' if c == 'CS' else 'deception', 2),
-    'T2': lambda c: (c, None),                       # 三分类，标签直接用 CS/ZQ/JQ
+    'T2': lambda c: (c, None),                       # 3-class; labels are CS/ZQ/JQ directly
     'CSvsZQ': lambda c: ('truth' if c == 'CS' else 'deception', ('CS', 'ZQ')),
     'ZQvsJQ': lambda c: ('truth' if c == 'ZQ' else 'deception', ('ZQ', 'JQ')),
 }

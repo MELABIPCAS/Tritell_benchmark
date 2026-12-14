@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 辅助任务（对齐实验二 v5 三件套）：E1 效价三分类 / E2 情绪三分类 / E3 AU 检测 Top8
-特征: events-videomae(768) / events-videomae-large(2048) / events-openface(动态子集)
-协议: fixed（28/6/6 被试级）+ 5fold（5×8 人），logreg + StandardScaler，与主表同口径
-输出: /home/lijt/exp1/exp1_aux_tasks.csv + aux_preds/*.npz  结尾 EXP1_AUX_DONE
+"""Exp1 auxiliary tasks (aligned with the Exp2 v5 trio): E1 valence 3-class / E2 emotion 3-class / E3 AU detection Top8
+features: events-videomae(768) / events-videomae-large(2048) / events-openface (dynamic subset)
+protocol: fixed (28/6/6 subject-level) + 5fold (5x8 subjects), logreg + StandardScaler, same protocol as the main table
+output: /home/lijt/exp1/exp1_aux_tasks.csv + aux_preds/*.npz  ends with EXP1_AUX_DONE
 """
 
 import os
@@ -24,9 +24,9 @@ OUT.mkdir(exist_ok=True)
 
 em = pd.read_csv(E1 / 'exp1_event_meta.csv', encoding='utf-8-sig')
 
-# ---------- 标签 ----------
-V3 = {'积极', '中性', '消极'}
-E3EMO = {'高兴', '中性', '厌恶'}
+# ---------- Labels ----------
+V3 = {'positive', 'neutral', 'negative'}
+E3EMO = {'happy', 'neutral', 'disgust'}
 em['y_valence'] = em.valence.where(em.valence.isin(V3))
 em['y_emotion'] = em.emotion.where(em.emotion.isin(E3EMO))
 
@@ -43,7 +43,7 @@ for s in em.au_set:
 TOP8 = [a for a, c in sorted(au_counts.items(), key=lambda x: -x[1])[:8]]
 print('E3 Top8 AU:', [(a, au_counts[a]) for a in TOP8], flush=True)
 
-# ---------- 特征装配 ----------
+# ---------- Feature assembly ----------
 def load_vecd(feat_dir, df, dim):
     X, keep = [], []
     for _, r in df.iterrows():
@@ -118,7 +118,7 @@ for cfg in CONFIGS:
     de = em[em.y_emotion.notna()]
     run_single(cfg, 'E2_emotion', de, de.y_emotion)
 
-# ---------- E3 AU 检测 Top8（多标签二分类，micro/macro F1） ----------
+# ---------- E3 AU detection Top8 (multi-label binarization, micro/macro F1) ----------
 for cfg in CONFIGS:
     X, keep = CONFIGS[cfg](em)
     keep = keep & np.isfinite(X).all(axis=1)
@@ -144,7 +144,7 @@ for cfg in CONFIGS:
             results.append(dict(config=cfg, task=f'E3_AU{au}', proto=proto,
                                 n=int((keep & ((em.split == 'test') if proto == 'fixed' else True)).sum()),
                                 acc=np.nan, f1=round(float(np.mean(f1s)), 4)))
-    # micro/macro 汇总（fixed + 5fold，所有 Top8 联合）
+    # micro/macro summary (fixed + 5fold, all Top8 unions)
     for proto in ('fixed', '5fold'):
         Ytrue, Ypred = [], []
         if proto == 'fixed':

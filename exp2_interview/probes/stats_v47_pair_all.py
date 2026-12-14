@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v47：全部缓存特征方法 × 配对分类（CSvsZQ / ZQvsJQ）补齐
-动机：v34 只对 6 个融合配置做了配对分类；审稿人可能问"其他对比方法呢"。
-本脚本对所有有片段级缓存特征的方法逐一跑 T1/T2/CSvsZQ/ZQvsJQ × fixed/5fold，
-协议与 v34 完全一致（LogReg C=1.0 max_iter=3000，StandardScaler 训练折拟合，
-被试级划分，按各方法自身可用片段建掩码）。
-另对两个配对任务做 10×5 重复 CV（v45 口径）给出稳健均值±sd。
-端到端方法（DFER-CLIP/HTNet/STSTNet/BCDNN/MMNet/FGRL）无缓存特征，不在本表。
-输出：/home/lijt/v47_pair_all.csv、/home/lijt/v47_pair_all_repcv.csv；结尾 V47_DONE
-用法: /home/lijt/deception_work/venv/bin/python stats_v47_pair_all.py
+"""v47: all cached-feature methods x pairwise classification (CSvsZQ / ZQvsJQ) completion
+motivation: v34 only did pairwise classification for the 6 fusion configs; reviewers may ask "what about other comparison methods".
+this script runs T1/T2/CSvsZQ/ZQvsJQ x fixed/5fold for every method with cached segment-level features,
+protocol exactly the same as v34 (LogReg C=1.0 max_iter=3000, StandardScaler fit on training folds,
+subject-level splits, with masks built from each method's own available segments).
+additionally, 10x5 repeated CV (v45 protocol) for the two pairwise tasks gives robust mean +/- sd.
+end-to-end methods (DFER-CLIP/HTNet/STSTNet/BCDNN/MMNet/FGRL) have no cached features and are not in this table.
+output: /home/lijt/v47_pair_all.csv, /home/lijt/v47_pair_all_repcv.csv; ends with V47_DONE
+usage: /home/lijt/deception_work/venv/bin/python stats_v47_pair_all.py
 """
 
 import os
@@ -137,7 +137,7 @@ for mname, blk in blocks.items():
 
 pd.DataFrame(rows).to_csv('/home/lijt/v47_pair_all.csv', index=False, encoding='utf-8-sig')
 
-# ---- 配对任务的 10×5 重复 CV（v45 口径，分析单位=折）----
+# ---- 10x5 repeated CV for pairwise tasks (v45 protocol; unit of analysis = fold) ----
 rep_rows = []
 NSEEDS, K = 10, 5
 for mname, blk in blocks.items():

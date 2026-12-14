@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v21：DFER-CLIP（BMVC 2023，CLIP ViT-B/16 + 时序 Transformer + 可学习文本提示）适配本数据集
-输入：features/face_crops_224/{trial}/{seg}/f*.jpg（mediapipe 裁剪 224×224，12 帧）
-      均匀重采样到 16 帧（允许重复），CLIP 标准化
-模型：OpenAI CLIP ViT-B/16 图像编码器（微调 lr=1e-5）
-      + Temporal_Transformer_Cls（16 帧，lr=5e-3）
-      + PromptLearner（8 个可学习上下文 token，类别文本=面部行为描述，lr=1e-3）
-训练：SGD momentum=0.9 wd=1e-4，30 epochs，milestones [15,25] gamma=0.1，
-      batch 8，类权重 CE，3 seeds
-任务：T1/T2/情绪 × fixed/5fold；结尾 DFERCLIP_DONE
-用法: venv/bin/python train_dferclip_v21.py <gpu>
+"""v21: DFER-CLIP (BMVC 2023, CLIP ViT-B/16 + temporal Transformer + learnable text prompts) adapted to this dataset
+input: features/face_crops_224/{trial}/{seg}/f*.jpg (mediapipe crops 224x224, 12 frames)
+      uniformly resample to 16 frames (with repetition allowed), CLIP normalization
+model: OpenAI CLIP ViT-B/16 image encoder (fine-tuning lr=1e-5)
+      + Temporal_Transformer_Cls (16 frames, lr=5e-3)
+      + PromptLearner (8 learnable context tokens, class text = facial behavior descriptions, lr=1e-3)
+training: SGD momentum=0.9 wd=1e-4, 30 epochs, milestones [15,25] gamma=0.1,
+      batch 8, class-weighted CE, 3 seeds
+tasks: T1/T2/emotion x fixed/5fold; ends with DFERCLIP_DONE
+usage: venv/bin/python train_dferclip_v21.py <gpu>
 """
 
 import os
@@ -86,23 +86,23 @@ ARGS = SimpleNamespace(contexts_number=8, class_token_position='end',
                        load_and_tune_prompt_learner='False', temporal_layers=1)
 
 TEXT = {
-    'T1二分类': [
+    'T1 binary': [
         'a relaxed and consistent face, natural eye movement, calm eyebrows, and unforced mouth movements.',
         'subtle tension around the mouth, forced or asymmetric smiles, fleeting eyebrow movements, and restrained facial expressions.'],
-    'T2三分类': [
+    'T2 3-class': [
         'a relaxed and consistent face, natural eye movement, calm eyebrows, and unforced mouth movements.',
         'a friendly face with frequent social smiles, raised cheeks, wrinkled eyes, and an agreeable persuasive manner.',
         'a tense face with suppressed expressions, tightened lips, rare smiles, and carefully controlled facial movements.'],
-    # 注意：索引顺序必须与 sorted(emos)=[中性, 厌恶, 高兴] 一致
-    '情绪识别': [
+    # note: the index order must match sorted(emos)=[neutral, disgust, happy]
+    'emotion recognition': [
         'relaxed facial muscles, a straight mouth, a smooth forehead, and unremarkable eyebrows.',
         'a wrinkled nose, lowered eyebrows, a tightened mouth, and narrow eyes.',
         'a smiling mouth, raised cheeks, wrinkled eyes, and arched eyebrows.'],
 }
 
 def get_clip():
-    # 每次重新加载：GenerateModel 会直接引用 clip_model 的子模块，
-    # 缓存复用会导致第二轮 init 时 token_embedding 已在 GPU 而 tokenized_prompts 在 CPU
+    # reload each time: GenerateModel directly references clip_model's submodules,
+    # cache reuse causes token_embedding on GPU but tokenized_prompts on CPU at the second init
     m, _ = clip.load('ViT-B/16', device='cpu',
                      download_root='/home/lijt/.cache/clip')
     return m.float()
@@ -121,7 +121,7 @@ def train_eval(tag, labels_all, num_classes, tr, te):
             if any(k in name for k in ('image_encoder', 'temporal_net', 'prompt_learner')):
                 p.requires_grad = True
         model = model.to(DEV)
-        # tokenized_prompts 是普通属性，.to(DEV) 不会搬移，需手动搬到 GPU
+        # tokenized_prompts is a plain attribute; .to(DEV) will not move it, so move it to the GPU manually
         model.prompt_learner.tokenized_prompts = model.prompt_learner.tokenized_prompts.to(DEV)
         model.tokenized_prompts = model.tokenized_prompts.to(DEV)
         cnt = Counter(y[tr].tolist())
@@ -178,13 +178,13 @@ def run_task(tag, labels, num_classes):
         print(f'[DFER-CLIP/{tag}/{proto}] n={len(y)} acc={np.mean(accs):.3f}±{np.std(accs):.3f} '
               f'F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
-# 任务过滤器：argv[2] 可选 T1/T2/emo，用于多 GPU 并行
+# task filter: optional argv[2] T1/T2/emo, for multi-GPU parallelism
 ONLY = sys.argv[2] if len(sys.argv) > 2 else None
 
 if ONLY in (None, 'T1'):
-    run_task('T1二分类', [LABEL2[s['code']] for s in samples], 2)
+    run_task('T1 binary', [LABEL2[s['code']] for s in samples], 2)
 if ONLY in (None, 'T2'):
-    run_task('T2三分类', [LABEL3[s['code']] for s in samples], 3)
+    run_task('T2 3-class', [LABEL3[s['code']] for s in samples], 3)
 emo_cnt = Counter(s['emotion'] for s in samples)
 emos = sorted([e for e, c in emo_cnt.items() if c >= 10])
 if len(emos) >= 2 and ONLY in (None, 'emo'):
@@ -193,6 +193,6 @@ if len(emos) >= 2 and ONLY in (None, 'emo'):
     samples_bak = samples
     samples = [samples_bak[i] for i in idx]
     print('emotion classes:', {e: emo_cnt[e] for e in emos}, flush=True)
-    run_task('情绪识别', [EMAP[s['emotion']] for s in samples], len(emos))
+    run_task('emotion recognition', [EMAP[s['emotion']] for s in samples], len(emos))
 
 print('\nDFERCLIP_DONE', flush=True)

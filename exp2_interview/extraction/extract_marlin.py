@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v19a：MARLIN（CVPR 2023 面部视频掩码自编码器）特征提取
-在 v15b 产出的 224×224 对齐人脸裁剪（face_crops_224）上滑窗提取人脸专用表征：
+"""v19a: MARLIN (CVPR 2023 facial video masked autoencoder) feature extraction
+sliding-window extraction of face-specific representations on the 224x224 aligned face crops (face_crops_224) produced by v15b:
   A) features/face_crops_224/{trial}/{seg}/ → features/marlin_seg/{trial}__{seg}.npy（768d）
   B) features/face_crops_224_116/{tag}/    → features/marlin_1_16/{tag}.npy（768d）
-输入：RGB/255，(B,3,16,224,224)；16 帧窗、步长 8；多窗均值池化；<16 帧复制尾帧补齐
-用法: python extract_marlin_v19.py <gpu>
+input: RGB/255, (B,3,16,224,224); 16-frame windows, stride 8; multi-window mean pooling; pad short clips by duplicating the last frame
+usage: python extract_marlin_v19.py <gpu>
 """
 
 import os
@@ -44,7 +44,7 @@ def load_frames(d):
 
 def windows(cthw):
     c, t, h, w = cthw.shape
-    if t < WIN:  # 复制尾帧补齐
+    if t < WIN:  # pad by duplicating the last frame
         pad = cthw[:, -1:].expand(c, WIN - t, h, w)
         cthw = torch.cat([cthw, pad], dim=1)
         t = WIN
@@ -62,7 +62,7 @@ def embed(d):
         x = torch.stack(ws[i:i+BATCH]).to(DEV)       # (B,C,16,H,W)
         out = model.extract_features(x, keep_seq=False)  # (B,768)
         feats.append(out.cpu().numpy())
-    return np.concatenate(feats).mean(axis=0).astype(np.float32)  # 窗均值池化
+    return np.concatenate(feats).mean(axis=0).astype(np.float32)  # window mean pooling
 
 def run_group(crops_root, out_dir, nested):
     if nested:

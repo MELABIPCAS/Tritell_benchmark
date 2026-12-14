@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一↔实验二 跨数据集迁移（videomae-large 2048 维对齐特征空间）
-方向 A：实验二（466 段）训练 → 实验一（360 样本）测试
-方向 B：实验一（fixed train 28 人）训练 → 实验二（fixed test 被试）测试
-任务：T1（CS vs ZQ+JQ）、T2（三分类）。logreg + StandardScaler，与主表探针一致。
-输出: /home/lijt/exp1/transfer_results.csv 结尾 EXP1_TRANSFER_DONE
+"""Exp1<->Exp2 cross-dataset transfer (videomae-large 2048-d aligned feature space)
+direction A: train on Exp2 (466 segments) -> test on Exp1 (360 samples)
+direction B: train on Exp1 (fixed train, 28 subjects) -> test on Exp2 (fixed-test subjects)
+tasks: T1 (CS vs ZQ+JQ), T2 (3-class). logreg + StandardScaler, same as the main-table probes.
+output: /home/lijt/exp1/transfer_results.csv  ends with EXP1_TRANSFER_DONE
 """
 
 import os
@@ -65,7 +65,7 @@ def labels(df, task):
 rows = []
 for task in ['T1', 'T2']:
     y2 = labels(meta2, task); y1 = labels(meta1, task)
-    # 方向 A：exp2 全量训练 → exp1 全量测试
+    # direction A: train on all of exp2 -> test on all of exp1
     Xtr, ytr, Xte, yte = X2, y2, X1, y1
     clf = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, C=1.0))
     clf.fit(Xtr, ytr)
@@ -76,7 +76,7 @@ for task in ['T1', 'T2']:
     rows.append(row)
     print(f"[exp2->exp1/{task}] train={row['n_train']} test={row['n_test']} "
           f"acc={row['acc']} F1={row['f1']}", flush=True)
-    # 方向 B：exp1 fixed train（28 人+val 6 人）训练 → exp2 fixed test 被试
+    # direction B: train on exp1 fixed train (28 subjects + val 6) -> test on exp2 fixed-test subjects
     tr1 = meta1['subject_id'].map(lambda s: fixed1[s] in ('train', 'val')).values
     te2 = meta2['subject_id'].map(lambda s: fixed2.get(s) == 'test').values
     if tr1.sum() > 10 and te2.sum() > 5:

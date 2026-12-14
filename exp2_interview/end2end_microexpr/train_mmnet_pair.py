@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v20c：MMNet（IJCAI 2022, Muscle motion-guided network）适配本数据集
-输入：face_crops_224 的 onset（首帧）与 apex（AU 幅度最大帧）彩色图，
-     ImageNet 归一化，(3,224,224)，与官方 MMNet/dataset.py 一致
-模型：FR/reproduce/MMNet.py（timm 依赖已确认 venv 可用），
-     main_branch.fc 输出维度按任务类别数替换（原版硬编码 5 类）
-训练：Adam lr=1e-4 wd=1e-4，60 epochs，batch 32，类权重 CE，3 seeds
-任务：T1/T2/情绪 × fixed/5fold；结尾 MMNET_DONE
-用法: venv/bin/python train_mmnet_v20c.py <gpu>
+"""v20c: MMNet (IJCAI 2022, muscle motion-guided network) adapted to this dataset
+input: onset (first frame) and apex (max AU-magnitude frame) color images from face_crops_224,
+     ImageNet normalization, (3,224,224), same as official MMNet/dataset.py
+model: FR/reproduce/MMNet.py (timm dependency confirmed available in the venv),
+     main_branch.fc output dimension replaced per the task class count (the original hardcodes 5 classes)
+training: Adam lr=1e-4 wd=1e-4, 60 epochs, batch 32, class-weighted CE, 3 seeds
+tasks: T1/T2/emotion x fixed/5fold; ends with MMNET_DONE
+usage: venv/bin/python train_mmnet_v20c.py <gpu>
 """
 
 import os
@@ -133,7 +133,7 @@ def run_task(tag, labels, num_classes):
               f'F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
 
-# ---- v48：配对任务（CSvsZQ / ZQvsJQ），复用上方 run_task 与数据装配 ----
+# ---- v48: pairwise tasks (CSvsZQ / ZQvsJQ), reusing run_task and data assembly above ----
 for pair_name, (ca, cb) in [('CSvsZQ', ('CS', 'ZQ')), ('ZQvsJQ', ('ZQ', 'JQ'))]:
     idx = [i for i, s in enumerate(samples) if s['code'] in (ca, cb)]
     X_all, samples_all = X, samples

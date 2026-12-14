@@ -88,19 +88,19 @@ class BDCNN(nn.Module):
         return x
 
 
-# 测试代码
+# test code
 if __name__ == "__main__":
-    # 随机生成4个120x120x3的张量 (batch_size=1, channels=3, height=120, width=120)
+    # randomly generate four 120x120x3 tensors (batch_size=1, channels=3, height=120, width=120)
     input1 = torch.randn(1, 3, 120, 120)
     input2 = torch.randn(1, 3, 120, 120)
     input3 = torch.randn(1, 3, 120, 120)
     input4 = torch.randn(1, 3, 120, 120)
 
-    # 创建模型，假设size为8
+    # create the model, assuming size 8
     model = BDCNN(size=8)
 
-    # 前向传播
+    # forward pass
     output = model(input1, input2, input3, input4)
 
-    # 打印输出
-    print("输出形状:", output.shape)  # 应该输出 (1, 128)
+    # print output
+    print("output shape:", output.shape)  # should print (1, 128)

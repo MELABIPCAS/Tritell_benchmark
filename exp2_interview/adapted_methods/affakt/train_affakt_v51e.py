@@ -1,26 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v51b：AFFAKT（AAAI 2025）在本数据集上的适配实现（adapted implementation）
-官方：https://github.com/（AAAI 2025 Oral, AFFAKT）
-官方保留：TransferOT（两级 Sinkhorn + 原型校准 + Map 知识迁移）、
-  FusionModel（VideoMAE-base 视觉 12 层 efficient_conv adapter +
-  Wav2Vec2-base 音频 12 层 efficient_conv adapter，0.5/0.5 融合 → 512 维）、
+"""v51b: adapted implementation of AFFAKT (AAAI 2025) on this dataset
+official: https://github.com/ (AAAI 2025 Oral, AFFAKT)
+kept from official: TransferOT (two-level Sinkhorn + prototype calibration + Map knowledge transfer),
+  FusionModel (VideoMAE-base visual 12-layer efficient_conv adapter +
+  Wav2Vec2-base audio 12-layer efficient_conv adapter, 0.5/0.5 fusion -> 512d),
   AdamW lr1e-5 wd1e-5、StepLR(step20,γ0.1)、batch 4、20 epochs、
-  音频定长重采样公式 321.893491124260*num_frames/duration、VideoMAEImageProcessor、
-  迁移超参 xi=0.2/delta=0.5/nu=0.1/alpha=0.95/epsilon=0.01/ot_max_iter=200
-  （transfer_ot.py 构造器默认；config.py CLI 默认 xi=0.0 会关闭迁移，按论文语义开启）。
-适配点（论文须披露）：
- ① torchaudio 与 torch 2.15 不配 → Wav2Vec2-base 用 transformers 加载（facebook/wav2vec2-base，
-   同一官方 checkpoint），以 shim 暴露 torchaudio 模块树；
- ② 官方在测试集上更新 best checkpoint（best-on-test）→ 终轮评估，不做 checkpoint 选择；
- ③ 官方目标数据集仅 RealLife/DOLOS → 自定义本数据集 all 条件事件级片段（同次说话视频）；
- ④ 官方 nn.Softmax() 无 dim（PyTorch 2.x 退化为整 batch 归一化）→ 逐样本 Softmax(dim=1)；
- ⑤ 源域 HDF5：MAE-DFER（DFEW 5 折监督权重，与 S0 基线同一提取器）在 FERV39k 全部
-   38,935 段提取 emb 均值+prob 均值（官方指定的 FERV39k 微调权重发布于 Google Drive，
-   本机与服务器均不可达）；
- ⑥ 协议：冻结被试 fixed+5fold + 终轮 + seeds 42/1/7；分类头支持 3 类（T2）。
-输出：/home/lijt/affakt/oof/AFFAKT_{task}_{proto}_seed{s}.npz；结尾 AFFAKT_ALL_DONE
-用法: venv/bin/python train_affakt_v51b.py [--tasks T1,T2,CSvsZQ,ZQvsJQ] [--smoke]
+  audio fixed-length resampling formula 321.893491124260*num_frames/duration, VideoMAEImageProcessor,
+  transfer hyperparameters xi=0.2/delta=0.5/nu=0.1/alpha=0.95/epsilon=0.01/ot_max_iter=200
+  (transfer_ot.py constructor defaults; the config.py CLI default xi=0.0 would disable transfer, so enable it per the paper's semantics).
+adaptation points (must be disclosed in the paper):
+ (1) torchaudio is incompatible with torch 2.15 -> load Wav2Vec2-base via transformers (facebook/wav2vec2-base,
+   same official checkpoint), exposed through a shim that mimics the torchaudio module tree;
+ (2) the official code updates the best checkpoint on the test set (best-on-test) -> final-round evaluation without checkpoint selection;
+ (3) the official target datasets are only RealLife/DOLOS -> customized to all-condition event-level segments of this dataset (same-session speaking videos);
+ (4) official nn.Softmax() has no dim (degenerates to whole-batch normalization in PyTorch 2.x) -> per-sample Softmax(dim=1);
+ (5) source-domain HDF5: MAE-DFER (DFEW 5-fold supervised weights, the same extractor as the S0 baseline) over all of FERV39k
+   38,935 clips extracted with emb mean+prob mean (the official FERV39k fine-tuned weights are released on Google Drive,
+   unreachable from both the local machine and the server);
+ (6) protocol: frozen subject fixed+5fold + final round + seeds 42/1/7; classification head supports 3 classes (T2).
+output: /home/lijt/affakt/oof/AFFAKT_{task}_{proto}_seed{s}.npz; ends with AFFAKT_ALL_DONE
+usage: venv/bin/python train_affakt_v51b.py [--tasks T1,T2,CSvsZQ,ZQvsJQ] [--smoke]
 """
 
 import os
@@ -56,7 +56,7 @@ NUM_FRAMES = 16
 TARGET_SAMPLES = int(round(321.893491124260 * NUM_FRAMES))   # 5150
 BATCH, EPOCHS, LR, WD = 4, 20, 1e-5, 1e-5
 
-# ---------------- torchaudio shim（适配点①，须在 import AFFAKT 模型前注入） ----------------
+# ---------------- torchaudio shim (adaptation point 1; must be injected before importing AFFAKT models) ----------------
 from transformers import Wav2Vec2Model
 
 def _build_w2v2_shim():
@@ -65,21 +65,21 @@ def _build_w2v2_shim():
         def __init__(self, fe):
             super().__init__(); self.fe = fe
         def forward(self, x, lengths=None):
-            return self.fe(x).transpose(1, 2), None        # (B,T,512) 对齐 torchaudio
+            return self.fe(x).transpose(1, 2), None        # (B,T,512) aligned with torchaudio
     class PosConv(nn.Module):
         def __init__(self, pc):
             super().__init__(); self.pc = pc
         def forward(self, x):
-            return x + self.pc(x)                          # torchaudio 版残差内置
+            return x + self.pc(x)                          # torchaudio version has the residual built in
     class Attn2(nn.Module):
-        """HF attention 返回多元组 → 固定 2 元组（官方 adapter 解包 attention, _）"""
+        """HF attention returns a variable-length tuple -> fix to a 2-tuple (the official adapter unpacks attention, _)"""
         def __init__(self, attn):
             super().__init__(); self.attn = attn
         def forward(self, x):
             out = self.attn(x)
             return out[0], None
     class UnwrapT(nn.Module):
-        """transformers 5.x 的 feature_projection 返回 (projected, features) 元组 → 取首项"""
+        """In transformers 5.x feature_projection returns a (projected, features) tuple -> take the first item"""
         def __init__(self, m):
             super().__init__(); self.m = m
         def forward(self, x):
@@ -113,8 +113,8 @@ _fake_ta.pipelines = types.SimpleNamespace(
 sys.modules['torchaudio'] = _fake_ta
 
 sys.path.insert(0, AFFAKT_REPO)
-# 适配补丁：transformers 5.x 的 VideoMAEAttention.forward 只收 hidden_states，
-# 官方 adapter 以 (hidden_states, None, output_attentions=False) 调用 → 包成变长签名
+# adaptation patch: VideoMAEAttention.forward in transformers 5.x only takes hidden_states,
+# the official adapter calls with (hidden_states, None, output_attentions=False) -> wrap into a variable-length signature
 from transformers.models.videomae import modeling_videomae as _vm  # noqa: E402
 _vm_orig_attn_fwd = _vm.VideoMAEAttention.forward
 def _vm_attn_fwd(self, hidden_states, *args, **kwargs):
@@ -124,7 +124,7 @@ _vm.VideoMAEAttention.forward = _vm_attn_fwd
 from models.transfer_ot import TransferOT          # noqa: E402
 from transformers import VideoMAEImageProcessor     # noqa: E402
 
-# ---------------- 数据 ----------------
+# ---------------- Data ----------------
 segs_meta = {f"{int(r['subject_id'])}-{r['strategy_code']}-{r['modality']}__{r['seg_id'].split('/')[-1]}":
              (float(r['t_start']), float(r['t_end']),
               f"{int(r['subject_id'])}-{r['strategy_code']}-{r['modality']}",
@@ -136,12 +136,12 @@ LABEL_BIN = {'truth': 0, 'deception': 1}
 LABEL_T2 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 
 class DC:
-    """与官方 data.utils.DataCollection 同构"""
+    """Isomorphic to the official data.utils.DataCollection"""
     def __init__(self, visual, audio, label):
         self.visual, self.audio, self.label = visual, audio, label
 
 class AffaktDataset(Dataset):
-    """适配版 DOLOS_Dataset：本数据集布局；取帧/音频重采样逻辑同官方"""
+    """Adapted DOLOS_Dataset: this dataset's layout; frame-sampling/audio-resampling logic same as official"""
     def __init__(self, csv_path, task, proc):
         self.task = task
         self.proc = proc
@@ -181,7 +181,7 @@ class AffaktDataset(Dataset):
             w = w[:TARGET_SAMPLES]
         else:
             w = np.pad(w, (0, TARGET_SAMPLES - len(w)))
-        # 16 帧均匀采样（官方 linspace+round）
+        # 16-frame uniform sampling (official linspace+round)
         idx = np.linspace(0, it['nfr'] - 1, NUM_FRAMES).round().astype(int)
         files = sorted(Path(it['fdir']).glob('f*.jpg'))
         imgs = [np.asarray(Image.open(files[j]).convert('RGB')) for j in idx]
@@ -198,7 +198,7 @@ def collate(batch):
     sids = [b[2] for b in batch]
     return DC(visual=vis, audio=aud, label=lab), names, sids
 
-# ---------------- 训练/评估 ----------------
+# ---------------- Training/evaluation ----------------
 def run_split(task, proto, tr_csv, te_csv, num_classes, seed, epochs):
     random.seed(seed); np.random.seed(seed)
     torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
@@ -217,7 +217,7 @@ def run_split(task, proto, tr_csv, te_csv, num_classes, seed, epochs):
         adapter=True, num_adapter=12, adapter_type='efficient_conv', adapter_hidden_dim=32,
         xi=0.2, delta=0.5, epsilon=0.01, ot_max_iter=200, reduction=None,
         thresh=1e-5, num_map_layer=2, hidden_dim_map=128, nu=0.1, alpha=0.95)
-    # 适配点④：逐样本 softmax
+    # adaptation point 4: per-sample softmax
     model.classifier = nn.Sequential(model.classifier[0], nn.Softmax(dim=1))
     model = model.to(DEV)
     opt = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WD)
@@ -232,7 +232,7 @@ def run_split(task, proto, tr_csv, te_csv, num_classes, seed, epochs):
         sched.step()
         print(f'    [{task}/{proto}/seed{seed}] ep{ep+1}/{epochs} loss={res.loss.item():.4f}',
               flush=True)
-    # 终轮评估（不选 checkpoint）
+    # final-round evaluation (no checkpoint selection)
     model.eval()
     probs, ys_all, names, sids = [], [], [], []
     with torch.no_grad():

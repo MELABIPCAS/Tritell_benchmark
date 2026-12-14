@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v50a：GenLie 适配版特征提取（VideoMAEv2-Base CLS，官方 run_extract 逻辑）
-官方流程：≤128 帧均匀采样 → 16 帧一段（不足补零帧）→ VideoMAEImageProcessor →
-backbone.model.forward_features → CLS → (T,768) 缓存。
-适配：数据换本数据集 face_crops_224 片段（all+expression）；权重走 HF 镜像。
-输出：/home/lijt/genlie/feats/{name}.pt；结尾 GENLIE_EXTRACT_DONE
-用法: venv/bin/python extract_genlie_v50a.py <gpu> [--limit N]
+"""v50a: GenLie adapted feature extraction (VideoMAEv2-Base CLS, official run_extract logic)
+official pipeline: <=128 frames uniform sampling -> 16 frames per clip (zero-pad if short) -> VideoMAEImageProcessor ->
+backbone.model.forward_features -> CLS -> (T,768) cache.
+adaptation: data swapped to this dataset's face_crops_224 segments (all+expression); weights via the HF mirror.
+output: /home/lijt/genlie/feats/{name}.pt; ends with GENLIE_EXTRACT_DONE
+usage: venv/bin/python extract_genlie_v50a.py <gpu> [--limit N]
 """
 
 import os
@@ -37,9 +37,9 @@ def main():
 
     from transformers import AutoConfig, AutoModel, VideoMAEImageProcessor
     import transformers.modeling_utils as _mu
-    # 适配补丁：transformers 5.23 的 _finalize_model_loading 访问
-    # model.all_tied_weights_keys（5.x 新增），而 VideoMAEv2 远程代码未定义该属性。
-    # 在 finalize 前为该类补一个空表，保持其余加载逻辑不变。
+    # adaptation patch: transformers 5.23's _finalize_model_loading accesses
+    # model.all_tied_weights_keys (new in 5.x) is not defined by the VideoMAEv2 remote code.
+    # Before finalize, add an empty table for this class, keeping the rest of the loading logic unchanged.
     _orig_finalize = _mu.PreTrainedModel._finalize_model_loading
     def _patched_finalize(model, load_config, loading_info):
         if not hasattr(model, 'all_tied_weights_keys'):
@@ -49,9 +49,9 @@ def main():
     ckpt = 'OpenGVLab/VideoMAEv2-Base'
     mcfg = AutoConfig.from_pretrained(ckpt, trust_remote_code=True)
     backbone = AutoModel.from_pretrained(ckpt, config=mcfg, trust_remote_code=True).to(DEV).eval()
-    # 适配补丁 2：pos_embed 为确定性正弦表（use_learnable_pos_emb=false），
-    # transformers 5.x 的 meta 设备初始化会让它留在 meta 上（检查点无此键）。
-    # 加载后用远程模块的 get_sinusoid_encoding_table 现算重建。
+    # adaptation patch 2: pos_embed is a deterministic sinusoid table (use_learnable_pos_emb=false),
+    # The meta-device initialization in transformers 5.x would leave it on meta (the checkpoint lacks this key).
+    # After loading, recompute with the remote module's get_sinusoid_encoding_table.
     _m = backbone.model
     if getattr(_m, 'pos_embed', None) is not None and getattr(_m.pos_embed, 'is_meta', False):
         _mod = next((v for k, v in sys.modules.items() if 'modeling_videomaev2' in k), None)
@@ -83,7 +83,7 @@ def main():
             files = [files[i] for i in idx]
         frames = [torch.tensor(np.array(Image.open(p).convert('RGB')).transpose(2, 0, 1)).float()
                   for p in files]
-        # 16 帧一段，不足补零帧（官方 segment_frames_pad_zero 逻辑）
+        # 16 frames per clip; pad with zero frames if short (official segment_frames_pad_zero logic)
         zero = torch.zeros((3, 224, 224))
         chunks = []
         for i in range(0, len(frames), SEG_LEN):

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生成 IJCV 投稿用科研图（英文标注，300dpi PNG + PDF）到 figures/"""
+import os
+"""Generate publication figures for the IJCV submission (English labels, 300dpi PNG + PDF) into figures/"""
 import sys, csv
 from pathlib import Path
 sys.path.insert(0, str(Path(sys.executable).parent.parent.parent))
@@ -12,7 +13,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from daimon_runtime import setup_plot
 setup_plot()
 
-WS = Path(r'D:\周星辰老师\21-04-40-637ec2ad')
+WS = Path(os.environ.get('BENCH_WORK', '.'))
 OUT = WS / 'figures'; OUT.mkdir(exist_ok=True)
 C = {'CS': '#4C9F70', 'ZQ': '#E8A33D', 'JQ': '#C0504D',
      'base': '#8C8C8C', 'film': '#3B7DBF', 'qwen': '#7B5EA7', 'sft': '#C0504D'}
@@ -25,7 +26,7 @@ def save(fig, name):
     plt.close(fig)
     print('saved', name)
 
-# ============ Fig 1 方法框架图 ============
+# ============ Fig 1 method framework ============
 fig, ax = plt.subplots(figsize=(11.5, 6.2))
 ax.set_xlim(0, 100); ax.set_ylim(0, 62); ax.axis('off')
 
@@ -39,13 +40,13 @@ def arrow(x1, y1, x2, y2, color='#555', lw=1.6, style='-|>', ls='-'):
     ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle=style, mutation_scale=14,
                                  color=color, lw=lw, linestyle=ls, shrinkA=2, shrinkB=2))
 
-# 输入层
+# input layer
 box(1, 46, 16, 10, 'Video\n(annotated segments)', '#DCE9F5', fs=10)
 box(1, 30, 16, 10, 'Audio\n(speech track)', '#DCE9F5', fs=10)
 box(1, 14, 16, 10, 'Wristband\nPPG / HR / SpO$_2$', '#F5E6D3', fs=10)
 ax.text(9, 59.5, 'Input', ha='center', fontsize=11.5, fontweight='bold', color='#333')
 
-# 编码器层
+# encoder layers
 box(24, 46, 17, 10, 'VideoMAE\nsegment encoder', '#EAF3EA', fs=10)
 box(24, 30, 17, 10, 'HuBERT\nspeech encoder', '#EAF3EA', fs=10)
 box(24, 14, 17, 10, 'Rest-normalized\nphysio stats ($\\Delta$HR …)', '#FDEBD3', fs=9.5)
@@ -54,7 +55,7 @@ ax.text(32.5, 59.5, 'Unimodal encoding', ha='center', fontsize=11, fontweight='b
 for y in (51, 35, 19):
     arrow(17.6, y, 23.4, y)
 
-# 路径 A：FiLM 融合
+# Path A: FiLM fusion
 box(49, 34, 20, 16, 'Physiology-anchored\nfusion (FiLM)\n$\\gamma,\\beta = f(\\mathbf{z}_{physio})$', '#D6E4F0', fs=10, bold=True)
 box(24, 4.5, 20, 6.5, 'Affective cues: AU dynamics\n(py-feat) + emotion', '#EFEFEF', fs=9)
 ax.text(59, 53.5, 'Path A: supervised fusion', ha='center', fontsize=11, fontweight='bold', color='#3B7DBF')
@@ -68,7 +69,7 @@ arrow(69.6, 42, 74.4, 42)
 box(92, 36.5, 7.5, 11, 'Honest /\nTruthful-D /\nLying-D', '#F7E6E6', fs=8.5)
 arrow(87.6, 42, 91.4, 42)
 
-# 路径 B：Qwen3-Omni + 生理提示
+# Path B: Qwen3-Omni + physio prompts
 ax.text(68, 8.2, 'Path B: physiology-anchored MLLM reasoning', ha='center', fontsize=11,
         fontweight='bold', color='#7B5EA7')
 box(49, 12, 26, 11, 'Qwen3-Omni-30B (Thinker) LoRA-SFT\nframes + audio + physio-text prompt (AVP)',
@@ -83,14 +84,14 @@ ax.set_title('Physiology-Anchored Multimodal Deception Detection Framework',
              fontsize=13, fontweight='bold', pad=10)
 save(fig, 'fig1_framework')
 
-# ============ Fig 2 数据集统计 ============
+# ============ Fig 2 dataset statistics ============
 segs = list(csv.DictReader(open(WS / 'videomae_seg_meta.csv', encoding='utf-8-sig')))
 dur = {s: [] for s in STRAT}
 for r in segs:
     dur[r['strategy_code']].append(float(r['t_end']) - float(r['t_start']))
 
 fig, axes = plt.subplots(1, 3, figsize=(13.5, 3.9))
-# (a) 时长
+# (a) duration
 ax = axes[0]
 bp = ax.boxplot([dur[s] for s in STRAT], tick_labels=[STRAT_EN[s] for s in STRAT],
                 patch_artist=True, showfliers=False, medianprops=dict(color='black'))
@@ -99,7 +100,7 @@ for p, s in zip(bp['boxes'], STRAT):
 ax.set_ylabel('Segment duration (s)')
 ax.set_title('(a) Duration by strategy\nKW $H$=30.10, $p$<0.0001', fontsize=10.5)
 
-# (b) 情绪×策略
+# (b) emotion x strategy
 ax = axes[1]
 emo = np.array([[57.2, 39.3, 3.5], [25.8, 67.7, 6.5], [54.1, 33.5, 12.4]])
 bot = np.zeros(3)
@@ -110,7 +111,7 @@ ax.set_ylabel('Proportion (%)'); ax.set_ylim(0, 100)
 ax.legend(fontsize=8.5, frameon=False, loc='lower left')
 ax.set_title('(b) Emotion annotation × strategy\n$\\chi^2$(4)=60.41, $p$<0.0001', fontsize=10.5)
 
-# (c) AU 出现率
+# (c) AU occurrence rate
 ax = axes[2]
 aus = ['AU6', 'AU12', 'AU4', 'AU15', 'AU25']
 rates = {'CS': [0.42, 0.43, 0.04, 0.01, 0.02],
@@ -126,7 +127,7 @@ ax.set_title('(c) AU presence by strategy\nAU6/AU12: FDR $q$≤0.001', fontsize=
 fig.tight_layout()
 save(fig, 'fig2_dataset')
 
-# ============ Fig 3 主结果 ============
+# ============ Fig 3 main results ============
 methods = ['LogReg\nvideo', 'LogReg\naudio', 'LogReg\nfusion+Δ', 'FiLM anchor\n(M2, v6)',
            'Temp+FiLM\n(M5, v6)', 'Qwen ZS\nAVP', 'Qwen SFT\nAVP (ours)']
 t1_fixed = [0.529, 0.625, 0.724, 0.680, 0.645, 0.513, 0.478]
@@ -155,7 +156,7 @@ ax.set_title('T1 (Honest vs Deception) F1 across methods', fontsize=11.5, fontwe
 fig.tight_layout()
 save(fig, 'fig3_main_results')
 
-# ============ Fig 4 生理锚定效应 ============
+# ============ Fig 4 physio-anchoring effect ============
 fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.9))
 ax = axes[0]
 conds = ['V', 'A', 'AV', 'AVP']
@@ -186,7 +187,7 @@ ax.set_ylim(0, 0.62)
 fig.tight_layout()
 save(fig, 'fig4_physio_anchor')
 
-# ============ Fig 5 混淆矩阵 ============
+# ============ Fig 5 confusion matrix ============
 from sklearn.metrics import confusion_matrix
 L3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 

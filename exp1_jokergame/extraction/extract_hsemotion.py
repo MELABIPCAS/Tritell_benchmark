@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 HSEmotion(EmotiEffNet-B0) 特征提取（360 样本）
-- 动态视频：均匀 12 帧（对齐实验二 face_v15 惯例）；静态图：单帧
-- 人脸：mediapipe blaze 检测最大脸（1.3 倍边距），失败回退中心裁剪
-- 输出: /home/lijt/exp1/feats_hsemotion/{name}.npz
+"""Exp1 HSEmotion (EmotiEffNet-B0) feature extraction (360 samples)
+- dynamic videos: uniform 12 frames (following the Exp2 face_v15 convention); static images: single frame
+- face: mediapipe blaze detects the largest face (1.3x margin); falls back to a center crop on failure
+- output: /home/lijt/exp1/feats_hsemotion/{name}.npz
   keys: prob_mean(8), prob_meanmax(16), emb_mean(1280), emb_meanmax(2560)
-用法: CUDA_VISIBLE_DEVICES=0 python extract_exp1_hsemotion.py
-结尾 EXP1_HSEMOTION_DONE
+usage: CUDA_VISIBLE_DEVICES=0 python extract_exp1_hsemotion.py
+ends with EXP1_HSEMOTION_DONE
 """
 
 import os
@@ -19,7 +19,7 @@ import cv2
 import torch, torch.nn as nn
 import inspect
 
-# --- torch2.15 兼容补丁（交接记录：weights_only=False + conv_s2d/aa 补丁） ---
+# --- torch 2.15 compatibility patch (handoff note: weights_only=False + conv_s2d/aa patch) ---
 _orig = torch.load
 torch.load = lambda *a, **k: _orig(*a, **{**k, 'weights_only': False})
 from hsemotion.facial_emotions import HSEmotionRecognizer
@@ -58,7 +58,7 @@ if hasattr(mp, 'tasks'):
     detector = mp.tasks.vision.FaceDetector.create_from_options(_opts)
 
 def face_crop(img):
-    """img BGR np -> BGR face crop (带 1.3 边距)，失败回退中心 80% 裁剪"""
+    """img BGR np -> BGR face crop (with 1.3x margin); falls back to a center 80% crop on failure"""
     h, w = img.shape[:2]
     if detector is not None:
         rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)

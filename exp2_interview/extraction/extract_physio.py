@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""生理信号特征提取：解析 heart_rate/ppg/spo2 txt，按视频段计算统计特征。
-输出: ~/deception_work/features/physio_features.csv
+"""Physiological-signal feature extraction: parse heart_rate/ppg/spo2 txt files and compute statistical features per video segment.
+output: ~/deception_work/features/physio_features.csv
 """
 
 import os
@@ -15,7 +15,7 @@ SRC = Path(RAW_VIDEOS + '/17-78')
 OUT = Path(DECEPTION_WORK + '/features/physio_features.csv')
 
 def load_series(path):
-    """读取 'timestamp value' 格式，返回 (times, values)"""
+    """Read 'timestamp value' format, return (times, values)"""
     ts, vs = [], []
     try:
         for line in open(path, encoding='utf-8', errors='ignore'):

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v17c：片段级 openSMILE 声学特征分类（539 段，被试级 5fold/LOSO）+ KW 分析"""
+"""v17c: segment-level openSMILE acoustic feature classification (539 segments, subject-level 5fold/LOSO) + KW analysis"""
 
 import os
 DECEPTION_WORK = os.environ.get("DECEPTION_WORK", "/mnt/disk3/deception_work")
@@ -23,7 +23,7 @@ LABEL3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 
 df = pd.read_csv(WORK / 'features/opensmile_seg.csv', encoding='utf-8-sig')
 FEATS = [c for c in df.columns if c not in ('seg_id', 'subject_id', 'strategy_code', 'modality')]
-# 全 NaN 列丢弃，其余 NaN 用列中位数填补（短/清音片段的基频类特征会缺测）
+# drop all-NaN columns; fill remaining NaNs with the column median (pitch-related features are unmeasurable in short/unvoiced segments)
 df[FEATS] = df[FEATS].dropna(axis=1, how='all')
 FEATS = [c for c in df.columns if c not in ('seg_id', 'subject_id', 'strategy_code', 'modality')]
 df[FEATS] = df[FEATS].fillna(df[FEATS].median(numeric_only=True))
@@ -45,7 +45,7 @@ for tag, yt in (('T1', y2), ('T2', y3)):
             accs.append(accuracy_score(yt[te], p)); f1s.append(f1_score(yt[te], p, average='macro'))
         print(f'[SEG-eGeMAPS/{tag}/{cn}/5fold] acc={np.mean(accs):.3f}±{np.std(accs):.3f} F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
-# KW 片段级
+# KW segment-level
 kw_rows = []
 for c in FEATS:
     g = [df.loc[df.strategy_code == s, c].values.astype(float) for s in ('CS', 'ZQ', 'JQ')]
@@ -61,7 +61,7 @@ for i in range(m - 1, -1, -1):
     prev = min(prev, kw.iloc[i]['p'] * m / (i + 1)); q[i] = prev
 kw['q'] = np.round(q, 5)
 kw.to_csv(WORK / 'features/acoustic_kw_seg.csv', index=False, encoding='utf-8-sig')
-print('片段级 Top-8 判别声学特征：', flush=True)
+print('segment-level Top-8 discriminative acoustic features:', flush=True)
 print(kw.head(8).to_string(index=False), flush=True)
-print(f'片段级 FDR 显著: {(kw.q < 0.05).sum()}/{m}', flush=True)
+print(f'segment-level FDR significant: {(kw.q < 0.05).sum()}/{m}', flush=True)
 print('SEG_ACOUSTIC_DONE', flush=True)

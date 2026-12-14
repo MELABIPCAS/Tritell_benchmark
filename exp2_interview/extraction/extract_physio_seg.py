@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v12：片段级生理特征重切（时间轴对齐）
-腕带 txt 为 epoch 秒时间戳；timestamp.txt 映射 视频帧号→epoch。
-对每个标注片段窗口 [t_start, t_end] 切 HR/PPG/SpO2 子序列并计算统计，
-同时给出相对该被试 JX 静息均值的 Δ。
-输出: features/physio_seg_features.csv
+"""v12: segment-level physio feature re-slicing (time-axis aligned)
+the wristband txt uses epoch-second timestamps; timestamp.txt maps video frame number -> epoch.
+for each annotated segment window [t_start, t_end], slice HR/PPG/SpO2 subsequences and compute statistics,
+also report the delta relative to that subject's JX rest mean.
+output: features/physio_seg_features.csv
 """
 
 import os
@@ -44,7 +44,7 @@ def stats(vs):
             'mean_abs_diff': float(np.mean(np.abs(diffs))) if len(diffs) else 0.0,
             'n_points': len(vs)}
 
-# 静息 HR（JX 全部试次平均，复用 trial 级特征里的口径）
+# rest HR (mean over all JX trials, reusing the trial-level feature protocol)
 rest_hr = {}
 for subj in sorted(p for p in SRC.iterdir() if p.is_dir() and p.name.isdigit()):
     sid = int(subj.name)
@@ -70,7 +70,7 @@ for r in segs:
         n_nodata += 1
         continue
     f0, f1 = t0 * FPS, t1 * FPS
-    # 帧号→epoch 线性插值，得到片段窗口的 epoch 范围
+    # linear interpolation of frame number -> epoch to get the epoch range of the segment window
     e0 = float(np.interp(f0, fr_map, ts_map))
     e1 = float(np.interp(f1, fr_map, ts_map))
     rec = {'seg_id': r['seg_id'], 'subject_id': sid, 'strategy_code': code,

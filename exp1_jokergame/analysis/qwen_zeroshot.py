@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Qwen3-Omni 零样本测谎 · 实验一（360 文件，V 条件，视频无音轨）
-用法: python qwen_exp1_zeroshot.py <gpu_ids 如 2,3>
-输入: /home/lijt/exp1/exp1_seg_meta.csv（file_path 直达）
-输出: /home/lijt/exp1/qwen_zeroshot/results.csv（逐条追加，断点续跑）
-结尾打印 fixed 测试集与全量的 acc/宏F1（三分类 + 二分类），EXP1_QWEN_DONE
+"""Qwen3-Omni zero-shot deception detection - Exp1 (360 files, V condition, videos have no audio track)
+usage: python qwen_exp1_zeroshot.py <gpu_ids, e.g. 2,3>
+input: /home/lijt/exp1/exp1_seg_meta.csv (direct file_path)
+output: /home/lijt/exp1/qwen_zeroshot/results.csv (appended per item, resumable)
+prints acc/macroF1 of the fixed test set and the full set at the end (3-class + binary), EXP1_QWEN_DONE
 """
 
 import os
@@ -46,26 +46,27 @@ split = {int(r['subject_id']): r['split']
          for r in csv.DictReader(open(E1 / 'split_exp1_fixed.csv', encoding='utf-8-sig'))}
 
 PROMPT = (
-    '这是一段被试参与扑克牌游戏的实验录像的连续画面帧（无声）。该实验有三种情况：'
-    '【诚实】被试真实作答，没有欺骗意图；'
-    '【说真话欺骗】被试说的内容是真话，但带有误导/欺骗对方的意图；'
-    '【说假话欺骗】被试用虚构的假话欺骗对方。'
-    '请你综合人物的表情、动作和画面内容判断：这名被试最可能属于哪种情况？\n'
-    '只输出以下三个标签之一，不要输出任何其他内容：诚实 / 说真话欺骗 / 说假话欺骗'
+    'These are consecutive frames (silent) from an experimental recording of a subject playing a card game. The experiment has three situations:'
+    '[Honest truth-telling (HTT)] The subject answers truthfully with no intent to deceive;'
+    '[Deceptive truth-telling (DTT)] The subject tells the truth but with the intent to mislead/deceive the other person;'
+    '[Falsehood-based deception (FBD)] The subject deceives the other person with fabricated lies.'
+    'Based on the person\'s facial expressions, body movements and the scene, judge: which of the three situations does this subject most likely belong to?\n'
+    'Output only one of the following three labels, nothing else: honest truth-telling (HTT) / deceptive truth-telling (DTT) / falsehood-based deception (FBD)'
 )
 
 def parse_pred(text):
-    t = text.strip()
-    if '说真话' in t or '真话欺骗' in t:
+    t = text.strip().lower()
+    # order matters: the full label names contain the generic keywords
+    if 'falsehood' in t or 'fbd' in t:
+        return 'JQ'
+    if 'deceptive truth' in t or 'dtt' in t:
         return 'ZQ'
-    if '说假话' in t or '假话欺骗' in t:
-        return 'JQ'
-    if '诚实' in t:
+    if 'honest' in t or 'htt' in t:
         return 'CS'
-    if '欺骗' in t or '说谎' in t:
+    if 'decept' in t or 'lying' in t:
         return 'JQ'
-    if '真话' in t:
-        return 'CS'
+    if 'truth' in t:
+        return 'ZQ'
     return 'PARSE_FAIL'
 
 def get_frames(path, static, n=N_FRAMES):
@@ -149,7 +150,7 @@ for i, r in enumerate(segs):
         print(f'progress {i+1}/{len(segs)} run={n_run} skip={n_skip} fail={n_fail}', flush=True)
 fout.close()
 
-# ---------------- 汇总 ----------------
+# ---------------- Aggregation ----------------
 import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score
 df = pd.read_csv(RESULTS, encoding='utf-8-sig')
@@ -159,6 +160,6 @@ for scope, d in [('test', df[df.split == 'test']), ('all', df)]:
     p3 = d.pred3.values
     y2 = [LABEL2[c] for c in y3]
     p2 = [LABEL2[c] for c in p3]
-    print(f'[{scope}] n={len(d)} | 三分类 acc={accuracy_score(y3, p3):.4f} 宏F1={f1_score(y3, p3, average="macro"):.4f}'
-          f' | 二分类 acc={accuracy_score(y2, p2):.4f} 宏F1={f1_score(y2, p2, average="macro"):.4f}', flush=True)
+    print(f'[{scope}] n={len(d)} | 3-class acc={accuracy_score(y3, p3):.4f} macroF1={f1_score(y3, p3, average="macro"):.4f}'
+          f' | binary acc={accuracy_score(y2, p2):.4f} macroF1={f1_score(y2, p2, average="macro"):.4f}', flush=True)
 print(f'EXP1_QWEN_DONE run={n_run} skip={n_skip} fail={n_fail}', flush=True)

@@ -1,15 +1,18 @@
-# end2end_microexpr —— 端到端微表情六方法（v48 pair 协议）
+# end2end_microexpr — six end-to-end micro-expression methods (v48 pairwise protocol)
 
-方法：HTNet、STSTNet、BDCNN、MMNet、FGRL、DFER-CLIP。
-结论：六方法均不优于冻结特征 + 浅探针；最优为 HTNet ZQvsJQ fixed **.569**
-（旧值 .577 / .687 已作废，见 `docs/protocol.md` §6）。
+Methods: HTNet, STSTNet, BDCNN, MMNet, FGRL, DFER-CLIP.
+Bottom line: none beats frozen features + shallow probes; the best is HTNet ZQvsJQ fixed **.569**
+(old values .577 / .687 are void — see `docs/protocol.md` §6).
 
-流程：
+Pipeline:
 
-1. `build_flow_cache.py`：光流缓存；`build_fgrl_patches.py`：FGRL 面部 patch（需 mediapipe face_landmarker）。
-2. `gen_pair_scripts.py`：生成各方法 × 各配对任务的训练配置。
-3. `train_<method>_pair.py`：六方法训练入口（`train_htnet_pair.py` 等）。
-4. `parse_v48_logs.py`：日志汇总 → 结果表。
-5. `reference_impls/`：各方法官方参考实现（`ref_*.py`），**未改动**，仅供对照出处与许可证。
+1. `build_flow_cache.py`: optical-flow cache; `build_fgrl_patches.py`: FGRL face patches
+   (needs mediapipe face_landmarker).
+2. `gen_pair_scripts.py`: generate training configs for each method x pairwise task.
+3. `train_<method>_pair.py`: training entry points (`train_htnet_pair.py`, etc.).
+4. `parse_v48_logs.py`: log aggregation -> result tables.
+5. `reference_impls/`: the methods' official reference implementations (`ref_*.py`),
+   **unmodified**, kept for provenance and licenses.
 
-注意：所有 fixed 数值以 v48 重训终版为准；更早版本（train_htnet_v19b 等单机脚本）已废弃，未收入。
+Note: all fixed-protocol numbers refer to the v48 retrained final versions; earlier single-script
+variants (train_htnet_v19b etc.) are deprecated and not included.

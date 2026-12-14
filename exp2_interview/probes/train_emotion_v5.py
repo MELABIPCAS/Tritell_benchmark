@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v5：表情/情绪/微表情(AU)分类任务
-- E1 效价三分类（积极/中性/消极）
-- E2 情绪三分类（中性/高兴/厌恶，其余样本过少剔除）
-- E3 AU 多标签检测（Top AU，微表情代理指标）
-特征：VideoMAE 片段特征（2048d），可选 + 生理Δ
-协议：split_fixed + 5fold
+"""v5: expression / emotion / micro-expression (AU) classification tasks
+- E1 valence 3-class (positive/neutral/negative)
+- E2 emotion 3-class (neutral/happy/disgust; other categories dropped for too few samples)
+- E3 AU multi-label detection (Top AU, micro-expression proxy metric)
+features: VideoMAE segment features (2048d), optionally + physio delta
+protocol: split_fixed + 5fold
 """
 
 import os
@@ -30,7 +30,7 @@ folds_5 = {int(r['subject_id']): int(r['fold'])
            for r in csv.DictReader(open(WORK / 'splits/split_5fold.csv', encoding='utf-8-sig'))}
 K5 = sorted(set(folds_5.values()))
 
-# 生理Δ（同 v4）
+# physio delta (same as v4)
 physio, pkeys = {}, None
 with open(WORK / 'features/physio_features.csv', encoding='utf-8-sig') as f:
     rd = csv.DictReader(f)
@@ -54,7 +54,7 @@ def load(p):
     except Exception:
         return None
 
-# 片段样本
+# segment samples
 samples = []
 for r in csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv'.replace('videomae_seg_meta.csv', __import__('os').environ.get('SEG_META', 'videomae_seg_meta.csv')), encoding='utf-8-sig')):
     p = WORK / 'features/videomae_seg' / r['subject_id'] / f"{r['subject_id']}-{r['strategy_code']}-{r['modality']}" / (r['seg_id'].split('/')[-1] + '.npy')
@@ -67,9 +67,9 @@ for r in csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv'.replace('vi
                     'mod': r['modality'], 'video': v,
                     'physio_d': physio_delta(sid, r['strategy_code'], r['modality']),
                     'emotion': r['emotion'], 'valence': r['valence'], 'aus': aus})
-print(f'片段样本: {len(samples)}')
-print('效价分布:', Counter(s['valence'] for s in samples))
-print('情绪分布:', Counter(s['emotion'] for s in samples).most_common())
+print(f'segment samples: {len(samples)}')
+print('valence distribution:', Counter(s['valence'] for s in samples))
+print('emotion distribution:', Counter(s['emotion'] for s in samples).most_common())
 
 def feats(s, use_physio):
     if use_physio:
@@ -103,24 +103,24 @@ def cv_eval(X, y, g, label, make_clf, multi=False):
 
 mk_logreg = lambda: LogisticRegression(max_iter=3000)
 
-# ---- E1 效价 ----
-print('\n== E1 效价三分类 ==')
+# ---- E1 valence ----
+print('\n== E1 valence 3-class ==')
 for use_p in (False, True):
-    sub = [(feats(s, use_p), s['valence'], s['sid']) for s in samples if s['valence'] in ('积极', '中性', '消极')]
+    sub = [(feats(s, use_p), s['valence'], s['sid']) for s in samples if s['valence'] in ('positive', 'neutral', 'negative')]
     sub = [x for x in sub if x[0] is not None]
     X = np.array([x[0] for x in sub]); y = np.array([x[1] for x in sub]); g = np.array([x[2] for x in sub])
-    cv_eval(X, y, g, f'E1-效价/{"视频+生理Δ" if use_p else "视频"}', mk_logreg)
+    cv_eval(X, y, g, f'E1-valence/{"video+physio-delta" if use_p else "video"}', mk_logreg)
 
-# ---- E2 情绪 ----
-print('\n== E2 情绪三分类（中性/高兴/厌恶） ==')
+# ---- E2 emotion ----
+print('\n== E2 emotion 3-class (neutral/happy/disgust) ==')
 for use_p in (False, True):
-    sub = [(feats(s, use_p), s['emotion'], s['sid']) for s in samples if s['emotion'] in ('中性', '高兴', '厌恶')]
+    sub = [(feats(s, use_p), s['emotion'], s['sid']) for s in samples if s['emotion'] in ('neutral', 'happy', 'disgust')]
     sub = [x for x in sub if x[0] is not None]
     X = np.array([x[0] for x in sub]); y = np.array([x[1] for x in sub]); g = np.array([x[2] for x in sub])
-    cv_eval(X, y, g, f'E2-情绪/{"视频+生理Δ" if use_p else "视频"}', mk_logreg)
+    cv_eval(X, y, g, f'E2-emotion/{"video+physio-delta" if use_p else "video"}', mk_logreg)
 
-# ---- E3 AU 多标签（微表情代理） ----
-print('\n== E3 AU 多标签检测 ==')
+# ---- E3 AU multi-label (micro-expression proxy) ----
+print('\n== E3 AU multi-label detection ==')
 TOP_AUS = [a for a, _ in Counter(a for s in samples for a in s['aus']).most_common(8)]
 print('Top-8 AU:', TOP_AUS)
 Y = np.array([[1 if a in s['aus'] else 0 for a in TOP_AUS] for s in samples])
@@ -128,9 +128,9 @@ for use_p in (False, True):
     keep = [(feats(s, use_p), i, s['sid']) for i, s in enumerate(samples)]
     keep = [x for x in keep if x[0] is not None]
     X = np.array([x[0] for x in keep]); Yi = Y[[x[1] for x in keep]]; g = np.array([x[2] for x in keep])
-    cv_eval(X, Yi, g, f'E3-AU8/{"视频+生理Δ" if use_p else "视频"}',
+    cv_eval(X, Yi, g, f'E3-AU8/{"video+physio-delta" if use_p else "video"}',
             lambda: OneVsRestClassifier(LogisticRegression(max_iter=2000)), multi=True)
-    # 逐 AU F1（fixed 协议）
+    # per-AU F1 (fixed protocol)
     tr_sids = {s for s, v in split_fixed.items() if v == 'train'}
     te_sids = {s for s, v in split_fixed.items() if v == 'test'}
     tr = np.array([s in tr_sids for s in g]); te = np.array([s in te_sids for s in g])
@@ -138,6 +138,6 @@ for use_p in (False, True):
     clf = OneVsRestClassifier(LogisticRegression(max_iter=2000)).fit(sc.transform(X[tr]), Yi[tr])
     pred = clf.predict(sc.transform(X[te]))
     per = {a: round(f1_score(Yi[te][:, j], pred[:, j], zero_division=0), 3) for j, a in enumerate(TOP_AUS)}
-    print(f'    逐AU F1(fixed, {"视频+生理Δ" if use_p else "视频"}): {per}', flush=True)
+    print(f'    per-AU F1 (fixed, {"video+physio-delta" if use_p else "video"}): {per}', flush=True)
 
 print('\nEMOTION_V5_DONE')

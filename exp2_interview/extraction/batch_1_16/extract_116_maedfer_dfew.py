@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""extract_116_maedfer_dfew_v62.py：1-16 批次片段级 MAE-DFER DFEW 监督版特征（仅提取）
-照抄 v24：5 个 fold 模型各提 emb(512) 与 7 类概率，npz 累积 emb (5,512) / prob (5,7)
-输入: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg
-输出: features/maedfer_dfew_seg/{trial}__seg{N}.npz（与 17-78 同构）
-用法: /home/lijt/deception_work/venv/bin/python extract_116_maedfer_dfew_v62.py <gpu>
+"""extract_116_maedfer_dfew_v62.py: batch 1-16 segment-level MAE-DFER (DFEW-supervised) features (extraction only)
+copied from v24: each of the 5 fold models extracts emb(512) and 7-class probabilities; npz accumulates emb (5,512) / prob (5,7)
+input: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg
+output: features/maedfer_dfew_seg/{trial}__seg{N}.npz (isomorphic to 17-78)
+usage: /home/lijt/deception_work/venv/bin/python extract_116_maedfer_dfew_v62.py <gpu>
 """
 
 import os
@@ -92,7 +92,7 @@ for mi, cp in enumerate(CKPTS):
                     pth = OUT / f'{s[1]}__{s[2]}.npz'
                     if pth.exists():
                         d0 = np.load(pth)
-                        if d0['emb'].shape[0] != mi:  # 断点续跑：跳过已含本 fold 的样本
+                        if d0['emb'].shape[0] != mi:  # resume: skip samples that already contain this fold
                             continue
                         emb = np.concatenate([d0['emb'], f[None]], 0)
                         prb = np.concatenate([d0['prob'], p[None]], 0)

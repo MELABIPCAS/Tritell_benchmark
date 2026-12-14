@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""extract_116_facecrops_v62.py：1-16 批次片段级 mediapipe 对齐人脸裁剪（共享中间产物）
-方法照抄 v15a：mediapipe Tasks FaceDetector（blaze_face_short_range），
-裁剪框外扩 30%、方形、resize 224×224；NOFACE 中心裁剪兜底并计数。
-窗口内均匀采 12 帧；被试16 expression 优先用 -PNG 逐帧，其余 cv2 解码 AVI。
-输出: features/face_crops_224_116_seg/{trial}/seg{N}/f{jj}.jpg（供 face_v15/marlin/maedfer/hsemotion 共用）
-用法: python extract_116_facecrops_v62.py   （纯 CPU）
+"""extract_116_facecrops_v62.py: batch 1-16 segment-level mediapipe-aligned face crops (shared intermediate artifact)
+method copied from v15a: mediapipe Tasks FaceDetector (blaze_face_short_range),
+crop box expanded 30%, squared, resized to 224x224; NOFACE falls back to a center crop and is counted.
+uniformly sample 12 frames within the window; for subject 16 expression, prefer -PNG per-frame files, otherwise decode the AVI with cv2.
+output: features/face_crops_224_116_seg/{trial}/seg{N}/f{jj}.jpg (shared by face_v15/marlin/maedfer/hsemotion)
+usage: python extract_116_facecrops_v62.py   (pure CPU)
 """
 
 import os
@@ -50,7 +50,7 @@ def detect_box(img):
 
 def crop224(img, box):
     h, w = img.shape[:2]
-    if box is None:  # 中心方裁兜底
+    if box is None:  # fall back to a center square crop
         side = min(h, w)
         box = ((w - side) // 2, (h - side) // 2, (w + side) // 2, (h + side) // 2)
     x0, y0, x1, y1 = box

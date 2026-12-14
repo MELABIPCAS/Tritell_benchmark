@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v62 跨采集布局片段级对照（补 v35 Part D 的片段级版本）：
-train = 17-78 布局（369 段），test = 1-16 布局（97 段）。
-配置 A3=videomae-large 2048d；B1=A3+opensmile 声学。任务 T1/T2/CSvsZQ/ZQvsJQ。
-输出 /home/lijt/seg_crosslayout_results.csv，结尾 SEG_XLAYOUT_DONE"""
+"""v62 cross-acquisition-layout segment-level controls (segment-level companion to v35 Part D):
+train = 17-78 layout (369 segments), test = 1-16 layout (97 segments).
+config A3=videomae-large 2048d; B1=A3+opensmile acoustics. Tasks T1/T2/CSvsZQ/ZQvsJQ.
+outputs /home/lijt/seg_crosslayout_results.csv; ends with SEG_XLAYOUT_DONE"""
 
 import os
 DECEPTION_WORK = os.environ.get("DECEPTION_WORK", "/mnt/disk3/deception_work")
@@ -24,7 +24,7 @@ print('meta cols:', list(meta.columns), flush=True)
 batch = meta['subject_id'].map(lambda s: '1-16' if int(s) <= 16 else '17-78')
 print(batch.value_counts().to_dict(), flush=True)
 
-# 特征：videomae_seg（A3）
+# features: videomae_seg (A3)
 def load_vm(df):
     X, keep = [], []
     for _, r in df.iterrows():
@@ -40,7 +40,7 @@ X_vm, k = load_vm(meta)
 meta = meta[k].reset_index(drop=True); X_vm = X_vm[k]; batch = batch[k].reset_index(drop=True)
 print('videomae loaded:', len(meta), flush=True)
 
-# opensmile 声学（B1 增量）
+# opensmile acoustics (B1 increment)
 osm = pd.read_csv(FE / 'opensmile_seg.csv', encoding='utf-8-sig') if (FE / 'opensmile_seg.csv').exists() else None
 if osm is None:
     osm = pd.read_csv(WORK / 'opensmile_seg.csv', encoding='utf-8-sig')
@@ -60,7 +60,7 @@ def labels(df, task):
 
 rows = []
 tr_m = (batch == '17-78').values; te_m = (batch == '1-16').values
-for cfg, X in [('A3-videomae', X_vm), ('B1-A3+声学', np.concatenate([X_vm, X_os], 1))]:
+for cfg, X in [('A3-videomae', X_vm), ('B1-A3+acoustic', np.concatenate([X_vm, X_os], 1))]:
     for task in ['T1', 'T2', 'CSvsZQ', 'ZQvsJQ']:
         y = labels(meta, task)
         if task == 'CSvsZQ':

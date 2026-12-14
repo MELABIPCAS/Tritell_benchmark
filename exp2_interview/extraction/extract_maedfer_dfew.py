@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v24：MAE-DFER 监督版（DFEW 5 折微调权重）冻结特征 + 探针
-与 v23（VoxCeleb2 自监督）同一模型结构，唯一差别是权重为 DFEW 7 类情绪监督微调。
-特征：5 个 fold 模型各提 emb(512) 与 7 类概率 → emb_avg(512)/emb_cat(2560)/prob_avg(7)/prob_cat(35)
-探针：LogReg(C=1) / MLP(256)，T1/T2/情绪 × fixed/5fold，MLP 3 seeds
-结尾 MAEDFER_DFEW_DONE
-用法: venv/bin/python extract_probe_maedfer_dfew_v24.py <gpu>
+"""v24: MAE-DFER supervised version (DFEW 5-fold fine-tuned weights) frozen features + probe
+same model architecture as v23 (VoxCeleb2 self-supervised); the only difference is the DFEW 7-class emotion-supervised fine-tuned weights.
+features: each of the 5 fold models extracts emb(512) and 7-class probabilities -> emb_avg(512)/emb_cat(2560)/prob_avg(7)/prob_cat(35)
+probes: LogReg(C=1) / MLP(256), T1/T2/emotion x fixed/5fold, MLP 3 seeds
+ends with MAEDFER_DFEW_DONE
+usage: venv/bin/python extract_probe_maedfer_dfew_v24.py <gpu>
 """
 
 import os
@@ -102,7 +102,7 @@ for mi, cp in enumerate(CKPTS):
                 pth = OUT / f"{s['name']}.npz"
                 if pth.exists():
                     d0 = np.load(pth)
-                    if d0['emb'].shape[0] != mi:  # 断点续跑时跳过已含本 fold 的样本
+                    if d0['emb'].shape[0] != mi:  # on resume, skip samples that already contain this fold
                         continue
                     emb = np.concatenate([d0['emb'], f[None]], 0)
                     prb = np.concatenate([d0['prob'], p[None]], 0)
@@ -114,7 +114,7 @@ for mi, cp in enumerate(CKPTS):
     del model
     torch.cuda.empty_cache()
 
-# ---------- 组装 ----------
+# ---------- Assembly ----------
 F = {'emb_avg': [], 'emb_cat': [], 'prob_avg': [], 'prob_cat': []}
 keep = []
 for s in samples:
@@ -183,8 +183,8 @@ def run_task(tag, labels, num_classes):
                   f'MLP acc={accs[:,1].mean():.3f}±{accs[:,1].std():.3f} F1={f1s[:,1].mean():.3f}±{f1s[:,1].std():.3f}',
                   flush=True)
 
-run_task('T1二分类', [LABEL2[s['code']] for s in samples], 2)
-run_task('T2三分类', [LABEL3[s['code']] for s in samples], 3)
+run_task('T1 binary', [LABEL2[s['code']] for s in samples], 2)
+run_task('T2 3-class', [LABEL3[s['code']] for s in samples], 3)
 emo_cnt = Counter(s['emotion'] for s in samples)
 emos = sorted([e for e, c in emo_cnt.items() if c >= 10])
 if len(emos) >= 2:
@@ -194,6 +194,6 @@ if len(emos) >= 2:
     for k in F:
         F[k] = F[k][idx]
     print('emotion classes:', {e: emo_cnt[e] for e in emos}, flush=True)
-    run_task('情绪识别', [EMAP[s['emotion']] for s in samples], len(emos))
+    run_task('emotion recognition', [EMAP[s['emotion']] for s in samples], len(emos))
 
 print('\nMAEDFER_DFEW_DONE', flush=True)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 HSEmotion 特征探针主表（T1/T2/CvsZ/ZvsJ × fixed/5fold × prob/emb 变体）
-特征: feats_hsemotion/{name}.npz（prob_mean8/prob_meanmax16/emb_mean1280/emb_meanmax2560）
-输出: /home/lijt/exp1/exp1_hsemotion_table.csv  结尾 EXP1_HSEM_PROBE_DONE
+"""Exp1 HSEmotion feature-probe main table (T1/T2/CvsZ/ZvsJ x fixed/5fold x prob/emb variants)
+features: feats_hsemotion/{name}.npz (prob_mean8/prob_meanmax16/emb_mean1280/emb_meanmax2560)
+output: /home/lijt/exp1/exp1_hsemotion_table.csv  ends with EXP1_HSEM_PROBE_DONE
 """
 
 import os

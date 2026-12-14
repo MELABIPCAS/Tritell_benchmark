@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v6：创新融合方法（torch，GPU）
-M1 MLP-Concat        : 均值池化clip + 音频 + 生理Δ 拼接 → MLP（参照）
-M2 FiLM 生理锚定      : 生理Δ → (γ,β) 调制 [视频,音频] 联合嵌入（提出的锚定机制）
-M3 CrossAttn         : 生理Δ 作 query 对 [视频,音频] token 做交叉注意力
-M4 TemporalFormer    : clip 序列(4×1024) → Transformer 编码 → 掩码池化（纯视频时序）
-M5 TF+FiLM（全方法）  : 时序视频 + 音频 + 生理Δ FiLM 融合
-协议: split_fixed + 5fold，3 seeds 平均，T1二分类 + T2三分类
-用法: python train_fusion_v6.py <gpu_id>
+"""v6: innovative fusion method (torch, GPU)
+M1 MLP-Concat        : mean-pooled clips + audio + physio-delta concat -> MLP (reference)
+M2 FiLM physio-anchored      : physio-delta -> (gamma,beta) modulates the joint [video,audio] embedding (proposed anchoring mechanism)
+M3 CrossAttn         : physio-delta as query over [video,audio] tokens in cross-attention
+M4 TemporalFormer    : clip sequence (4x1024) -> Transformer encoder -> masked pooling (pure video temporal)
+M5 TF+FiLM (full method)  : temporal video + audio + physio-delta FiLM fusion
+protocol: split_fixed + 5fold, averaged over 3 seeds, T1 binary + T2 3-class
+usage: python train_fusion_v6.py <gpu_id>
 """
 
 import os
@@ -38,7 +38,7 @@ folds_5 = {int(r['subject_id']): int(r['fold'])
            for r in csv.DictReader(open(WORK / 'splits/split_5fold.csv', encoding='utf-8-sig'))}
 K5 = sorted(set(folds_5.values()))
 
-# ---------- 特征 ----------
+# ---------- Features ----------
 physio, pkeys = {}, None
 with open(WORK / 'features/physio_features.csv', encoding='utf-8-sig') as f:
     rd = csv.DictReader(f)
@@ -67,7 +67,7 @@ for r in csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv'.replace('vi
     clips, mask = load(base), load(mbase)
     if clips is None or mask is None:
         continue
-    # 音频：同 (sid,code,sfx) 整段 WavLM
+    # audio: whole-segment WavLM of the same (sid,code,sfx)
     if sfx == 'voice':
         ap = WORK / 'features/wavlm/standalone/17-78' / str(sid) / f'{sid}-{code}-voice' / f'{sid}-{code}-voice.npy'
     else:
@@ -77,11 +77,11 @@ for r in csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv'.replace('vi
     pd = None if pv is None or pr is None else pv - pr
     samples.append({'sid': sid, 'code': code, 'clips': clips.astype(np.float32),
                     'mask': mask.astype(np.float32), 'audio': aud, 'physio_d': pd})
-print('样本:', len(samples), dict(Counter(s['code'] for s in samples)), flush=True)
-print('有音频:', sum(1 for s in samples if s['audio'] is not None),
-      '有生理Δ:', sum(1 for s in samples if s['physio_d'] is not None), flush=True)
+print('samples:', len(samples), dict(Counter(s['code'] for s in samples)), flush=True)
+print('with audio:', sum(1 for s in samples if s['audio'] is not None),
+      'with physio delta:', sum(1 for s in samples if s['physio_d'] is not None), flush=True)
 
-# ---------- 模型 ----------
+# ---------- Model ----------
 H = 256
 class MLPConcat(nn.Module):
     def __init__(self, dv, da, dp, nc):
@@ -139,15 +139,15 @@ class TemporalFormer(nn.Module):
         return self.head(v)
 
 MODELS = {
-    'M1-MLP拼接':    lambda dv, da, dp, nc: MLPConcat(dv, da, dp, nc),
-    'M2-FiLM锚定':   lambda dv, da, dp, nc: FiLM(dv, da, dp, nc),
-    'M3-交叉注意力':  lambda dv, da, dp, nc: CrossAttn(dv, da, dp, nc),
-    'M4-时序Transformer': lambda dv, da, dp, nc: TemporalFormer(dv, nc),
-    'M5-时序+FiLM全方法': lambda dv, da, dp, nc: TemporalFormer(dv, nc, dp=dp, da=da),
+    'M1-MLP-concat':    lambda dv, da, dp, nc: MLPConcat(dv, da, dp, nc),
+    'M2-FiLM-anchored':   lambda dv, da, dp, nc: FiLM(dv, da, dp, nc),
+    'M3-cross-attention':  lambda dv, da, dp, nc: CrossAttn(dv, da, dp, nc),
+    'M4-temporal-Transformer': lambda dv, da, dp, nc: TemporalFormer(dv, nc),
+    'M5-temporal+FiLM-all': lambda dv, da, dp, nc: TemporalFormer(dv, nc, dp=dp, da=da),
 }
-NEED = {'M1-MLP拼接': ('audio', 'physio_d'), 'M2-FiLM锚定': ('audio', 'physio_d'),
-        'M3-交叉注意力': ('audio', 'physio_d'), 'M4-时序Transformer': (),
-        'M5-时序+FiLM全方法': ('audio', 'physio_d')}
+NEED = {'M1-MLP-concat': ('audio', 'physio_d'), 'M2-FiLM-anchored': ('audio', 'physio_d'),
+        'M3-cross-attention': ('audio', 'physio_d'), 'M4-temporal-Transformer': (),
+        'M5-temporal+FiLM-all': ('audio', 'physio_d')}
 
 def train_eval(name, sub, lmap, folds):
     nc = len(set(lmap.values()))
@@ -158,7 +158,7 @@ def train_eval(name, sub, lmap, folds):
         if not tr_idx or not te_idx:
             continue
         y = np.array([lmap[s['code']] for s in sub])
-        # 每折重新标准化
+        # re-standardize within each fold
         def flat(get):
             return np.stack([get(sub[i]) for i in range(len(sub))])
         clips = flat(lambda s: s['clips']); mask = flat(lambda s: s['mask'])
@@ -204,7 +204,7 @@ fixed_fold = [({s for s, v in split_fixed.items() if v == 'train'},
 five_folds = [({sid for sid, f in folds_5.items() if f != k},
                {sid for sid, f in folds_5.items() if f == k}) for k in K5]
 
-for task, lmap in [('T1二分类', LABEL2), ('T2三分类', LABEL3)]:
+for task, lmap in [('T1 binary', LABEL2), ('T2 3-class', LABEL3)]:
     print(f'\n================ {task} ================', flush=True)
     for name in MODELS:
         sub = [s for s in samples if s['code'] in lmap

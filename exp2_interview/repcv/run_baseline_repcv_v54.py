@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v54：六个主基线在 10×5 重复 CV 冻结划分上的逐样本折外预测
-动机：GenLie/PECL 的显著配对声明须在同一批 repcv 划分上复核（两级门槛）。
-划分：/home/lijt/repcv_partitions.json（10 重复 × 5 折被试划分，seed 9100+r，
-      与 train_genlie_repcv_v52 / train_pecl_repcv_v53 同一文件）。
-配方：与 stats_preds_v34 完全一致——特征块 maedfer_dfew/hsem_emb/marlin/maedfer/AU/
-      opensmile/physio；每折 StandardScaler 按块在训练折拟合后拼接；LogReg C=1.0
+"""v54: per-sample out-of-fold predictions of the six main baselines on 10x5 repeated-CV frozen splits
+motivation: GenLie/PECL significant pairwise claims must be verified on the same set of repcv splits (two-stage gate).
+splits: /home/lijt/repcv_partitions.json (10 repeats x 5-fold subject splits, seed 9100+r,
+      same file as train_genlie_repcv_v52 / train_pecl_repcv_v53).
+recipe: exactly the same as stats_preds_v34 -- feature blocks maedfer_dfew/hsem_emb/marlin/maedfer/AU/
+      opensmile/physio; per fold, StandardScaler fit per block on the training folds, then concat; LogReg C=1.0
       max_iter=3000。
-输出：/home/lijt/repcv_baselines/{cfg}_{task}.npz
-      （names(n,) y(n,) sids(n,) pred(50,n) prob(50,n,C)，非测试样本 pred=-1/prob=nan）
-结尾 BASELINE_REPCV_DONE
-用法: /home/lijt/deception_work/venv/bin/python run_baseline_repcv_v54.py
+output: /home/lijt/repcv_baselines/{cfg}_{task}.npz
+      (names(n,) y(n,) sids(n,) pred(50,n) prob(50,n,C); non-test samples have pred=-1/prob=nan)
+ends with BASELINE_REPCV_DONE
+usage: /home/lijt/deception_work/venv/bin/python run_baseline_repcv_v54.py
 """
 
 import os
@@ -85,9 +85,9 @@ CONFIGS = {
     'S0-maedfer_dfew': ['maedfer_dfew'],
     'S1-hsem_emb': ['hsem_emb'],
     'A2-visual4': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew'],
-    'B1-A3+声学': VIS + ['opensmile'],
-    'B2-A3+生理': VIS + ['physio'],
-    'B3-A3+声学+生理': VIS + ['opensmile', 'physio'],
+    'B1-A3+acoustic': VIS + ['opensmile'],
+    'B2-A3+physio': VIS + ['physio'],
+    'B3-A3+acoustic+physio': VIS + ['opensmile', 'physio'],
 }
 TASKS = ['T1', 'T2', 'CSvsZQ', 'ZQvsJQ']
 

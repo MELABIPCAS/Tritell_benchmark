@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""WavLM-large 语音特征提取（GPU）。对 audio16k 下所有 wav 提取均值池化特征。
-用法: python3 extract_wavlm.py <gpu_id>
-输出: ~/deception_work/features/wavlm/<相对路径>.npy
+"""WavLM-large speech feature extraction (GPU). Extract mean-pooled features for all wav files under audio16k.
+usage: python3 extract_wavlm.py <gpu_id>
+output: ~/deception_work/features/wavlm/<relative path>.npy
 """
 
 import os
@@ -37,9 +37,9 @@ for i, wav in enumerate(wavs):
     try:
         audio, sr = sf.read(wav)
         if audio.ndim > 1: audio = audio.mean(axis=1)
-        if len(audio) < 400:  # 过短跳过
+        if len(audio) < 400:  # too short, skip
             fail += 1; continue
-        # 超过60s截断（显存保护）
+        # truncate beyond 60s (VRAM protection)
         audio = audio[:60 * 16000]
         inputs = proc(audio, sampling_rate=16000, return_tensors='pt').to(device)
         with torch.no_grad():

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v17b：声学特征（eGeMAPS 88d）分类对照 + 声学可解释性分析
-1) 试次级语音池 T1/T2：eGeMAPS vs WavLM(2048d) vs 拼接，LogReg/SVM/MLP，fixed/5fold/LOSO
-2) 声学分析：逐特征 KW 检验（策略组间）+ BH-FDR，输出 Top 判别声学特征
-输出: features/acoustic_v17b_summary.csv、features/acoustic_kw.csv；日志结尾 ACOUSTIC_DONE
+"""v17b: acoustic features (eGeMAPS 88d) classification comparison + acoustic interpretability analysis
+1) trial-level speech-pool T1/T2: eGeMAPS vs WavLM(2048d) vs concat, LogReg/SVM/MLP, fixed/5fold/LOSO
+2) acoustic analysis: per-feature KW tests (across strategy groups) + BH-FDR; output the top discriminative acoustic features
+output: features/acoustic_v17b_summary.csv, features/acoustic_kw.csv; the log ends with ACOUSTIC_DONE
 """
 
 import os
@@ -33,7 +33,7 @@ FEATS = [c for c in df.columns if c not in ('trial', 'subject_id', 'strategy_cod
 split = {int(r['subject_id']): r['split']
          for r in csv.DictReader(open(WORK / 'splits/split_fixed.csv', encoding='utf-8-sig'))}
 
-# WavLM 对照特征
+# WavLM control features
 def load_wavlm(trial):
     sid, code = trial.split('-')[:2]
     root = '1-16' if int(sid) <= 16 else '17-78'
@@ -87,7 +87,7 @@ eval_protocol('eGeMAPS', Xg)
 eval_protocol('WavLM', Xw, has_w)
 eval_protocol('eGeMAPS+WavLM', np.concatenate([Xg, Xw], axis=1), has_w)
 
-# ---------- 声学可解释性分析 ----------
+# ---------- Acoustic interpretability analysis ----------
 kw_rows = []
 for c in FEATS:
     groups = [df.loc[df.strategy_code == s, c].values.astype(float) for s in ('CS', 'ZQ', 'JQ')]
@@ -105,10 +105,10 @@ for i in range(m - 1, -1, -1):
     q[i] = prev
 kw['q'] = np.round(q, 5)
 kw.to_csv(WORK / 'features/acoustic_kw.csv', index=False, encoding='utf-8-sig')
-print('Top-10 判别声学特征（按 q）：', flush=True)
+print('Top-10 discriminative acoustic features (by q):', flush=True)
 print(kw.head(10).to_string(index=False), flush=True)
 n_sig = int((kw.q < 0.05).sum())
-print(f'FDR 显著特征数: {n_sig}/{m}', flush=True)
+print(f'FDR-significant features: {n_sig}/{m}', flush=True)
 
 pd.DataFrame(rows).to_csv(WORK / 'features/acoustic_v17b_summary.csv', index=False, encoding='utf-8-sig')
 print('ACOUSTIC_DONE', flush=True)

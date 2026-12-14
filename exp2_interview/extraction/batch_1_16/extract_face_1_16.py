@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v11a：1-16 被试面孔特征提取（试次级，expression 视频）
-每个 {sid}-{CS,ZQ,JQ}-expression.avi 均匀抽 24 帧，py-feat Detectorv2
-输出与 v7 相同的 94 维统计（20 AU×mean/max/std/slope + 7 表情×mean/std）
-输出: features/face_1_16/{sid}-{code}-expression.npy
+"""v11a: face feature extraction for subjects 1-16 (trial-level, expression videos)
+uniformly sample 24 frames from each {sid}-{CS,ZQ,JQ}-expression.avi, py-feat Detectorv2
+outputs the same 94-dim statistics as v7 (20 AU x mean/max/std/slope + 7 expressions x mean/std)
+output: features/face_1_16/{sid}-{code}-expression.npy
 """
 
 import os

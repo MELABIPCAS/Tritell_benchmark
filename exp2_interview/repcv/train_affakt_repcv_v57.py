@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v57：AFFAKT（官方 FERV39k 源域版）四任务的 10×5 重复 CV 复核（两级门槛第二级）
-复核对象：v56 配对分析中 AFFAKT 对六个主基线的全部 CI 显著声明
-（T1 落后 A2/B1/B2/B3/S1+S0(5fold)、CSvsZQ 落后 A2/B1(+fixed 的 B2/B3/S0)、
- ZQvsJQ 5fold 落后六基线、T2 5fold 领先 S1）。
-划分与 v52/v53 共用 /home/lijt/repcv_partitions.json（seed 9100+r）。
-复用 v51e 的模型/数据集/训练（run_split），20 epochs、seed 42。
-输出：/home/lijt/affakt/oof_official/AFFAKT_{task}_repcv:r{R}f{K}_seed42.npz
-结尾 AFFAKT_REPCV_DONE
-用法: venv/bin/python train_affakt_repcv_v57.py --task T1
+"""v57: AFFAKT (official FERV39k source version) 10x5 repeated-CV verification on four tasks (second stage of the two-stage gate)
+verification targets: all CI-significant claims of AFFAKT against the six main baselines in the v56 pairwise analysis
+(T1 lags A2/B1/B2/B3/S1+S0 (5fold), CSvsZQ lags A2/B1 (+fixed B2/B3/S0),
+ ZQvsJQ 5fold lags the six baselines, T2 5fold leads S1).
+splits shared with v52/v53: /home/lijt/repcv_partitions.json (seed 9100+r).
+reuse v51e's model/dataset/training (run_split), 20 epochs, seed 42.
+output: /home/lijt/affakt/oof_official/AFFAKT_{task}_repcv:r{R}f{K}_seed42.npz
+ends with AFFAKT_REPCV_DONE
+usage: venv/bin/python train_affakt_repcv_v57.py --task T1
 """
 import os, sys, csv, json, argparse
 import numpy as np
@@ -22,7 +22,7 @@ _orig_argv = sys.argv
 sys.argv = ['x']
 _spec.loader.exec_module(v51e)
 sys.argv = _orig_argv
-# DataLoader spawn 子进程无法 pickle importlib 动态模块中的 DC → 换成可导入模块中的同名类
+# DataLoader spawn subprocesses cannot pickle DC in an importlib dynamic module -> use the same-named class in an importable module
 import affakt_dc
 v51e.DC = affakt_dc.DC
 
@@ -42,7 +42,7 @@ def main():
     args = ap.parse_args()
     task = args.task
     parts = get_partitions()
-    # 任务全集 = 既有 5fold 协议 CSV 测试集并集（含标签）
+    # task full set = union of test sets in the existing 5fold protocol CSVs (with labels)
     universe = {}
     for k in range(5):
         for r_ in csv.DictReader(open(v51e.PROTO / task / f'fold{k}__test.csv', encoding='utf-8')):

@@ -1,79 +1,109 @@
-# 实验协议与口径说明（protocol.md）
+# Experimental protocol and versioning (protocol.md)
 
-> 版本：2026-12-14。本文档是论文写作与复现的**唯一口径来源**；
-> 旧文档（v48 及以前）与本文件冲突时以本文件为准。
+> Version: 2026-12-14. This document is the **single source of truth** for the paper
+> and for reproduction. Where older documents (v48 and earlier) conflict, this file wins.
 
-## 1. 数据集与批次
+## 1. Datasets and batches
 
-### 实验二（访谈，主数据集，2025）
+### Exp2 (interview, primary dataset, 2025)
 
-- 76 名有效被试（编号 2-78；1 号无划分、76 号无有效片段），466 段有效片段，497 条事件标注。
-- **两种存储布局（同一批实验，不是两个实验）**：
-  - `17-78` 布局：61 人 369 段，含腕带生理（PPG/HR/SpO₂）与音频；
-  - `1-16` 布局：15 人（2-16 号）97 段，扁平 AVI，无腕带生理。
-  - v62 起合并为 2-78 全集；跨布局对照（`analysis/seg_crosslayout.py`）是同一实验内的
-    设备/会话泛化证据，**不是独立先导批次**。
-- 模态条件：`all`（动态说话）/ `expression`（动态不说话）/ `voice`（纯语音）/ `JX`（静息基线）。
-- 腕带生理仅 17-78：FiLM 相关实验的有效输入为 **366 段**（549 旧段中 183 段误用实验一标注窗口，已剔除）。
+- 76 valid subjects (ids 2-78; id 1 has no split assignment, id 76 has no valid segments),
+  466 valid segments, 497 annotated events.
+- **Two storage layouts (one experiment, not two)**:
+  - `17-78` layout: 61 subjects, 369 segments, with wristband physio (PPG/HR/SpO2) and audio;
+  - `1-16` layout: 15 subjects (ids 2-16), 97 segments, flat AVI files, no wristband physio.
+  - Since v62 they are merged into the 2-78 full set; the cross-layout control
+    (`analysis/seg_crosslayout.py`) is device/session-generalization evidence **within the same
+    experiment**, not an independent pilot batch.
+- Conditions: `all` (dynamic speaking) / `expression` (dynamic silent) / `voice` (audio only) /
+  `JX` (rest baseline).
+- Wristband physio exists only for 17-78: the valid input for FiLM-related experiments is
+  **366 segments** (of the old 549 segments, 183 used the wrong Exp1 annotation windows and were removed).
 
-### 实验一（Joker Game，2021，复旦）
+### Exp1 (Joker Game, 2021, Fudan)
 
-- 40 人（编号 6-45），401 事件（v1 全量标注，`annotations_exp1_v1_401.csv`）。
-- **视频原始即无音轨**（不存在"含声原始版"，无需也不应尝试下载 OSF 音频）。
-- 模态：静态 / 动态不说话 / 动态说话。
-- 统计分析已由 doi.org/10.1038/s41598-023-43716-4 完成；本仓库只做智能分析（表征 + 探针 + 迁移）。
+- 40 subjects (ids 6-45), 401 events (v1 full annotations, `annotations_exp1_v1_401.csv`).
+- **Videos are originally silent** (there is no "original version with audio"; do not attempt
+  to download audio from OSF).
+- Modalities: static / dynamic silent / dynamic speaking.
+- The statistical analysis was published at doi.org/10.1038/s41598-023-43716-4;
+  this repository covers only the intelligent-analysis part (representations + probes + transfer).
 
-### 关键警示：同编号 ≠ 同人
+### Critical warning: same ids, different people
 
-`实验一40人.xlsx`（实验一）与实验二同编号不同人。v62 起：
-- 实验一标注**不再**用于切分实验二视频；
-- 凡把两数据集被试编号对齐使用的旧结果（含旧 FiLM 549 段、旧迁移口径）一律作废。
+`exp1_40subjects.xlsx` (Exp1) and Exp2 share subject-id ranges but are different people.
+Since v62:
+- Exp1 annotations are **no longer** used to segment Exp2 videos;
+- every earlier result that aligned the two datasets by subject id
+  (including the old 549-segment FiLM and the old transfer protocol) is void.
 
-## 2. 任务
+## 2. Tasks
 
-| 任务 | 定义 | 类别数 |
-|---|---|---|
-| T1 | 诚实(CS) vs 欺骗(ZQ+JQ) | 2 |
-| T2 | CS / ZQ / JQ 三策略 | 3 |
-| CSvsZQ | 配对二分类 | 2 |
-| ZQvsJQ | 配对二分类 | 2 |
-| 情绪 | 中性 / 高兴 / 厌恶（辅助） | 3 |
+Strategy labels encode the sender's assigned goal, not the receiver's choice.
+Terminology: **HTT** (honest truth-telling) = CS, **DTT** (deceptive truth-telling) = ZQ,
+**FBD** (falsehood-based deception) = JQ.
 
-> 实验二情绪任务为三分类而非七分类：标注体系按情绪效价/类别采集，厌恶类仅 41 样本，
-> 七分类在数据上不可支撑。效价分类见实验一 `train_aux_tasks.py`（E1）。
+| Task | Definition | Contrast | Classes |
+|---|---|---|---|
+| T1 | HTT vs (DTT + FBD) | binary intent: honest vs deceptive | 2 |
+| T2 | HTT / DTT / FBD | three strategies | 3 |
+| CSvsZQ | HTT vs DTT | both true: isolates misleading intent | 2 |
+| ZQvsJQ | DTT vs FBD | both misleading: isolates statement veracity | 2 |
+| Emotion | neutral / happy / disgust (auxiliary) | | 3 |
 
-## 3. 划分协议
+Observation windows used across the pipeline:
 
-- `fixed`：固定被试划分（`results/exp2_interview/split_fixed.csv`）；
-- `5fold`：被试级 5 折（`split_5fold.csv`）——**主表默认口径**；
-- `LOSO`：留一被试（压力测试，生理增益在此反转）；
-- `repcv 10×5`：10 次重复 5 折（`repcv_final_10x5.csv`），用于终值报告与配对检验。
+- **Trial window**: full recording, including pre-/post-statement context (trial-level features);
+- **Facial-event window**: manually annotated event onset/offset (segment-level features);
+- **Target-statement window**: word-aligned speech, 50-ms padding at each end
+  (statement-window acoustics).
 
-## 4. 命名与版本沿革（节要）
+> The Exp2 emotion task is 3-class, not 7-class: annotations were collected by valence/category,
+> and disgust has only 41 samples, so 7-class is not supportable. Valence classification is an
+> Exp1 auxiliary task (`train_aux_tasks.py`, E1).
 
-- `v48`：端到端六方法对（pair）协议；HTNet ZQvsJQ fixed 终值 **.569**（.577/.687 为旧错值，作废）。
-- `v54`：repcv 终版（GenLie / PECL / AFFAKT / baseline 四线）。
-- `v62`：剔除实验一误用后实验二-only 主表口径；`stats_main_v62.py` 输出前缀 `v62_`。
-- `v62f`：v62 修正批（FiLMseg n=366 等），见 `probes/*_v16.py`、`*_v6.py` 等日志。
-- `v46` 腕带翻转分析已作废，不收入本仓库。
+## 3. Split protocols
 
-## 5. 已核实结论（论文可直接引用）
+- `fixed`: frozen subject split (`results/exp2_interview/split_fixed.csv`);
+- `5fold`: subject-level 5-fold (`split_5fold.csv`) — **main-table default**;
+- `LOSO`: leave-one-subject-out (stress test; the physio gain reverses here);
+- `repcv 10x5`: 10 repeats of 5-fold (`repcv_final_10x5.csv`), used for final values and paired tests.
 
-1. 冻结大表征 + 浅探针 ≥ 适配方法（GenLie/PECL/AFFAKT）≥ 端到端微表情六方法。
-2. 主表最优：B1（A3+声学）T1 5-fold .548；CSvsZQ B3 .635（fixed .791）；
-   repcv B3 CSvsZQ .618±.059。
-3. T2（三策略）最难，各配置 .38-.40。
-4. Qwen3-Omni 零样本：音频条件 test .554 最佳，视频条件 .292；实验一（V 条件）二分类全量 .533。
-5. FiLMseg（n=366，v62f）T1 5-fold .556；与参数化融合（音频子集 n=193）是不同行，不可混用。
-6. 跨布局片段级对照 8 行全超多数类先验（B1 T1 .684/.436；ZvsJ .585/.472）。
-7. 实验一双向迁移：T1 .4961/.4104，T2 .3162/.1835；VideoMAE-large 融合 ZvsJ 5-fold .7414（实验一纪录）。
-8. 生理增益协议依赖：fixed +1.0 F1、5-fold 打平、LOSO 反转——解释需谨慎。
-9. 已知混淆：片段时长与策略相关（ZQ 中位 3.68s > CS 2.79s）；情绪-策略耦合 Cramér V=0.236。
+## 4. Naming and version history (selected)
 
-## 6. 作废清单（不得再引用）
+- `v48`: end-to-end six-method pairwise protocol; HTNet ZQvsJQ fixed final value **.569**
+  (.577/.687 were erroneous, void).
+- `v54`: repcv final version (four lines: baseline / GenLie / PECL / AFFAKT).
+- `v62`: Exp2-only main-table protocol after removing the Exp1 misuse;
+  `stats_main_v62.py` writes with the `v62_` prefix.
+- `v62f`: v62 correction batch (FiLMseg n=366 etc.; see `probes/*_v16.py`, `*_v6.py` logs).
+- The `v46` wristband-flip analysis is void and not included in this repository.
 
-- 旧 FiLM 549 段口径的一切数值（含 183 误用段）；
-- HTNet .577 / .687；端到端六方法 v48 之前的任何 fixed 值；
-- v46 腕带翻转结论；
-- 任何把实验一标注用于实验二切分的旧表（含旧"实验一40人"主基准列）；
-- 实验二"7 分类情绪任务"（不存在，见 §2）。
+## 5. Verified conclusions (citable in the paper)
+
+1. Frozen large representations + shallow probes >= adapted methods (GenLie/PECL/AFFAKT)
+   >= end-to-end micro-expression methods.
+2. Main-table best: B1 (A3+acoustic) T1 5-fold .548; CSvsZQ B3 .635 (fixed .791);
+   repcv B3 CSvsZQ .618+/-.059.
+3. T2 (3-strategy) is the hardest: .38-.40 across configs.
+4. Qwen3-Omni zero-shot: audio condition test .554 (best), video-only .292;
+   Exp1 (V condition) binary full-set .533.
+5. FiLMseg (n=366, v62f) T1 5-fold .556; the parameterized-fusion row (audio subset n=193)
+   is a different setup — do not mix.
+6. All 8 cross-layout segment-level control rows beat the majority-class prior
+   (B1 T1 .684/.436; ZvsJ .585/.472).
+7. Exp1 bidirectional transfer: T1 .4961/.4104, T2 .3162/.1835;
+   VideoMAE-large fusion ZvsJ 5-fold .7414 (Exp1 record).
+8. Physio gain is protocol-dependent: +1.0 F1 under fixed, ties under 5-fold, reverses under
+   LOSO — interpret with caution.
+9. Known confounds: segment duration correlates with strategy (ZQ median 3.68s > CS 2.79s);
+   emotion-strategy coupling Cramér V=0.236.
+
+## 6. Deprecated list (must not be cited)
+
+- All numbers under the old 549-segment FiLM protocol (including the 183 misused segments);
+- HTNet .577 / .687; any pre-v48 fixed values of the six end-to-end methods;
+- the v46 wristband-flip conclusions;
+- any old table that used Exp1 annotations to segment Exp2
+  (including the old "exp1_40subjects" main-benchmark column);
+- the "7-class emotion task" for Exp2 (does not exist; see §2).

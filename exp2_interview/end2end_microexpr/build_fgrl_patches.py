@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v20d-prep：FGRL 补丁缓存构建（mediapipe 替代 dlib 版）
-流程复刻 FGRL 官方 dataset.__getitem__：
-  onset/apex 帧(224对齐人脸) → unit_preprocessing(256) → MagNet(amp=2.0, evaluate)
-  → magnify(灰度128) 上用 mediapipe FaceLandmarker 检测并映射出 dlib 68 点中的
-    眉毛(10) + 嘴部(20) 共 30 个节点 → 在 shape_representation(128) 上取 30 个 7×7 补丁
-输出: features/fgrl_patches/{trial}__{seg}.npy  (30,7,7) float32
-说明：官方训练时对 amp_factor 随机采样做增强；缓存固定 amp=2.0（官方测试值），
-     代价是失去该增强，已在报告中注明。
-结尾 FGRL_PREP_DONE
-用法: venv/bin/python build_fgrl_patches_v20d.py <gpu>
+"""v20d-prep: FGRL patch cache construction (mediapipe instead of dlib)
+flow replicates the official FGRL dataset.__getitem__:
+  onset/apex frames (224 aligned faces) -> unit_preprocessing(256) -> MagNet(amp=2.0, evaluate)
+  -> on the magnified output (grayscale 128), detect with mediapipe FaceLandmarker and map to the dlib 68-point
+    eyebrows(10) + mouth(20) = 30 nodes -> take 30 7x7 patches on shape_representation(128)
+output: features/fgrl_patches/{trial}__{seg}.npy  (30,7,7) float32
+note: the official training augments by randomly sampling amp_factor; the cache fixes amp=2.0 (the official test value),
+     at the cost of losing that augmentation; noted in the report.
+ends with FGRL_PREP_DONE
+usage: venv/bin/python build_fgrl_patches_v20d.py <gpu>
 """
 
 import os
@@ -19,7 +19,7 @@ DECEPTION_HOME = os.environ.get("DECEPTION_HOME", "/home/lijt/deception_work")
 import os, sys, csv
 os.environ['CUDA_VISIBLE_DEVICES'] = sys.argv[1] if len(sys.argv) > 1 else '8'
 sys.path.insert(0, '/home/lijt/repos/soat/FGRL')
-os.chdir('/home/lijt/repos/soat/FGRL')  # magnet 权重用相对路径加载
+os.chdir('/home/lijt/repos/soat/FGRL')  # magnet weights are loaded via a relative path
 import numpy as np
 import cv2
 import torch
@@ -39,13 +39,13 @@ OUT = WORK / 'features/fgrl_patches'
 OUT.mkdir(exist_ok=True)
 DEV = 'cuda' if torch.cuda.is_available() else 'cpu'
 
-# mediapipe 468 点 → dlib 68 点中 FGRL 使用的 30 个节点（眉毛 17-26 + 嘴部 48-67）
-MP_NODES = [70, 63, 105, 66, 107,            # 右眉 (dlib 17-21)
-            336, 296, 334, 293, 300,         # 左眉 (dlib 22-26)
-            61, 185, 40, 39, 37, 0,          # 嘴外圈上 (dlib 48-53)
-            267, 269, 270, 409, 291, 375,    # 嘴外圈下 (dlib 54-59)
-            78, 95, 88, 178,                 # 嘴内圈上 (dlib 60-63)
-            14, 317, 402, 318]               # 嘴内圈下 (dlib 64-67)
+# mediapipe 468 points -> the 30 FGRL nodes among dlib 68 points (eyebrows 17-26 + mouth 48-67)
+MP_NODES = [70, 63, 105, 66, 107,            # right eyebrow (dlib 17-21)
+            336, 296, 334, 293, 300,         # left eyebrow (dlib 22-26)
+            61, 185, 40, 39, 37, 0,          # upper outer lip (dlib 48-53)
+            267, 269, 270, 409, 291, 375,    # lower outer lip (dlib 54-59)
+            78, 95, 88, 178,                 # upper inner lip (dlib 60-63)
+            14, 317, 402, 318]               # lower inner lip (dlib 64-67)
 
 landmarker = mp_vision.FaceLandmarker.create_from_options(mp_vision.FaceLandmarkerOptions(
     base_options=mp_python.BaseOptions(model_asset_path=DECEPTION_HOME + '/mp_models/face_landmarker.task'),
@@ -94,7 +94,7 @@ for i, r in enumerate(meta):
     with torch.no_grad():
         shape_rep, magnify = magnet(batch_A=onset_t, batch_B=apex_t, batch_C=None,
                                     batch_M=None, amp_factor=2.0, mode='evaluate')
-    magnify = magnify_postprocessing(magnify.to('cpu'))       # 128×128 uint8 灰度
+    magnify = magnify_postprocessing(magnify.to('cpu'))       # 128x128 uint8 grayscale
     shape_rep = unit_postprocessing(shape_rep.to('cpu'))      # 128×128 float
     rgb = cv2.cvtColor(magnify, cv2.COLOR_GRAY2RGB)
     res = landmarker.detect(mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb))
@@ -106,7 +106,7 @@ for i, r in enumerate(meta):
     points = [(int(lm.x * (W - 1)), int(lm.y * (H - 1))) for lm in (lms[j] for j in MP_NODES)]
     patches = []
     for (px, py) in points:
-        # 与官方 get_patches/dataset 切片行为一致：point[0] 作第一维索引
+        # Consistent with official get_patches/dataset slicing: point[0] is used as the first-dim index
         sx, ex = max(0, min(px - 3, 126)), max(1, min(px + 4, 127))
         sy, ey = max(0, min(py - 3, 126)), max(1, min(py + 4, 127))
         if ex <= sx:

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""v27: 对四种视觉特征做 t-SNE 降维，输出坐标 CSV 供论文绘图。
-方法: MARLIN(768) / MAE-DFER自监督(512) / MAE-DFER-DFEW监督(512) / HSEmotion(1280, emb_mean)
-标签: strategy(CS/ZQ/JQ), emotion, valence 来自 videomae_seg_meta.csv
+"""v27: t-SNE over the four visual features; export coordinate CSVs for paper plotting.
+methods: MARLIN(768) / MAE-DFER self-supervised(512) / MAE-DFER-DFEW supervised(512) / HSEmotion(1280, emb_mean)
+labels: strategy(CS/ZQ/JQ), emotion, valence from videomae_seg_meta.csv
 """
 
 import os
@@ -16,7 +16,7 @@ from sklearn.preprocessing import StandardScaler
 WORK = Path(DECEPTION_WORK)
 FEAT = WORK / 'features'
 
-# 元数据: key = seg_id 的 '/' 换成 '__'
+# metadata: key = seg_id with '/' replaced by '__'
 meta = {}
 with open(FEAT / 'videomae_seg_meta.csv', encoding='utf-8-sig') as f:
     for r in csv.DictReader(f):
@@ -63,6 +63,6 @@ for name, disp in [('marlin_seg', 'MARLIN'), ('maedfer_seg', 'MAE-DFER(ssl)'),
             sid, code, mod = parts[0], parts[1] if len(parts) > 1 else '', parts[2] if len(parts) > 2 else ''
             emo, val = '', ''
         w.writerow([disp, k, sid, code, mod, emo, val, f'{x:.4f}', f'{y:.4f}'])
-    print(f'{disp}: n={len(keys)} 带情绪标签={n_lab}')
+    print(f'{disp}: n={len(keys)} with emotion labels={n_lab}')
 out.close()
 print('saved', FEAT / 'tsne_coords.csv')

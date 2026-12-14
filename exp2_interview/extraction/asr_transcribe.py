@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v39：主批次全量 ASR 转写 + 内容级声学统计
-范围：17-78 主批次 CS/ZQ/JQ × all(video_tracks)/voice(standalone)
-产出：
-  features/transcripts/{sid}-{code}-{mod}.txt        ← Qwen 条线文本输入
-  features/transcripts_v39.jsonl                     ← 逐词时间戳（停顿分析用）
-  features/transcripts_v39.csv                       ← 试次级内容指标
-统计：策略×条件 KW + FDR；被试内 Wilcoxon 配对（同 v33 口径）
-结尾 V39_DONE。用法: venv/bin/python asr_full_v39.py <gpu>
+"""v39: full ASR transcription of the main batch + content-level acoustic statistics
+scope: main batch 17-78 CS/ZQ/JQ x all(video_tracks)/voice(standalone)
+Outputs:
+  features/transcripts/{sid}-{code}-{mod}.txt        <- text input for the Qwen pipeline
+  features/transcripts_v39.jsonl                     <- per-word timestamps (for pause analysis)
+  features/transcripts_v39.csv                       <- trial-level content metrics
+statistics: strategy x condition KW + FDR; within-subject Wilcoxon pairing (same protocol as v33)
+ends with V39_DONE. Usage: venv/bin/python asr_full_v39.py <gpu>
 """
 
 import os
@@ -28,7 +28,7 @@ FE = WORK / 'features'
 TDIR = FE / 'transcripts'
 TDIR.mkdir(parents=True, exist_ok=True)
 
-# 枚举试次
+# enumerate trials
 trials = []
 for wav in sorted((WORK / 'audio16k/video_tracks/17-78').rglob('*-all.wav')):
     tag = wav.stem  # {sid}-{code}-all
@@ -45,7 +45,7 @@ print(f'trials={len(trials)}', flush=True)
 model = WhisperModel('large-v3', device='cuda', compute_type='float16')
 print('model loaded', flush=True)
 
-PAUSE_TH = 0.30  # 停顿阈值 300ms
+PAUSE_TH = 0.30  # pause threshold 300ms
 jsonl = open(FE / 'transcripts_v39.jsonl', 'w', encoding='utf-8')
 rows = []
 for i, (sid, code, mod, wav) in enumerate(trials):
@@ -64,12 +64,12 @@ for i, (sid, code, mod, wav) in enumerate(trials):
                 words.append(dict(start=round(w.start, 3), end=round(w.end, 3), word=w.word))
         text = ''.join(s['text'] for s in seg_list)
         (TDIR / f'{tag}.txt').write_text(text, encoding='utf-8')
-        # 内容级指标
+        # content-level metrics
         dur = info.duration
         if words:
             speech_dur = sum(w['end'] - w['start'] for w in words)
             onset = words[0]['start']
-            # 停顿：相邻词间隙 > 阈值
+            # pauses: adjacent-word gaps > threshold
             gaps = [words[k+1]['start'] - words[k]['end'] for k in range(len(words)-1)]
             gaps = [g for g in gaps if g > PAUSE_TH]
             n_char = len(text.replace('，','').replace('。','').replace(' ',''))
@@ -102,14 +102,14 @@ with open(FE / 'transcripts_v39.csv', 'w', encoding='utf-8-sig', newline='') as 
         w.writerow(r)
 print(f'transcribed={len(rows)}', flush=True)
 
-# ---------- 统计 ----------
+# ---------- Statistics ----------
 import pandas as pd
 from scipy.stats import kruskal, wilcoxon
 
 df = pd.DataFrame(rows)
 df = df[df.speech_dur > 0]
 metrics = ['speech_dur', 'onset_latency', 'n_pauses', 'pause_dur', 'max_pause', 'speech_rate']
-print('\n== 策略×条件 中位数 ==', flush=True)
+print('\n== strategy x condition medians ==', flush=True)
 print(df.groupby(['mod', 'code'])[metrics].median().round(3).to_string(), flush=True)
 
 def fdr_bh(p):
@@ -119,7 +119,7 @@ def fdr_bh(p):
         cummin = min(cummin, p[o[i]] * n / (i + 1)); q[o[i]] = cummin
     return q
 
-print('\n== KW 检验（按条件分层）==', flush=True)
+print('\n== KW tests (stratified by condition) ==', flush=True)
 stat_rows = []
 for mod in ['all', 'voice']:
     d = df[df.mod == mod]
@@ -135,7 +135,7 @@ if stat_rows:
         r['q'] = round(float(qv), 4)
     pd.DataFrame(stat_rows).to_csv(FE / 'transcripts_v39_kw.csv', index=False)
 
-print('\n== 被试内 Wilcoxon 配对 ==', flush=True)
+print('\n== within-subject Wilcoxon pairing ==', flush=True)
 pair_rows = []
 for mod in ['all', 'voice']:
     d = df[df.mod == mod]

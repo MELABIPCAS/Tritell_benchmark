@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""将两份标注 Excel 清洗为统一 CSV：修时间格式、记录标注者、去重。"""
+"""Clean the two annotation Excels into a unified CSV: fix time formats, record annotators, deduplicate."""
 import zipfile, re, warnings, csv
 import xml.etree.ElementTree as ET
 import openpyxl
@@ -37,11 +37,11 @@ def read_sheet_xml(path):
     return out
 
 def clean_time(x):
-    """'‘03.06667' / '’06.83334' / '？' / 0.63333 -> 秒(float) 或 None"""
+    """'‘03.06667' / '’06.83334' / '？' / 0.63333 -> seconds (float) or None"""
     if x is None: return None
     s = str(x).strip()
     if s in ('', '？', '?'): return None
-    s = re.sub(r"^[^0-9.\-]+", '', s)   # 去掉前导引号等
+    s = re.sub(r"^[^0-9.\-]+", '', s)   # strip leading quotes etc.
     s = s.rstrip('’‘\'"')
     try: return round(float(s), 5)
     except ValueError: return None
@@ -56,8 +56,8 @@ FIELDS = ['source_file','annotator_sheet','subject_id','strategy','modality',
 
 records = []
 
-# ---- 实验一（openpyxl 可读）----
-wb = openpyxl.load_workbook('周星辰-实验一40人.xlsx', data_only=True)
+# ---- Exp1 (readable by openpyxl) ----
+wb = openpyxl.load_workbook('exp1_40subjects.xlsx', data_only=True)
 for sn in wb.sheetnames:
     ws = wb[sn]
     rows = list(ws.iter_rows(values_only=True))
@@ -66,7 +66,7 @@ for sn in wb.sheetnames:
         sid = norm_subject(r[0])
         if sid is None: continue
         records.append({
-            'source_file': '实验一40人', 'annotator_sheet': sn,
+            'source_file': 'exp1_40subjects', 'annotator_sheet': sn,
             'subject_id': sid, 'strategy': str(r[1] or '').strip(), 'modality': str(r[2] or '').strip(),
             'expr_idx': str(r[3] or '').strip(), 'expr_intensity': str(r[4] or '').strip(),
             'au_list': str(r[5] or '').strip(), 'au_intensity': str(r[6] or '').strip(),
@@ -77,8 +77,8 @@ for sn in wb.sheetnames:
             't_end': clean_time(r[14] if len(r) > 14 else None),
             'note': str(r[15] or '').strip() if len(r) > 15 else ''})
 
-# ---- 实验二（XML 解析）----
-d2 = read_sheet_xml('周星辰实验二76人.xlsx')
+# ---- Exp2 (XML parsing) ----
+d2 = read_sheet_xml('exp2_76subjects.xlsx')
 for sn, rows in d2.items():
     for r in rows[1:]:
         if not r or not r[0]: continue
@@ -86,7 +86,7 @@ for sn, rows in d2.items():
         if sid is None: continue
         r = list(r) + [''] * (16 - len(r))
         records.append({
-            'source_file': '实验二76人', 'annotator_sheet': sn,
+            'source_file': 'exp2_76subjects', 'annotator_sheet': sn,
             'subject_id': sid, 'strategy': str(r[1]).strip(), 'modality': str(r[2]).strip(),
             'expr_idx': str(r[3]).strip(), 'expr_intensity': str(r[4]).strip(),
             'au_list': str(r[5]).strip(), 'au_intensity': str(r[6]).strip(),
@@ -95,9 +95,9 @@ for sn, rows in d2.items():
             'valence': str(r[11]).strip(), 'emotion': str(r[12]).strip(),
             't_start': clean_time(r[13]), 't_end': clean_time(r[14]), 'note': str(r[15]).strip()})
 
-print(f'原始记录数: {len(records)}')
+print(f'raw record count: {len(records)}')
 
-# ---- 去重：除 annotator_sheet 外完全相同的记录 ----
+# ---- Deduplication: records identical except annotator_sheet ----
 seen = {}
 dups = 0
 for rec in records:
@@ -108,25 +108,25 @@ for rec in records:
     else:
         seen[key] = dict(rec)
 clean = list(seen.values())
-print(f'完全重复去除: {dups} 条 -> 剩余 {len(clean)} 条')
+print(f'exact duplicates removed: {dups} -> remaining {len(clean)}')
 
 with open('annotations_unified.csv', 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.DictWriter(f, fieldnames=FIELDS)
     w.writeheader()
     for rec in sorted(clean, key=lambda x: (x['subject_id'], x['source_file'], x['strategy'])):
         w.writerow(rec)
-print('已写出 annotations_unified.csv')
+print('annotations_unified.csv written')
 
-# ---- 快速统计 ----
+# ---- Quick statistics ----
 from collections import Counter
-print('\n按 sheet 覆盖的被试范围:')
+print('\nsubject ranges covered by sheet:')
 cov = {}
 for rec in clean:
     key = (rec['source_file'], rec['annotator_sheet'])
     cov.setdefault(key, set()).add(rec['subject_id'])
 for k, v in sorted(cov.items()):
-    print(f'  {k[0]} / {k[1]}: {len(v)} 人, 编号 {min(v)}-{max(v)}')
-print('\n字段缺失统计:')
+    print(f'  {k[0]} / {k[1]}: {len(v)} subjects, ids {min(v)}-{max(v)}')
+print('\nmissing-field statistics:')
 for fld in ['au_list', 't_start', 't_end', 'valence', 'emotion']:
     miss = sum(1 for r in clean if not str(r[fld]).strip() or str(r[fld]).strip() in ('？', '?', 'None'))
-    print(f'  {fld}: 缺失 {miss}/{len(clean)}')
+    print(f'  {fld}: missing {miss}/{len(clean)}')

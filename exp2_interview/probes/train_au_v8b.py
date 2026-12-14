@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v8b：AU 动态特征（py-feat）在欺骗检测中的利用
-A. face_v7 94d 单独 → T1/T2
-B. face_v7 + 视频片段 融合
-C. face_v7 + 视频 + 音频 + 生理Δ 全融合
-D. 多任务学习：M2-FiLM + AU 标注辅助头（λ=0.3）vs M2 对照
-协议：split_fixed + 5fold
-用法: venv/bin/python train_au_v8b.py <gpu_id>
+"""v8b: using AU dynamic features (py-feat) for deception detection
+A. face_v7 94d alone -> T1/T2
+B. face_v7 + video segment fusion
+C. face_v7 + video + audio + physio-delta full fusion
+D. multi-task learning: M2-FiLM + AU annotation auxiliary head (lambda=0.3) vs M2 control
+protocol: split_fixed + 5fold
+usage: venv/bin/python train_au_v8b.py <gpu_id>
 """
 
 import os
@@ -38,7 +38,7 @@ folds_5 = {int(r['subject_id']): int(r['fold'])
            for r in csv.DictReader(open(WORK / 'splits/split_5fold.csv', encoding='utf-8-sig'))}
 K5 = sorted(set(folds_5.values()))
 
-# AU 标注词表（与 v8a 一致，≥5 次）
+# AU annotation vocabulary (same as v8a, >=5 occurrences)
 segs_meta = list(csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv'.replace('videomae_seg_meta.csv', __import__('os').environ.get('SEG_META', 'videomae_seg_meta.csv')), encoding='utf-8-sig')))
 def split_aus(s):
     return [x.strip() for x in re.split(r'[、,，;；\s]+', s or '') if x.strip()]
@@ -86,7 +86,7 @@ for r in segs_meta:
             auv[AUIDX[a]] = 1.0
     samples.append({'sid': sid, 'code': code, 'mod': sfx, 'face': fv, 'video': vv,
                     'audio': aud, 'physio_d': pd, 'au_label': auv})
-print('样本:', len(samples), flush=True)
+print('samples:', len(samples), flush=True)
 
 def fuse(keys):
     def fn(s):
@@ -125,10 +125,10 @@ def run_sklearn(tag, subset, feat_fn, lmap):
                 accs.append(accuracy_score(y[te], pred)); f1s.append(f1_score(y[te], pred, average='macro'))
             print(f'[{tag}/{cname}/{proto}] n={len(X)} acc={np.mean(accs):.3f}±{np.std(accs):.3f} F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
-# ---- 多任务模型 ----
+# ---- Multi-task model ----
 H = 256
 class FiLM_MT(nn.Module):
-    """M2-FiLM + 可选 AU 辅助头"""
+    """M2-FiLM + optional AU auxiliary head"""
     def __init__(self, dv, dp, nc, n_au, use_au):
         super().__init__()
         self.vp = nn.Linear(dv, H)
@@ -188,15 +188,15 @@ def run_multitask(lmap, use_au, epochs=80, lam=0.3):
                     pred = model(Vt[te], Pt[te])[0].argmax(1).cpu().numpy()
                 seed_a.append(accuracy_score(y[te], pred)); seed_f.append(f1_score(y[te], pred, average='macro'))
             accs.append(np.mean(seed_a)); f1s.append(np.mean(seed_f))
-        tag = 'FiLM+AU辅助' if use_au else 'FiLM对照'
+        tag = 'FiLM+AU-aux' if use_au else 'FiLM-control'
         print(f'[{tag}/{proto}] n={len(sub)} acc={np.mean(accs):.3f}±{np.std(accs):.3f} F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
-for task, lmap in [('T1二分类', LABEL2), ('T2三分类', LABEL3)]:
+for task, lmap in [('T1 binary', LABEL2), ('T2 3-class', LABEL3)]:
     print(f'\n================ {task} ================', flush=True)
-    run_sklearn('A-AU动态单独', samples, fuse(['face']), lmap)
-    run_sklearn('B-AU动态+视频', samples, fuse(['face', 'video']), lmap)
+    run_sklearn('A-AU-dynamic-alone', samples, fuse(['face']), lmap)
+    run_sklearn('B-AU-dynamic+video', samples, fuse(['face', 'video']), lmap)
     allmod = [s for s in samples if s['audio'] is not None and s['physio_d'] is not None]
-    run_sklearn('C-全融合+AU动态', allmod, fuse(['face', 'video', 'audio', 'physio_d']), lmap)
+    run_sklearn('C-full-fusion+AU-dynamic', allmod, fuse(['face', 'video', 'audio', 'physio_d']), lmap)
     run_multitask(lmap, use_au=False)
     run_multitask(lmap, use_au=True)
 

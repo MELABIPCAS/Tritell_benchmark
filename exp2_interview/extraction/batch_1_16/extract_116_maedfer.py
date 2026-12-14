@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""extract_116_maedfer_v62.py：1-16 批次片段级 MAE-DFER（VoxCeleb2 自监督）特征（仅提取）
-模型/预处理照抄 v23：vit_base_dim512_no_depth_patch16_160，depth=16，local_global，
-region token 均值 512d；12 帧重采样 16 帧 resize 160，ImageNet 归一化，半精度
-输入: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg
-输出: features/maedfer_seg/{trial}__seg{N}.npz（emb (512,)，与 17-78 同构）
-用法: /home/lijt/deception_work/venv/bin/python extract_116_maedfer_v62.py <gpu>
+"""extract_116_maedfer_v62.py: batch 1-16 segment-level MAE-DFER (VoxCeleb2 self-supervised) features (extraction only)
+model/preprocessing copied from v23: vit_base_dim512_no_depth_patch16_160, depth=16, local_global,
+region token mean 512d; 12 frames resampled to 16 frames, resize 160, ImageNet normalization, half precision
+input: features/face_crops_224_116_seg/{trial}/seg{N}/f*.jpg
+output: features/maedfer_seg/{trial}__seg{N}.npz (emb (512,), isomorphic to 17-78)
+usage: /home/lijt/deception_work/venv/bin/python extract_116_maedfer_v62.py <gpu>
 """
 
 import os

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""v32: 模块C 多任务协同——情绪作为辅助任务能否增益欺骗检测？
-共享 MLP(256) 主干 + 双头（欺骗 T1/T2 + 情绪3类，缺失情绪样本掩码），
-L = L_dec + λ·L_emo，λ ∈ {0, 0.1, 0.3, 1.0}，类权重 CE，3 seeds，fixed+5fold。
-配置: S0=maedfer_dfew / B1=A3+声学。输出打印 + /home/lijt/v32_results.csv，结尾 V32_DONE
+"""v32: module C multi-task synergy -- does emotion as an auxiliary task benefit deception detection?
+shared MLP(256) trunk + dual heads (deception T1/T2 + emotion 3-class, samples missing emotion are masked),
+L = L_dec + lambda*L_emo, lambda in {0, 0.1, 0.3, 1.0}, class-weighted CE, 3 seeds, fixed+5fold.
+configs: S0=maedfer_dfew / B1=A3+acoustic. Prints output + /home/lijt/v32_results.csv; ends with V32_DONE
 """
 
 import os
@@ -22,7 +22,7 @@ WORK = Path(DECEPTION_WORK)
 FE = WORK / 'features'
 L3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 L2 = {'CS': 0, 'ZQ': 1, 'JQ': 1}
-EMO = {'中性': 0, '高兴': 1, '厌恶': 2}
+EMO = {'neutral': 0, 'happy': 1, 'disgust': 2}
 
 split_fixed = {int(r['subject_id']): r['split']
                for r in csv.DictReader(open(WORK / 'splits/split_fixed.csv', encoding='utf-8-sig'))}
@@ -77,7 +77,7 @@ B = {
     'opensmile': csv_block(FE / 'opensmile_seg.csv', ['seg_id', 'subject_id', 'strategy_code', 'modality']),
 }
 CONFIGS = {'S0-maedfer_dfew': ['maedfer_dfew'],
-           'B1-A3+声学': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile']}
+           'B1-A3+acoustic': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile']}
 
 def build(keys, idx, fit_idx):
     parts = []
@@ -153,8 +153,8 @@ for cfg, keys in CONFIGS.items():
                     fd.append(np.mean(fd_s)); fe.append(np.mean(fe_s))
                 r = (cfg, task, proto, lam, np.mean(fd), np.std(fd), np.mean(fe))
                 rows.append(r)
-                print(f'[{cfg}|{task}|{proto}|λ={lam}] 欺骗F1={np.mean(fd):.4f}±{np.std(fd):.4f} '
-                      f'情绪F1={np.mean(fe):.4f}', flush=True)
+                print(f'[{cfg}|{task}|{proto}|lambda={lam}] deceptionF1={np.mean(fd):.4f}+/-{np.std(fd):.4f} '
+                      f'emotionF1={np.mean(fe):.4f}', flush=True)
 
 with open('/home/lijt/v32_results.csv', 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.writer(f)

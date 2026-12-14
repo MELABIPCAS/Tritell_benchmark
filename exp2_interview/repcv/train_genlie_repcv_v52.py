@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v52：GenLie 10×5 重复 CV 复核（两级门槛第二级）
-对 v50b 的 5fold 显著落后声明做划分稳健性验证：10 个重复 × 5 折被试级随机划分，
-划分由统一生成器产生（seed 9100+r，存 /home/lijt/repcv_partitions.json，
-PECL/基线复核共用同一套）。每拟合 seed=42、300 epochs，协议同 v50b。
-输出：/home/lijt/genlie/oof/GenLie_{task}_repcv:r{R}f{K}_seed42.npz；结尾 GENLIE_REPCV_DONE
-用法: venv/bin/python train_genlie_repcv_v52.py --tasks T1 [--repeats 0-9]
+"""v52: GenLie 10x5 repeated-CV verification (second stage of the two-stage gate)
+split-robustness verification of v50b's significant-lagging claims under 5fold: 10 repeats x 5-fold subject-level random splits,
+splits produced by the unified generator (seed 9100+r, stored in /home/lijt/repcv_partitions.json,
+shared with the PECL/baseline verification). seed=42, 300 epochs per fit, protocol same as v50b.
+output: /home/lijt/genlie/oof/GenLie_{task}_repcv:r{R}f{K}_seed42.npz; ends with GENLIE_REPCV_DONE
+usage: venv/bin/python train_genlie_repcv_v52.py --tasks T1 [--repeats 0-9]
 """
 import os, sys, json, argparse
 import numpy as np
@@ -15,13 +15,13 @@ sys.path.insert(0, '/home/lijt')
 import importlib.util
 _spec = importlib.util.spec_from_file_location('v50b', '/home/lijt/train_genlie_v50b.py')
 v50b = importlib.util.module_from_spec(_spec)
-_orig_argv = sys.argv                 # exec_module 期间屏蔽 argv，随后恢复
+_orig_argv = sys.argv                 # mask argv during exec_module, restore afterwards
 sys.argv = ['x']
 _spec.loader.exec_module(v50b)
 sys.argv = _orig_argv
 
 PART_F = Path('/home/lijt/repcv_partitions.json')
-ALL_SIDS = list(range(17, 79))       # 62 名被试
+ALL_SIDS = list(range(17, 79))       # 62 subjects
 
 def get_partitions():
     if PART_F.exists():

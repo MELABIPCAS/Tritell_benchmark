@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v37：窗口/时序对照探针（清单8/10 的模型侧）
-  W1: 人工标注窗口 MARLIN（464 共同子集）
-  W2: 固定窗口 MARLIN（同被试同视频等长随机窗）
-  S1: 原序 MARLIN（549 子集）
-  S2: 乱帧 MARLIN（同片段帧序打乱，静态外观对照）
-输出 stats_preds/v37_*.npz；结尾 V37_DONE
+"""v37: window/temporal control probes (model side of checklist items 8/10)
+  W1: manually annotated-window MARLIN (464 common subset)
+  W2: fixed-window MARLIN (equal-length random windows within the same subject's same video)
+  S1: original-order MARLIN (549 subset)
+  S2: shuffled-frame MARLIN (frame order shuffled within the same segments; static-appearance control)
+outputs stats_preds/v37_*.npz; ends with V37_DONE
 """
 
 import os

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""实验一 事件级窗口 VideoMAE 特征（v1 标注 401 事件）
-- 动态事件：按标注窗口 [t_start, t_end]（秒）内均匀抽 16 帧成 tube
-- 静态事件：直接复制该文件整段伪 tube 特征（feats_videomae{,_large} 已有）
-用法: CUDA_VISIBLE_DEVICES=0 python extract_exp1_events_videomae.py base
+"""Exp1 event-level window VideoMAE features (v1 annotations, 401 events)
+- dynamic events: uniformly sample 16 frames within the annotated window [t_start, t_end] (seconds) into a tube
+- static events: directly copy the whole pseudo-tube feature of that file (already in feats_videomae{,_large})
+usage: CUDA_VISIBLE_DEVICES=0 python extract_exp1_events_videomae.py base
       CUDA_VISIBLE_DEVICES=1 python extract_exp1_events_videomae.py large
-输出: /home/lijt/exp1/feats_events_videomae{,_large}/{event_id}.npy
-结尾 EXP1_EVENTS_VIDEOMAE_DONE
+output: /home/lijt/exp1/feats_events_videomae{,_large}/{event_id}.npy
+ends with EXP1_EVENTS_VIDEOMAE_DONE
 """
 
 import os
@@ -71,9 +71,9 @@ for k, r in em.iterrows():
         with torch.no_grad():
             h = model(**inp).last_hidden_state
         if which == 'large':
-            feat = torch.cat([h.mean(1), h.std(1)], dim=-1).squeeze(0).cpu().numpy()  # 2048 mean+std，与整段/实验二一致
+            feat = torch.cat([h.mean(1), h.std(1)], dim=-1).squeeze(0).cpu().numpy()  # 2048 mean+std, same as whole-segment/Exp2
         else:
-            feat = h[:, 0].cpu().numpy().squeeze(0)  # base: CLS 768，与整段一致
+            feat = h[:, 0].cpu().numpy().squeeze(0)  # base: CLS 768, same as the whole-segment version
         np.save(out_f, feat.astype(np.float32))
         n_done += 1
     except Exception as e:

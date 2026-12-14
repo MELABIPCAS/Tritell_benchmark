@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v20b：BCDNN/BDCNN（Block Division CNN, TMM 2023）适配本数据集
-输入：共享光流缓存 features/flow_full/*.npz 的 u/v/os（minmax→[0,1]，复制 3 通道）
-     + vis（HSV 光流可视化 /255），共 4 路 (3,120,120)，与官方 train_split.py 一致
-模型：models/BDCNN.py BDCNN(size=10)（官方默认 size=10）+ Linear(128, nc)
-说明：官方训练搭配 ISDA 隐式数据增强，此处先用类权重 CE（与其余实验口径一致），ISDA 留作消融
-训练：Adam lr=1e-4 wd=1e-4，100 epochs，batch 64，3 seeds
-任务：T1/T2/情绪 × fixed/5fold；结尾 BCDNN_DONE
-用法: venv/bin/python train_bcdnn_v20b.py <gpu>
+"""v20b: BCDNN/BDCNN (Block Division CNN, TMM 2023) adapted to this dataset
+input: u/v/os from the shared optical-flow cache features/flow_full/*.npz (minmax->[0,1], duplicated to 3 channels)
+     + vis (HSV optical-flow visualization /255), 4 channels total (3,120,120), same as official train_split.py
+model: models/BDCNN.py BDCNN(size=10) (official default size=10) + Linear(128, nc)
+note: the official training pairs ISDA implicit data augmentation; here we use class-weighted CE first (consistent with the rest of the experiments), leaving ISDA for ablation
+training: Adam lr=1e-4 wd=1e-4, 100 epochs, batch 64, 3 seeds
+tasks: T1/T2/emotion x fixed/5fold; ends with BCDNN_DONE
+usage: venv/bin/python train_bcdnn_v20b.py <gpu>
 """
 
 import os
@@ -126,7 +126,7 @@ def run_task(tag, labels, num_classes):
               f'F1={np.mean(f1s):.3f}±{np.std(f1s):.3f}', flush=True)
 
 
-# ---- v48：配对任务（CSvsZQ / ZQvsJQ），复用上方 run_task 与数据装配 ----
+# ---- v48: pairwise tasks (CSvsZQ / ZQvsJQ), reusing run_task and data assembly above ----
 for pair_name, (ca, cb) in [('CSvsZQ', ('CS', 'ZQ')), ('ZQvsJQ', ('ZQ', 'JQ'))]:
     idx = [i for i, s in enumerate(samples) if s['code'] in (ca, cb)]
     X_all, samples_all = X, samples

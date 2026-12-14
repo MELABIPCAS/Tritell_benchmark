@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""基线 v4：
-A. 静息归一化生理特征（Δ = 任务态 - 被试静息均值）消融
-B. 时长混淆控制：时长单独分类 / 视频特征+时长
-协议: split_fixed + 5fold + LOSO(LogReg/SVM)
+"""Baseline v4:
+A. rest-normalized physio features (delta = task state - subject rest mean) ablation
+B. duration confound control: duration alone / video features+duration
+protocol: split_fixed + 5fold + LOSO (LogReg/SVM)
 """
 
 import os
@@ -32,7 +32,7 @@ folds_5 = {int(r['subject_id']): int(r['fold'])
 K5 = sorted(set(folds_5.values()))
 loso_rows = list(csv.DictReader(open(WORK / 'splits/split_loso.csv', encoding='utf-8-sig')))
 
-# ---------- 生理（原始 + 静息归一化Δ） ----------
+# ---------- Physio (raw + rest-normalized delta) ----------
 physio = {}
 pkeys = None
 with open(WORK / 'features/physio_features.csv', encoding='utf-8-sig') as f:
@@ -42,13 +42,13 @@ with open(WORK / 'features/physio_features.csv', encoding='utf-8-sig') as f:
         vec = np.array([float(r[k]) if r[k] not in ('', None) else 0.0 for k in pkeys], dtype=np.float32)
         physio[(int(r['subject_id']), r['strategy_code'], r['modality'])] = vec
 
-# 每个被试的静息基线 = 该被试所有 JX 记录的均值
+# each subject's rest baseline = the mean of all that subject's JX records
 rest_sum, rest_cnt = defaultdict(lambda: np.zeros(len(pkeys), dtype=np.float64)), Counter()
 for (sid, code, mod), v in physio.items():
     if code == 'JX':
         rest_sum[sid] += v; rest_cnt[sid] += 1
 rest = {sid: (rest_sum[sid] / rest_cnt[sid]).astype(np.float32) for sid in rest_sum}
-print(f'静息基线被试数: {len(rest)}', flush=True)
+print(f'subjects with rest baseline: {len(rest)}', flush=True)
 
 def physio_delta(sid, code, mod):
     v = physio.get((sid, code, mod))
@@ -63,7 +63,7 @@ def load(p):
     except Exception:
         return None
 
-# ---------- 片段时长 ----------
+# ---------- Segment duration ----------
 seg_dur = {}
 for r in csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv'.replace('videomae_seg_meta.csv', __import__('os').environ.get('SEG_META', 'videomae_seg_meta.csv')), encoding='utf-8-sig')):
     seg_dur[r['seg_id']] = float(r['t_end']) - float(r['t_start'])
@@ -100,7 +100,7 @@ for npy in sorted((WORK / 'features/wavlm/standalone/17-78').rglob('*.npy')):
                     'audio_voice': load(npy),
                     'physio': physio.get((sid, code, 'voice')), 'physio_d': physio_delta(sid, code, 'voice'),
                     'dur': None})
-print('样本分布:', dict(Counter(s['kind'] for s in samples)), flush=True)
+print('sample distribution:', dict(Counter(s['kind'] for s in samples)), flush=True)
 
 def fuse(mods):
     def fn(s):
@@ -118,17 +118,17 @@ vseg = [s for s in samples if s['kind'] == 'video_seg']
 avoice = [s for s in samples if s['kind'] == 'audio_voice']
 
 CONFIGS = [
-    ('生理-原始', [s for s in samples if s.get('physio') is not None], fuse(['physio'])),
-    ('生理-静息Δ', [s for s in samples if s.get('physio_d') is not None], fuse(['physio_d'])),
-    ('融合-纯语音+生理原始', avoice, fuse(['audio_voice', 'physio'])),
-    ('融合-纯语音+生理Δ', avoice, fuse(['audio_voice', 'physio_d'])),
-    ('融合-片段视+生理原始', vseg, fuse(['video', 'physio'])),
-    ('融合-片段视+生理Δ', vseg, fuse(['video', 'physio_d'])),
-    ('融合-整段视+音轨+生理原始', vwhole, fuse(['video', 'audio_vt', 'physio'])),
-    ('融合-整段视+音轨+生理Δ', vwhole, fuse(['video', 'audio_vt', 'physio_d'])),
-    ('时长-单独', vseg, fuse(['dur'])),
-    ('视频片段+时长', vseg, fuse(['video', 'dur'])),
-    ('视频片段-对照', vseg, fuse(['video'])),
+    ('physio-raw', [s for s in samples if s.get('physio') is not None], fuse(['physio'])),
+    ('physio-rest-delta', [s for s in samples if s.get('physio_d') is not None], fuse(['physio_d'])),
+    ('fusion-voice-only+physio raw', avoice, fuse(['audio_voice', 'physio'])),
+    ('fusion-voice-only+physio delta', avoice, fuse(['audio_voice', 'physio_d'])),
+    ('fusion-segment video+physio raw', vseg, fuse(['video', 'physio'])),
+    ('fusion-segment video+physio delta', vseg, fuse(['video', 'physio_d'])),
+    ('fusion-whole video+audio track+physio raw', vwhole, fuse(['video', 'audio_vt', 'physio'])),
+    ('fusion-whole video+audio track+physio delta', vwhole, fuse(['video', 'audio_vt', 'physio_d'])),
+    ('duration-alone', vseg, fuse(['dur'])),
+    ('video segment+duration', vseg, fuse(['video', 'dur'])),
+    ('video segment-control', vseg, fuse(['video'])),
 ]
 
 def build_xy(subset, feat_fn, label_map):
@@ -184,7 +184,7 @@ def loso_iter():
     for r in loso_rows:
         yield {int(x) for x in r['train_subjects'].split(';')}, {int(r['test_subject'])}
 
-for task, lmap in [('T1二分类', LABEL2), ('T2三分类', LABEL3)]:
+for task, lmap in [('T1 binary', LABEL2), ('T2 3-class', LABEL3)]:
     for proto, it_fn, wmlp in [('fixed', fixed_iter, True), ('5fold', folds_5_iter, True), ('LOSO', loso_iter, False)]:
         print(f'\n================ {task} / {proto} ================', flush=True)
         for name, subset, fn in CONFIGS:

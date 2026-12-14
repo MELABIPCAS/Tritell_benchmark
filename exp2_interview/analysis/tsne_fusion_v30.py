@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""v30: 声学/生理/AU/融合特征(A2/B1/B3) 的 t-SNE + 轮廓系数，口径同 v25/v29。
-输出 /home/lijt/tsne_coords_v30.csv 与 /home/lijt/separability_v30.csv
+"""v30: t-SNE + silhouette scores for acoustic / physio / AU / fusion features (A2/B1/B3); protocol same as v25/v29.
+outputs /home/lijt/tsne_coords_v30.csv and /home/lijt/separability_v30.csv
 """
 
 import os
@@ -69,15 +69,15 @@ blocks = {
 
 CONFIGS = {
     'AU': ['AU'],
-    'openSMILE(声学)': ['opensmile'],
-    '生理': ['physio'],
-    'A2-视觉4路': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew'],
-    'B1-A3+声学': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile'],
-    'B3-A3+声学+生理': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile', 'physio'],
+    'openSMILE (acoustic)': ['opensmile'],
+    'physio': ['physio'],
+    'A2-visual4': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew'],
+    'B1-A3+acoustic': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile'],
+    'B3-A3+acoustic+physio': ['marlin', 'maedfer', 'hsem_emb', 'maedfer_dfew', 'AU', 'opensmile', 'physio'],
 }
 
 L3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
-KEEP_EMO = {'中性': 0, '高兴': 1, '厌恶': 2}
+KEEP_EMO = {'neutral': 0, 'happy': 1, 'disgust': 2}
 
 f1 = open('/home/lijt/tsne_coords_v30.csv', 'w', newline='', encoding='utf-8-sig')
 w1 = csv.writer(f1)
@@ -92,7 +92,7 @@ for disp, keys_needed in CONFIGS.items():
     parts = []
     for k in keys_needed:
         B = np.vstack([blocks[k][i] for i in valid])
-        parts.append(StandardScaler().fit_transform(B))  # 可视化口径：全体 z-score
+        parts.append(StandardScaler().fit_transform(B))  # visualization protocol: z-score over all samples
     X = np.concatenate(parts, axis=1)
     perp = min(30, len(X) - 1)
     Z = TSNE(n_components=2, perplexity=perp, init='pca', random_state=42,

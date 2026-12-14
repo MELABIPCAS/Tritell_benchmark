@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v53：PECL T2 的 10×5 重复 CV 复核（两级门槛第二级）
-仅复核 v49 唯一 CI 显著的 5fold 声明（T2 落后 S0-maedfer_dfew）。
-划分与 v52 GenLie 复核共用 /home/lijt/repcv_partitions.json（seed 9100+r）。
-复用 v49 的模型/数据集/训练（run_split），lr=1e-3、30 epochs、seed 42。
-输出：/home/lijt/pecl/oof/PECL_T2_repcv:r{R}f{K}_seed42.npz；结尾 PECL_REPCV_DONE
-用法: venv/bin/python train_pecl_repcv_v53.py --range 0-24
+"""v53: PECL T2 10x5 repeated-CV verification (second stage of the two-stage gate)
+only the single CI-significant 5fold claim of v49 is verified (T2 lagging S0-maedfer_dfew).
+splits shared with the v52 GenLie verification: /home/lijt/repcv_partitions.json (seed 9100+r).
+reuse v49's model/dataset/training (run_split), lr=1e-3, 30 epochs, seed 42.
+output: /home/lijt/pecl/oof/PECL_T2_repcv:r{R}f{K}_seed42.npz; ends with PECL_REPCV_DONE
+usage: venv/bin/python train_pecl_repcv_v53.py --range 0-24
 """
 import os, sys, csv, json, argparse
 import numpy as np
@@ -40,10 +40,10 @@ def get_partitions():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--range', type=str, default='0-49',
-                    help='拟合序号区间（r*5+k 的扁平索引），含端点')
+                    help='fit index range (flat index of r*5+k), inclusive of endpoints')
     args = ap.parse_args()
     parts = get_partitions()
-    # T2 全集 = 既有 5fold 协议 CSV 的测试集并集（278 段，含标签）
+    # T2 full set = union of the test sets in the existing 5fold protocol CSVs (278 segments, with labels)
     universe = {}
     for k in range(5):
         for r_ in csv.DictReader(open(v49.PROTO / 'T2' / f'fold{k}__test.csv', encoding='utf-8')):

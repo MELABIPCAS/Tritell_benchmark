@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""v42b：纯陈述窗口 openSMILE 特征（eGeMAPSv02 functionals, 88d）
-输入：audio16k/statement_windows/{all,voice}/{sid}-{code}-{mod}-stmt.wav
-输出：features/opensmile_stmt.csv（trial, sid, code, mod, dur, 88 维特征）
-结尾 V42B_DONE
-用法: echo melab123 | sudo -S venv/bin/python extract_opensmile_stmt_v42b.py（CPU）
+"""v42b: openSMILE features of statement-only windows (eGeMAPSv02 functionals, 88d)
+input: audio16k/statement_windows/{all,voice}/{sid}-{code}-{mod}-stmt.wav
+output: features/opensmile_stmt.csv (trial, sid, code, mod, dur, 88-dim features)
+ends with V42B_DONE
+usage: echo melab123 | sudo -S venv/bin/python extract_opensmile_stmt_v42b.py (CPU)
 """
 
 import os

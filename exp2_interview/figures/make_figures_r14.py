@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""fig_r14：ASR 内容级声学统计（发言时长/响应延迟/语速）× 欺骗策略
-数据：data_checklist/transcripts_v39.csv（v39，364 试次，whisper large-v3）
-版式：2 行（all / voice 条件）× 3 列指标，被试均值箱线+散点，标注 CS vs ZQ 的 Wilcoxon 检验。
+import os
+"""fig_r14: ASR content-level acoustic statistics (speaking duration / response latency / speech rate) x deception strategy
+data: data_checklist/transcripts_v39.csv (v39, 364 trials, whisper large-v3)
+layout: 2 rows (all / voice conditions) x 3 metric columns, subject-mean boxplots + scatter, with CS vs ZQ Wilcoxon tests annotated.
 """
 import sys
 from pathlib import Path
@@ -14,21 +15,21 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.stats import wilcoxon
 
-WS = Path(r'D:\周星辰老师\21-04-40-637ec2ad')
+WS = Path(os.environ.get('BENCH_WORK', '.'))
 df = pd.read_csv(WS / 'data_checklist' / 'transcripts_v39.csv', encoding='utf-8-sig')
-# 剔除 3 个被主试指导语污染的 voice 试次（speech_dur 38–100s，非被试陈述行为）
+# Exclude 3 voice trials contaminated by experimenter instructions (speech_dur 38-100s, not subject statement behavior)
 n0 = len(df)
 df = df[df['speech_dur'] <= 10]
-print(f'剔除污染试次 {n0 - len(df)}，剩余 {len(df)}')
+print(f'excluded contaminated trials {n0 - len(df)}, remaining {len(df)}')
 
-STRAT = {'CS': ('诚实 CS', '#4C72B0'), 'ZQ': ('说真话欺骗 ZQ', '#DD8452'), 'JQ': ('说假话欺骗 JQ', '#C44E52')}
-METRICS = [('speech_dur', '发言时长 (s)'), ('onset_latency', '响应延迟 (s)'), ('speech_rate', '语速 (字/s)')]
-MODS = [('all', '全部模态条件（all）'), ('voice', '语音条件（voice）')]
+STRAT = {'CS': ('HTT (honest truth-telling)', '#4C72B0'), 'ZQ': ('deceptive truth-telling (DTT)', '#DD8452'), 'JQ': ('falsehood-based deception (FBD)', '#C44E52')}
+METRICS = [('speech_dur', 'speaking duration (s)'), ('onset_latency', 'response latency (s)'), ('speech_rate', 'speech rate (chars/s)')]
+MODS = [('all', 'all modality conditions (all)'), ('voice', 'voice condition (voice)')]
 
 fig, axes = plt.subplots(2, 3, figsize=(13.5, 7.6))
 for row, (mod, mod_lab) in enumerate(MODS):
     sub = df[df['mod'] == mod]
-    # 被试×策略 中位数（与 v39b 统计口径一致）
+    # subject x strategy median (same statistics protocol as v39b)
     agg = sub.groupby(['sid', 'code'])[['speech_dur', 'onset_latency', 'speech_rate']].median().reset_index()
     for col, (mkey, mlab) in enumerate(METRICS):
         ax = axes[row, col]
@@ -42,7 +43,7 @@ for row, (mod, mod_lab) in enumerate(MODS):
         for i, (c, (lab, colr)) in enumerate(STRAT.items()):
             x = rng.normal(i + 1, 0.055, len(data[i]))
             ax.scatter(x, data[i], s=11, c=colr, alpha=0.75, edgecolors='none', label=lab)
-        # CS vs ZQ Wilcoxon（被试配对）
+        # CS vs ZQ Wilcoxon (subject-paired)
         a = agg[agg['code'] == 'CS'].set_index('sid')[mkey]
         b = agg[agg['code'] == 'ZQ'].set_index('sid')[mkey]
         common = a.index.intersection(b.index)
@@ -64,8 +65,8 @@ for row, (mod, mod_lab) in enumerate(MODS):
         ax.grid(axis='y', alpha=0.25, lw=0.6)
         ax.set_axisbelow(True)
 
-fig.suptitle('图R14  陈述内容受控下的内容级声学统计（每试次陈述恒为"这张牌是安全的"，被试×策略中位数；\n'
-             '剔除 3 个含主试指导语的污染试次）voice 条件效应最强：ZQ 发言更长、语速更慢、响应更迟——"说真话误导"的言语行为代价',
+fig.suptitle('Fig R14  content-level acoustic statistics with statement content controlled (statement is always "this card is safe"; subject x strategy medians;\n'
+             '3 contaminated trials with experimenter instructions removed) the voice condition shows the strongest effect: ZQ speaks longer, slower, and responds later -- the speech-behavior cost of "truthful misleading"',
              fontsize=12.5, fontweight='bold')
 fig.tight_layout(rect=[0, 0, 1, 0.90])
 fig.savefig(WS / 'figures' / 'fig_r14_speech_content.png', dpi=300, bbox_inches='tight')

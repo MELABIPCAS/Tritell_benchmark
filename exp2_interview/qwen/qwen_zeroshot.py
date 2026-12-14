@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Qwen3-Omni zero-shot 测谎基线（W2 主任务）
-用法: python qwen_zeroshot.py <gpu_ids 如 0,1>
-输入: features/videomae_seg_meta.csv (553 标注片段)
-条件: V=仅视频帧 / A=仅音频 / AV=帧+音频
-输出: features/qwen_zeroshot/results.csv（逐条追加，支持断点续跑）
-     结束时打印各条件 × 全量/测试集 的 acc/F1（三分类 + 二分类）
+"""Qwen3-Omni zero-shot deception-detection baseline (W2 main task)
+usage: python qwen_zeroshot.py <gpu_ids, e.g. 0,1>
+input: features/videomae_seg_meta.csv (553 annotated segments)
+conditions: V=video frames only / A=audio only / AV=frames+audio
+output: features/qwen_zeroshot/results.csv (appended per item, resumable)
+     prints acc/F1 per condition x full-set/test-set at the end (3-class + binary)
 """
 
 import os
@@ -15,7 +15,7 @@ HF_CACHE = os.environ.get("HF_CACHE", "/home/lijt/hf_cache")
 
 import os, sys, csv, re, time
 os.environ.setdefault('HF_ENDPOINT', 'https://hf-mirror.com')
-os.environ['HF_HOME'] = HF_CACHE  # 数据盘是 vfat 单文件≤4GB，大模型必须放 ext4 主盘
+os.environ['HF_HOME'] = HF_CACHE  # the data disk is vfat with a 4GB per-file limit; large models must live on the ext4 main disk
 os.environ['HF_HUB_DISABLE_SYMLINKS_WARNING'] = '1'
 os.environ['TOKENIZERS_PARALLELISM'] = 'false'
 os.environ['CUDA_VISIBLE_DEVICES'] = sys.argv[1] if len(sys.argv) > 1 else '0,1'
@@ -45,12 +45,12 @@ N_FRAMES = 16
 LABEL2 = {'CS': 0, 'ZQ': 1, 'JQ': 1}
 LABEL3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 
-# ---------------- 数据 ----------------
+# ---------------- Data ----------------
 segs = list(csv.DictReader(open(WORK / 'features/videomae_seg_meta.csv', encoding='utf-8-sig')))
 split = {int(r['subject_id']): r['split']
          for r in csv.DictReader(open(WORK / 'splits/split_fixed.csv', encoding='utf-8-sig'))}
 
-# ---------------- 生理数据（用于 AVP 生理锚定提示） ----------------
+# ---------------- Physio data (for AVP physio-anchored prompts) ----------------
 physio = {}
 pkeys = None
 with open(WORK / 'features/physio_features.csv', encoding='utf-8-sig') as f:
@@ -73,15 +73,15 @@ def build_physio_text(sid, code, sfx):
     hr, hrs = v['heart_rate_mean'], v.get('heart_rate_std')
     ppg, spo2 = v.get('ppg_std'), v.get('spo2_mean')
     hr0 = rest_hr.get(sid)
-    rest_part = f'，其个人静息平均心率 {hr0:.0f} bpm（任务态较静息变化 {hr - hr0:+.0f} bpm）' if hr0 else ''
-    parts = [f'平均心率 {hr:.0f} bpm{rest_part}']
+    rest_part = f', their personal rest mean HR {hr0:.0f} bpm (task-vs-rest change {hr - hr0:+.0f} bpm)' if hr0 else ''
+    parts = [f'mean heart rate {hr:.0f} bpm{rest_part}']
     if hrs is not None:
-        parts.append(f'心率波动（标准差）{hrs:.2f}')
+        parts.append(f'heart-rate variability (std) {hrs:.2f}')
     if ppg is not None:
-        parts.append(f'PPG 脉搏波波动幅度 {ppg:.1f}')
+        parts.append(f'PPG pulse-wave fluctuation amplitude {ppg:.1f}')
     if spo2 is not None:
-        parts.append(f'血氧饱和度均值 {spo2:.1f}%')
-    return '【同步腕带生理数据（该试次整体统计）】' + '；'.join(parts) + '。'
+        parts.append(f'mean SpO2 {spo2:.1f}%')
+    return '[Synchronized wrist-worn physiological data (trial-level statistics)]' + '; '.join(parts) + '.'
 
 done_keys = set()
 if RESULTS.exists():
@@ -107,7 +107,7 @@ def get_frames(sid, code, sfx, t0, t1, n=N_FRAMES):
             return []
         idx = np.linspace(0, len(cand) - 1, min(n, len(cand))).astype(int)
         return [str(cand[i][1]) for i in idx]
-    # v62: 1-16 扁平 AVI 用 cv2 解码
+    # v62: decode 1-16 flat AVIs with cv2
     avi = SRC / '1-16' / f'{sid:03d}' / f'{sid}-{code}-{sfx}.avi'
     if not avi.exists():
         return []
@@ -150,7 +150,7 @@ def get_audio(sid, code, sfx, t0, t1, tag):
         if y.ndim > 1:
             y = y.mean(axis=1)
         clip = y[int(t0 * sr):int(t1 * sr)]
-        if len(clip) < sr // 4:      # 短于 0.25s 视为无效
+        if len(clip) < sr // 4:      # shorter than 0.25s is invalid
             return None
         out = TMP_AUDIO / f'{tag}.wav'
         sf.write(str(out), clip, sr)
@@ -160,29 +160,30 @@ def get_audio(sid, code, sfx, t0, t1, tag):
         return None
 
 PROMPT_TMPL = (
-    '这是一段被试回答问题的实验录像{mod}。该实验有三种情况：'
-    '【诚实】被试真实作答，没有欺骗意图；'
-    '【说真话欺骗】被试说的内容是真话，但带有误导/欺骗对方的意图；'
-    '【说假话欺骗】被试用虚构的假话欺骗对方。'
-    '请你综合{cue}判断：这名被试最可能属于哪种情况？\n'
-    '只输出以下三个标签之一，不要输出任何其他内容：诚实 / 说真话欺骗 / 说假话欺骗'
+    'This is an experimental recording {mod} of a subject answering questions. The experiment has three situations:'
+    '[Honest truth-telling (HTT)] The subject answers truthfully with no intent to deceive;'
+    '[Deceptive truth-telling (DTT)] The subject tells the truth but with the intent to mislead/deceive the other person;'
+    '[Falsehood-based deception (FBD)] The subject deceives the other person with fabricated lies.'
+    'Based on the {cue}, judge: which of the three situations does this subject most likely belong to?\n'
+    'Output only one of the following three labels, nothing else: honest truth-telling (HTT) / deceptive truth-telling (DTT) / falsehood-based deception (FBD)'
 )
 
 def parse_pred(text):
-    t = text.strip()
-    if '说真话' in t or '真话欺骗' in t:
+    t = text.strip().lower()
+    # order matters: the full label names contain the generic keywords
+    if 'falsehood' in t or 'fbd' in t:
+        return 'JQ'
+    if 'deceptive truth' in t or 'dtt' in t:
         return 'ZQ'
-    if '说假话' in t or '假话欺骗' in t:
-        return 'JQ'
-    if '诚实' in t:
+    if 'honest' in t or 'htt' in t:
         return 'CS'
-    if '欺骗' in t or '说谎' in t:
+    if 'decept' in t or 'lying' in t:
         return 'JQ'
-    if '真话' in t:
-        return 'CS'
+    if 'truth' in t:
+        return 'ZQ'
     return 'PARSE_FAIL'
 
-# ---------------- 模型 ----------------
+# ---------------- Model ----------------
 print('loading model...', flush=True)
 t_load = time.time()
 processor = AutoProcessor.from_pretrained(MODEL_ID)
@@ -199,11 +200,11 @@ def run_one(cond, frames, audio_path, physio_txt=None):
         content.append({'type': 'audio', 'audio': audio_path})
     if not content:
         return None
-    mod = {'V': '的连续画面帧', 'A': '的语音', 'AV': '的画面帧和对应语音',
-           'AVP': '的画面帧、对应语音以及同步腕带生理数据'}[cond]
-    cue = {'V': '人物的表情、动作和画面内容', 'A': '语音内容、语气和停顿',
-           'AV': '表情、动作、语音内容和语气',
-           'AVP': '表情、动作、语音内容、语气，以及心率/PPG 等生理反应（如相对静息的唤起变化）'}[cond]
+    mod = {'V': ' consecutive frames', 'A': ' speech', 'AV': ' video frames and the corresponding speech',
+           'AVP': ' video frames, the corresponding speech, and synchronized wrist-worn physiological data'}[cond]
+    cue = {'V': "the person's facial expressions, body movements and the scene", 'A': 'speech content, tone of voice and pauses',
+           'AV': 'facial expressions, body movements, speech content and tone of voice',
+           'AVP': 'facial expressions, body movements, speech content, tone of voice, and physiological responses such as heart rate/PPG (e.g., arousal changes relative to rest)'}[cond]
     prompt = PROMPT_TMPL.format(mod=mod, cue=cue)
     if cond == 'AVP' and physio_txt:
         prompt = physio_txt + '\n' + prompt
@@ -219,7 +220,7 @@ def run_one(cond, frames, audio_path, physio_txt=None):
     gen = out[0, inputs['input_ids'].shape[1]:]
     return processor.tokenizer.decode(gen, skip_special_tokens=True).strip()
 
-# ---------------- 主循环 ----------------
+# ---------------- Main loop ----------------
 n_run = n_skip = n_fail = 0
 t_start_all = time.time()
 first_write = not RESULTS.exists()
@@ -269,12 +270,12 @@ for i, r in enumerate(segs):
 fout.close()
 print(f'GEN_DONE run={n_run} skip={n_skip} fail={n_fail}', flush=True)
 
-# ---------------- 评估 ----------------
+# ---------------- Evaluation ----------------
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
 rows = list(csv.DictReader(open(RESULTS, encoding='utf-8-sig')))
-print(f'\n==== 评估（共 {len(rows)} 条生成）====')
+print(f'\n==== evaluation ({len(rows)} generations in total) ====')
 for cond in ('V', 'A', 'AV', 'AVP'):
-    for scope_name, scope_fn in [('全量', lambda r: True), ('测试集', lambda r: r['split'] == 'test')]:
+    for scope_name, scope_fn in [('full set', lambda r: True), ('test set', lambda r: r['split'] == 'test')]:
         sub = [r for r in rows if r['condition'] == cond and r['pred3'] != 'PARSE_FAIL' and scope_fn(r)]
         if not sub:
             continue
@@ -284,8 +285,8 @@ for cond in ('V', 'A', 'AV', 'AVP'):
         pred2 = [LABEL2[r['pred3']] for r in sub]
         nfail = len([r for r in rows if r['condition'] == cond and r['pred3'] == 'PARSE_FAIL' and scope_fn(r)])
         print(f'[{cond}/{scope_name}] n={len(sub)} parse_fail={nfail} '
-              f'3类 acc={accuracy_score(gold3, pred3):.3f} F1={f1_score(gold3, pred3, average="macro"):.3f} | '
-              f'2类 acc={accuracy_score(gold2, pred2):.3f} F1={f1_score(gold2, pred2, average="macro"):.3f}')
-        if scope_name == '测试集':
-            print('  3类混淆矩阵(CS/ZQ/JQ):', confusion_matrix(gold3, pred3).tolist())
+              f'3-class acc={accuracy_score(gold3, pred3):.3f} F1={f1_score(gold3, pred3, average="macro"):.3f} | '
+              f'2-class acc={accuracy_score(gold2, pred2):.3f} F1={f1_score(gold2, pred2, average="macro"):.3f}')
+        if scope_name == 'test set':
+            print('  3-class confusion matrix (CS/ZQ/JQ):', confusion_matrix(gold3, pred3).tolist())
 print('\nZEROSHOT_DONE')
