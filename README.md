@@ -1,7 +1,7 @@
 # TriTell: A Multimodal Benchmark for Deception Detection Across Three Communication Strategies
 
 Official code and reference results for the TriTell benchmark.
-Raw data (face videos / audio / wrist-worn physiological recordings) are **not** included for privacy and ethics reasons — see [Data access](#6-data-access).
+Raw recordings are subject to a data use agreement. See [Data access](#6-data-access).
 
 ## 1. Two datasets (important: they do NOT overlap)
 
@@ -9,8 +9,8 @@ Raw data (face videos / audio / wrist-worn physiological recordings) are **not**
 |---|---|---|
 | Collected | 2025 | 2021 (Fudan) |
 | Subjects | 76 (ids 2-78; two storage layouts: 17-78 = 61 subjects, 1-16 layout = 15 subjects) | 40 (ids 6-45) |
-| Samples | 466 valid segments (497 annotated events) | 401 events (v1 full annotations) |
-| Modalities | video 30fps + audio 16kHz + wristband physio (17-78 only) | video (**originally silent, no audio track**) |
+| Samples | 466 valid clips (497 annotated events) | 360 samples (401 annotated events) |
+| Modalities | Video (30 fps), audio (16 kHz) and finger-clip pulse oximetry (main batch only) | Photographs and videos without audio tracks |
 | Conditions | all (dynamic speaking) / expression (dynamic silent) / voice (audio only) / JX (rest baseline) | static / dyn_silent / dyn_speech |
 | Strategies | CS=HTT (honest truth-telling) / ZQ=DTT (deceptive truth-telling) / JQ=FBD (falsehood-based deception) | same strategy scheme, independently annotated |
 
@@ -45,7 +45,7 @@ Exp2 (subjects 2-78 combined, frozen features + LogReg / shallow probes):
 - Main-table best: **B1 (A3+acoustic), T1 .548**; CSvsZQ **B3 .635** (fixed .791);
   repcv B3 CSvsZQ **.618+/-.059** (`results/exp2_interview/repcv_final_10x5.csv`).
 - FiLMseg (n=366, v62f protocol): T1 5-fold .556 (`probes/train_aligned_film_v16.py`).
-- Qwen3-Omni zero-shot: best in the audio condition (test binary .554); video-only .292.
+- Qwen3-Omni on 24 matched clips from seven participants (binary / three-strategy macro-F1) scored .374 / .267 with audio alone and .226 / .151 with audiovisual input. Audiovisual LoRA scored .413 / .313. Run `python exp2_interview/analysis/check_qwen_matched.py` to reproduce both matched subsets.
 - Adapted methods (GenLie / PECL / AFFAKT): GenLie collapses (balAcc~0.5), PECL only ties on T1,
   AFFAKT lags on all tasks — none beats frozen features + shallow probes.
 - End-to-end micro-expression methods (v48, six methods): none beats frozen features + probes;
@@ -136,9 +136,12 @@ python exp2_interview/extraction/extract_pyfeat_au.py
 python exp2_interview/extraction/extract_physio_seg.py   # physio (17-78 only)
 python exp2_interview/extraction/batch_1_16/extract_116_videomae.py 0   # same for the 1-16 layout
 
-# 2) main-table probes (v62 protocol; per-sample out-of-fold predictions)
-python exp2_interview/probes/stats_main_v62.py 0
-#    -> features/stats_preds/v62_*.npz; compare with results/exp2_interview/v62_model_metrics.csv
+# 2) Place both manifests under $DECEPTION_WORK/features. Use 466 and 369 rows respectively.
+SEG_META=videomae_seg_meta.csv TAG=ball_ python exp2_interview/probes/stats_main_v62.py 0
+SEG_META=videomae_seg_meta_1778.csv TAG=b1778_ python exp2_interview/probes/stats_main_v62.py 0
+# Compare pooled out-of-fold scores on matched clips with ball_model_metrics.csv
+# and b1778_model_metrics.csv, respectively. Legacy v62_* CSVs duplicate b1778_*.
+# Console fold means use available samples and differ from pooled scores.
 
 # 3) repcv / FiLM / cross-layout controls
 python exp2_interview/repcv/run_baseline_repcv_v54.py
@@ -162,23 +165,20 @@ After a run, compare your outputs against the same-named CSVs under `results/`
 
 ## 6. Data access
 
-- Raw subject data (videos, audio, physiological recordings) will be  **publicly released**. For academic use, contact the authors to sign a
-  data-use agreement.
-- Non-sensitive metadata is shipped under `results/`: `annotations_exp1_v1_401.csv`,
-  `split_fixed.csv`, `split_5fold.csv`, `exp1_event_meta.csv`, etc.
-- Without raw data you can still align every paper table using the reference CSVs.
-- Note on `results/*/qwen_*.csv`: the `raw_output` column preserves the models' original
-  (Chinese) raw responses verbatim as artifacts; all labels/headers are in English.
+- Benchmark code is public. To request recordings for research, contact the authors and submit a signed data use agreement. Access and redistribution are subject to the agreement.
+- For Part A event extraction, set `EXP1_MEDIA_ROOT` to the authorized media directory containing the relative paths in `exp1_event_meta.csv`.
+- The Part B zero-shot file contains 255 test predictions and omits training records and free-text responses. The matched evaluations use the intersection of clip IDs across the required conditions.
 
 ## 7. Citation
 
 ```bibtex
-@inproceedings{tritell2026,
+@misc{tritell2026,
   title     = {TriTell: A Multimodal Benchmark for Deception Detection
                Across Three Communication Strategies},
   author    = {Zhou, Xingchen and Li, Jingting and Qian, Yu and Wang, Su-Jing},
-  booktitle = {(venue TBD)},
-  year      = {2027}
+  howpublished = {GitHub repository},
+  url       = {https://github.com/MELABIPCAS/Tritell_benchmark},
+  year      = {2026}
 }
 ```
 

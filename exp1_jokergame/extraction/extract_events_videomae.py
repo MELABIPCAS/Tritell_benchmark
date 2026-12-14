@@ -66,7 +66,7 @@ for k, r in em.iterrows():
             np.save(out_f, feat)
             n_copy += 1
             continue
-        frames = frames_from_window(r.file_path, float(r.t_start), float(r.t_end), N_FRAMES)
+        frames = frames_from_window(os.path.join(os.environ.get("EXP1_MEDIA_ROOT", "."), r.file_path), float(r.t_start), float(r.t_end), N_FRAMES)
         inp = processor(frames, return_tensors='pt').to(DEV)
         with torch.no_grad():
             h = model(**inp).last_hidden_state

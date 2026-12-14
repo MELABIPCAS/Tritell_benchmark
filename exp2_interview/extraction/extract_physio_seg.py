@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """v12: segment-level physio feature re-slicing (time-axis aligned)
-the wristband txt uses epoch-second timestamps; timestamp.txt maps video frame number -> epoch.
+the finger clip txt uses epoch-second timestamps; timestamp.txt maps video frame number -> epoch.
 for each annotated segment window [t_start, t_end], slice HR/PPG/SpO2 subsequences and compute statistics,
 also report the delta relative to that subject's JX rest mean.
 output: features/physio_seg_features.csv

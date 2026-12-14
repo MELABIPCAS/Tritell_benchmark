@@ -152,14 +152,14 @@ if len(est) >= 10:
     axes[0].scatter(gt, est, s=14, alpha=0.6)
     lim = [min(gt.min(), est.min()) - 3, max(gt.max(), est.max()) + 3]
     axes[0].plot(lim, lim, 'r--', lw=1)
-    axes[0].set_xlabel('Wristband HR (bpm)'); axes[0].set_ylabel('rPPG HR (bpm)')
-    axes[0].set_title(f'rPPG v2 vs wristband (r={pr:.2f}, MAE={mae:.1f})')
+    axes[0].set_xlabel('Finger clip HR (bpm)'); axes[0].set_ylabel('rPPG HR (bpm)')
+    axes[0].set_title(f'rPPG v2 vs finger clip (r={pr:.2f}, MAE={mae:.1f})')
     mean = (gt + est) / 2; diff = est - gt
     axes[1].scatter(mean, diff, s=14, alpha=0.6)
     axes[1].axhline(bias, color='r', ls='--', lw=1)
     axes[1].axhline(bias + loa, color='gray', ls=':', lw=1)
     axes[1].axhline(bias - loa, color='gray', ls=':', lw=1)
-    axes[1].set_xlabel('Mean HR (bpm)'); axes[1].set_ylabel('rPPG - wristband (bpm)')
+    axes[1].set_xlabel('Mean HR (bpm)'); axes[1].set_ylabel('rPPG - finger clip (bpm)')
     axes[1].set_title('Bland-Altman (v2)')
     fig.tight_layout()
     fig.savefig(OUT / 'rppg_validation_v2.png', dpi=200)

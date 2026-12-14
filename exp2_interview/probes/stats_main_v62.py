@@ -7,7 +7,7 @@ exactly one test prediction per sample):
   (2) export out-of-fold predictions for paired tests: McNemar (corrected binomial test) + Wilcoxon signed-rank
 configs: S0=MAE-DFER-DFEW emb_avg (best single feature), S1=HSEmotion emb,
       A2=4-way visual, B1=A3+acoustic, B2=A3+physio, B3=A3+acoustic+physio
-output: features/stats_preds/v62_{config}_{task}_{proto}.npz (y, pred, sids, seg_ids)
+output: features/stats_preds/v62_{tag}{config}_{task}_{proto}.npz (y, pred, sids, seg_ids)
 ends with STATS_DONE v62
 usage: venv/bin/python stats_main_v62.py <gpu>
 (the docstring is inherited from the v26 statistics script; the v62 version's body has been changed to the exp2-only protocol and the v62_ output prefix)
@@ -35,7 +35,6 @@ warnings.filterwarnings('ignore')
 WORK = Path(DECEPTION_WORK)
 FE = WORK / 'features'
 OUTP = FE / 'stats_preds'
-PREFIX = 'v62_'
 OUTP.mkdir(exist_ok=True)
 LABEL3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 LABEL2 = {'CS': 0, 'ZQ': 1, 'JQ': 1}
@@ -45,7 +44,19 @@ split_fixed = {int(r['subject_id']): r['split']
 folds_5 = {int(r['subject_id']): int(r['fold'])
            for r in csv.DictReader(open(WORK / 'splits/split_5fold.csv', encoding='utf-8-sig'))}
 K5 = sorted(set(folds_5.values()))
-segs_meta = list(csv.DictReader(open(FE / os.environ.get('SEG_META', 'videomae_seg_meta_1778.csv'), encoding='utf-8-sig')))
+# Table 6 pools predictions on matched clips after training on both batches.
+manifest = os.environ.get('SEG_META', 'videomae_seg_meta.csv')
+known = {'videomae_seg_meta.csv': ('ball_', 466),
+         'videomae_seg_meta_1778.csv': ('b1778_', 369)}
+default_tag, expected = known.get(Path(manifest).name, ('custom_', None))
+tag = os.environ.get('TAG', default_tag)
+with (FE / manifest).open(encoding='utf-8-sig') as handle:
+    segs_meta = list(csv.DictReader(handle))
+if expected and len(segs_meta) != expected:
+    raise ValueError(f'{manifest}: expected {expected} clips, found {len(segs_meta)}')
+if tag in {'ball_', 'b1778_'} and tag != default_tag:
+    raise ValueError(f'TAG={tag} does not match {manifest}')
+print(f'Training manifest: {manifest}, output prefix: v62_{tag}')
 
 samples = [{'sid': int(r['subject_id']), 'code': r['strategy_code'],
             'emotion': r['emotion'], 'seg_id': r['seg_id'],
@@ -163,7 +174,7 @@ def run_config(cfg, bnames, task, labels, num_classes):
         results[(cfg, task, proto)] = {
             'y': y, 'pred': oof, 'sids': g, 'seg_ids': seg_ids,
             'fold_acc': fold_acc, 'fold_f1': fold_f1}
-        np.savez_compressed(OUTP / f'v62_{os.environ.get("TAG","")}{cfg}_{task}_{proto}.npz',
+        np.savez_compressed(OUTP / f'v62_{tag}{cfg}_{task}_{proto}.npz',
                             y=y, pred=oof, sids=g, seg_ids=seg_ids)
         fa, ff = np.mean(fold_acc), np.mean(fold_f1)
         print(f'[{cfg}/{task}/{proto}] n={len(y)} acc={fa:.3f}±{np.std(fold_acc):.3f} '

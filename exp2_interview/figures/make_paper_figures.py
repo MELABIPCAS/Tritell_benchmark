@@ -43,7 +43,7 @@ def arrow(x1, y1, x2, y2, color='#555', lw=1.6, style='-|>', ls='-'):
 # input layer
 box(1, 46, 16, 10, 'Video\n(annotated segments)', '#DCE9F5', fs=10)
 box(1, 30, 16, 10, 'Audio\n(speech track)', '#DCE9F5', fs=10)
-box(1, 14, 16, 10, 'Wristband\nPPG / HR / SpO$_2$', '#F5E6D3', fs=10)
+box(1, 14, 16, 10, 'Finger clip\nPPG / HR / SpO$_2$', '#F5E6D3', fs=10)
 ax.text(9, 59.5, 'Input', ha='center', fontsize=11.5, fontweight='bold', color='#333')
 
 # encoder layers

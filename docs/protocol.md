@@ -7,22 +7,17 @@
 
 ### Exp2 (interview, primary dataset, 2025)
 
-- 76 valid subjects (ids 2-78; id 1 has no split assignment, id 76 has no valid segments),
-  466 valid segments, 497 annotated events.
-- **Two storage layouts (one experiment, not two)**:
-  - `17-78` layout: 61 subjects, 369 segments, with wristband physio (PPG/HR/SpO2) and audio;
-  - `1-16` layout: 15 subjects (ids 2-16), 97 segments, flat AVI files, no wristband physio.
-  - Since v62 they are merged into the 2-78 full set; the cross-layout control
-    (`analysis/seg_crosslayout.py`) is device/session-generalization evidence **within the same
-    experiment**, not an independent pilot batch.
+- Part B has 497 annotated events and 466 eligible clips from 76 participants.
+- The early batch (IDs 2–16) contributes 97 clips and the main batch (IDs 17–78 excluding 76) contributes 369 clips. Both belong to the same experiment. The cross-batch evaluation tests transfer between participant groups.
 - Conditions: `all` (dynamic speaking) / `expression` (dynamic silent) / `voice` (audio only) /
   `JX` (rest baseline).
-- Wristband physio exists only for 17-78: the valid input for FiLM-related experiments is
-  **366 segments** (of the old 549 segments, 183 used the wrong Exp1 annotation windows and were removed).
+- Main-batch finger-clip pulse oximetry yields 366 usable physiological inputs. Of the 466 clips, 464 have automated facial measures, 461 have acoustic features and 362 have all three feature families.
+- The Qwen AVP prompts retain the original device wording for reproducibility. The prompts incorrectly describe the finger-clip sensor as wrist-worn. This discrepancy limits interpretation of the AVP results.
 
 ### Exp1 (Joker Game, 2021, Fudan)
 
-- 40 subjects (ids 6-45), 401 events (v1 full annotations, `annotations_exp1_v1_401.csv`).
+- 40 participants, 360 samples and 401 annotated events.
+- Each task and feature family uses one classifier trained across presentations per split. Fusion averages class probabilities within each participant and assigned strategy before classification. VideoMAE uses a photograph and both videos. OpenFace uses the two videos. This evaluation assumes known grouping across repeated presentations.
 - **Videos are originally silent** (there is no "original version with audio"; do not attempt
   to download audio from OSF).
 - Modalities: static / dynamic silent / dynamic speaking.
@@ -58,9 +53,7 @@ Observation windows used across the pipeline:
 - **Target-statement window**: word-aligned speech, 50-ms padding at each end
   (statement-window acoustics).
 
-> The Exp2 emotion task is 3-class, not 7-class: annotations were collected by valence/category,
-> and disgust has only 41 samples, so 7-class is not supportable. Valence classification is an
-> Exp1 auxiliary task (`train_aux_tasks.py`, E1).
+> Exp2 uses three expression classes because of class imbalance (20 disgust clips among 458 eligible clips). Exp1 includes an auxiliary valence task.
 
 ## 3. Split protocols
 
@@ -75,7 +68,7 @@ Observation windows used across the pipeline:
   (.577/.687 were erroneous, void).
 - `v54`: repcv final version (four lines: baseline / GenLie / PECL / AFFAKT).
 - `v62`: Exp2-only main-table protocol after removing the Exp1 misuse;
-  `stats_main_v62.py` writes with the `v62_` prefix.
+  Use SEG_META=videomae_seg_meta.csv TAG=ball_ for combined training and SEG_META=videomae_seg_meta_1778.csv TAG=b1778_ for main-batch training. The untagged v62 reference CSVs duplicate the main-batch results.
 - `v62f`: v62 correction batch (FiLMseg n=366 etc.; see `probes/*_v16.py`, `*_v6.py` logs).
 - The `v46` wristband-flip analysis is void and not included in this repository.
 
@@ -86,7 +79,7 @@ Observation windows used across the pipeline:
 2. Main-table best: B1 (A3+acoustic) T1 5-fold .548; CSvsZQ B3 .635 (fixed .791);
    repcv B3 CSvsZQ .618+/-.059.
 3. T2 (3-strategy) is the hardest: .38-.40 across configs.
-4. Qwen3-Omni zero-shot: audio condition test .554 (best), video-only .292;
+4. Qwen3-Omni zero-shot binary macro-F1 on 24 matched Part B clips was .374 for audio and .226 for vision.
    Exp1 (V condition) binary full-set .533.
 5. FiLMseg (n=366, v62f) T1 5-fold .556; the parameterized-fusion row (audio subset n=193)
    is a different setup — do not mix.
@@ -97,7 +90,7 @@ Observation windows used across the pipeline:
 8. Physio gain is protocol-dependent: +1.0 F1 under fixed, ties under 5-fold, reverses under
    LOSO — interpret with caution.
 9. Known confounds: segment duration correlates with strategy (ZQ median 3.68s > CS 2.79s);
-   emotion-strategy coupling Cramér V=0.236.
+   expression and strategy had Cramér’s V = 0.195 (458 clips).
 
 ## 6. Deprecated list (must not be cited)
 
