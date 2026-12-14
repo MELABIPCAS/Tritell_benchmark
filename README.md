@@ -162,9 +162,8 @@ After a run, compare your outputs against the same-named CSVs under `results/`
 
 ## 6. Data access
 
-- Raw subject data (videos, audio, physiological recordings) are **not publicly released**
-  due to ethics approval and privacy. For academic use, contact the authors to sign a
-  data-use agreement; de-identified features or restricted access can be provided.
+- Raw subject data (videos, audio, physiological recordings) will be  **publicly released**. For academic use, contact the authors to sign a
+  data-use agreement.
 - Non-sensitive metadata is shipped under `results/`: `annotations_exp1_v1_401.csv`,
   `split_fixed.csv`, `split_5fold.csv`, `exp1_event_meta.csv`, etc.
 - Without raw data you can still align every paper table using the reference CSVs.
@@ -179,8 +178,7 @@ After a run, compare your outputs against the same-named CSVs under `results/`
                Across Three Communication Strategies},
   author    = {Zhou, Xingchen and Li, Jingting and Qian, Yu and Wang, Su-Jing},
   booktitle = {(venue TBD)},
-  year      = {2026},
-  note      = {Code and reference results: <repo url>}
+  year      = {2027}
 }
 ```
 
