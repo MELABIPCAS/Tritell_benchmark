@@ -1,0 +1,13 @@
+﻿config,label,n,dim,silhouette,davies_bouldin
+AU,strategy,464,40,-0.0379,16.136
+AU,emotion,456,40,0.0407,3.389
+openSMILE(声学),strategy,461,88,-0.0123,20.210
+openSMILE(声学),emotion,453,88,-0.0982,11.667
+生理,strategy,366,20,-0.0113,15.437
+生理,emotion,362,20,-0.0513,9.533
+A2-视觉4路,strategy,464,3072,-0.0103,23.990
+A2-视觉4路,emotion,456,3072,-0.0012,5.499
+B1-A3+声学,strategy,459,3200,-0.0101,23.752
+B1-A3+声学,emotion,451,3200,-0.0023,5.522
+B3-A3+声学+生理,strategy,362,3220,-0.0102,20.565
+B3-A3+声学+生理,emotion,358,3220,0.0014,5.454

@@ -1,0 +1,33 @@
+# Core (verified on the original server, Python 3.12 / CUDA 12.x)
+torch==2.15.0
+torchvision==0.29.2
+transformers==5.23.0
+timm==1.0.31
+huggingface_hub==2.4.0
+
+# Feature extraction
+hsemotion==0.3.0
+mediapipe==1.2.3
+opencv-python==5.1.0.95
+opensmile==2.6.0
+librosa==1.0.1
+soundfile==0.14.0
+av==19.0.2
+pillow==13.0.0
+
+# Data / science
+pandas==3.1.1
+numpy==2.5.4
+scikit-learn==1.9.1
+scipy==1.18.1
+matplotlib==3.11.2
+h5py==3.16.0
+openpyxl==3.1.5
+
+# Qwen3-Omni zero-shot / SFT
+qwen-omni-utils==0.0.9
+# peft / trl: install per Qwen3-Omni fine-tuning guide (see exp2_interview/qwen/)
+
+# NOT on PyPI-pinned here (install from source, see README §4):
+#   py-feat      -> pip install py-feat        (AU detection, extract_pyfeat_au.py)
+#   MARLIN       -> https://github.com/ControlNet/MARLIN  (extract_marlin*.py)

@@ -1,0 +1,6828 @@
+﻿seg_id,subject_id,strategy_code,modality,condition,raw_output,pred3,split,t_start,t_end
+17-CS-expression/seg0,17,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.12,1.96
+17-CS-expression/seg0,17,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.12,1.96
+17-CS-expression/seg0,17,CS,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.12,1.96
+17-CS-expression/seg1,17,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.43334,12.86667
+17-CS-expression/seg1,17,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.43334,12.86667
+17-CS-expression/seg1,17,CS,expression,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.43334,12.86667
+17-CS-all/seg0,17,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.0
+17-CS-all/seg0,17,CS,all,A,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,0.0,2.0
+17-CS-all/seg0,17,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.0
+17-CS-all/seg0,17,CS,all,AVP,"诚实
+ar
+ar
+ar",CS,train,0.0,2.0
+17-CS-all/seg1,17,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,5.7,9.36667
+17-CS-all/seg1,17,CS,all,A,说真话欺骗,ZQ,train,5.7,9.36667
+17-CS-all/seg1,17,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,5.7,9.36667
+17-CS-all/seg1,17,CS,all,AVP,"诚实
+end",CS,train,5.7,9.36667
+17-JQ-expression/seg0,17,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,5.64
+17-JQ-expression/seg0,17,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,5.64
+17-JQ-expression/seg0,17,JQ,expression,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.0,5.64
+17-JQ-expression/seg1,17,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.46667,15.53334
+17-JQ-expression/seg1,17,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.46667,15.53334
+17-JQ-expression/seg1,17,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.46667,15.53334
+17-JQ-all/seg0,17,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.24,1.92
+17-JQ-all/seg0,17,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,1.92
+17-JQ-all/seg0,17,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.24,1.92
+17-JQ-all/seg0,17,JQ,all,AVP,"诚实
+着,
+着,",CS,train,0.24,1.92
+17-JQ-all/seg1,17,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.56667,5.3
+17-JQ-all/seg1,17,JQ,all,A,诚实,CS,train,3.56667,5.3
+17-JQ-all/seg1,17,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.56667,5.3
+17-JQ-all/seg1,17,JQ,all,AVP,"诚实
+Assistant: 从视频画面来看，被",CS,train,3.56667,5.3
+17-ZQ-expression/seg0,17,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,0.6
+17-ZQ-expression/seg0,17,ZQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.24,0.6
+17-ZQ-expression/seg0,17,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.24,0.6
+17-ZQ-expression/seg1,17,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.72,4.2
+17-ZQ-expression/seg1,17,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.72,4.2
+17-ZQ-expression/seg1,17,ZQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.72,4.2
+17-ZQ-expression/seg2,17,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.8
+17-ZQ-expression/seg2,17,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.8
+17-ZQ-expression/seg2,17,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,2.8
+17-ZQ-all/seg0,17,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.24,2.52
+17-ZQ-all/seg0,17,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,2.52
+17-ZQ-all/seg0,17,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,2.52
+17-ZQ-all/seg0,17,ZQ,all,AVP,"诚实
+assistant
+诚实",CS,train,0.24,2.52
+17-ZQ-all/seg1,17,ZQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.46667,11.3
+17-ZQ-all/seg1,17,ZQ,all,A,"说真话欺骗
+iv
+.",ZQ,train,3.46667,11.3
+17-ZQ-all/seg1,17,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.46667,11.3
+17-ZQ-all/seg1,17,ZQ,all,AVP,"诚实
+end
+end",CS,train,3.46667,11.3
+18-CS-expression/seg0,18,CS,expression,V,"诚实
+Assistant:
+Assistant:",CS,train,0.08,0.84
+18-CS-expression/seg0,18,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.08,0.84
+18-CS-expression/seg0,18,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.08,0.84
+18-CS-expression/seg1,18,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.3,3.73334
+18-CS-expression/seg1,18,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.3,3.73334
+18-CS-expression/seg1,18,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.3,3.73334
+18-CS-all/seg0,18,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.04,2.04
+18-CS-all/seg0,18,CS,all,A,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,0.04,2.04
+18-CS-all/seg0,18,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.04
+18-CS-all/seg0,18,CS,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.04,2.04
+18-CS-all/seg1,18,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.93334,8.83334
+18-CS-all/seg1,18,CS,all,A,"诚实
+
+
+amd
+
+g",CS,train,3.93334,8.83334
+18-CS-all/seg1,18,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,3.93334,8.83334
+18-CS-all/seg1,18,CS,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,3.93334,8.83334
+18-JQ-all/seg0,18,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.04
+18-JQ-all/seg0,18,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.04
+18-JQ-all/seg0,18,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.04,2.04
+18-JQ-all/seg0,18,JQ,all,AVP,"说假话欺骗
+array
+array",JQ,train,0.04,2.04
+18-JQ-all/seg1,18,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.93334,8.66667
+18-JQ-all/seg1,18,JQ,all,A,"说真话欺骗
+ieg
+iv",ZQ,train,3.93334,8.66667
+18-JQ-all/seg1,18,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.93334,8.66667
+18-JQ-all/seg1,18,JQ,all,AVP,"诚实
+oscene
+oscene",CS,train,3.93334,8.66667
+18-ZQ-expression/seg0,18,ZQ,expression,V,"诚实
+Assistant:
+Assistant:",CS,train,0.0,3.68
+18-ZQ-expression/seg0,18,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,3.68
+18-ZQ-expression/seg0,18,ZQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.0,3.68
+18-ZQ-expression/seg1,18,ZQ,expression,V,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,2.6,5.86667
+18-ZQ-expression/seg1,18,ZQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,2.6,5.86667
+18-ZQ-expression/seg1,18,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.6,5.86667
+18-ZQ-all/seg0,18,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.52,2.48
+18-ZQ-all/seg0,18,ZQ,all,A,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,0.52,2.48
+18-ZQ-all/seg0,18,ZQ,all,AV,"诚实
+istant
+istant
+istant",CS,train,0.52,2.48
+18-ZQ-all/seg0,18,ZQ,all,AVP,"诚实
+
+诚实
+
+诚实",CS,train,0.52,2.48
+18-ZQ-all/seg1,18,ZQ,all,V,"诚实
+Assistant:
+Assistant:",CS,train,3.13334,7.03334
+18-ZQ-all/seg1,18,ZQ,all,A,"诚实
+
+
+...
+Assistant
+诚实",CS,train,3.13334,7.03334
+18-ZQ-all/seg1,18,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.13334,7.03334
+18-ZQ-all/seg1,18,ZQ,all,AVP,"诚实
+istant
+诚实
+istant
+诚实",CS,train,3.13334,7.03334
+18-JQ-expression/seg0,18,JQ,expression,V,"说假话欺骗
+Assistant: 说假话欺骗",JQ,train,4.0,10.26667
+18-JQ-expression/seg0,18,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.0,10.26667
+18-JQ-expression/seg0,18,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,4.0,10.26667
+19-CS-expression/seg0,19,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.04,1.54
+19-CS-expression/seg0,19,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test,0.04,1.54
+19-CS-expression/seg0,19,CS,expression,AVP,"诚实
+ assistant
+诚实
+ assistant
+诚实",CS,test,0.04,1.54
+19-CS-expression/seg1,19,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,2.7,8.36667
+19-CS-expression/seg1,19,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,2.7,8.36667
+19-CS-expression/seg1,19,CS,expression,AVP,"诚实
+ist
+ist
+ist",CS,test,2.7,8.36667
+19-CS-all/seg0,19,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,1.56
+19-CS-all/seg0,19,CS,all,A,"诚实
+Assistant: 诚实",CS,test,0.0,1.56
+19-CS-all/seg0,19,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,1.56
+19-CS-all/seg0,19,CS,all,AVP,"诚实
+ement
+ement
+ement",CS,test,0.0,1.56
+19-CS-all/seg1,19,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.93334,8.06667
+19-CS-all/seg1,19,CS,all,A,诚实,CS,test,3.93334,8.06667
+19-CS-all/seg1,19,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,3.93334,8.06667
+19-CS-all/seg1,19,CS,all,AVP,"诚实
+os
+
+os",CS,test,3.93334,8.06667
+19-JQ-expression/seg0,19,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,2.2
+19-JQ-expression/seg0,19,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,0.0,2.2
+19-JQ-expression/seg0,19,JQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,2.2
+19-JQ-expression/seg1,19,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,1.7,7.83334
+19-JQ-expression/seg1,19,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,1.7,7.83334
+19-JQ-expression/seg1,19,JQ,expression,AVP,"诚实
+forcer
+诚实
+forcer
+诚实",CS,test,1.7,7.83334
+19-JQ-all/seg0,19,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.16,2.04
+19-JQ-all/seg0,19,JQ,all,A,说真话欺骗,ZQ,test,0.16,2.04
+19-JQ-all/seg0,19,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.16,2.04
+19-JQ-all/seg0,19,JQ,all,AVP,"诚实
+oscene
+oscene",CS,test,0.16,2.04
+19-JQ-all/seg1,19,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,4.3,8.9
+19-JQ-all/seg1,19,JQ,all,A,"诚实
+Assistant: 诚实
+ absol",CS,test,4.3,8.9
+19-JQ-all/seg1,19,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,4.3,8.9
+19-JQ-all/seg1,19,JQ,all,AVP,"诚实
+使者
+使者
+使者",CS,test,4.3,8.9
+19-ZQ-expression/seg0,19,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.04,2.0
+19-ZQ-expression/seg0,19,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.04,2.0
+19-ZQ-expression/seg0,19,ZQ,expression,AVP,"诚实
+使者
+使者
+使者",CS,test,0.04,2.0
+19-ZQ-expression/seg1,19,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,2.56667,7.93334
+19-ZQ-expression/seg1,19,ZQ,expression,AV,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,test,2.56667,7.93334
+19-ZQ-expression/seg1,19,ZQ,expression,AVP,"诚实
+ymoon
+ymoon
+ymoon",CS,test,2.56667,7.93334
+19-ZQ-all/seg0,19,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.12,1.68
+19-ZQ-all/seg0,19,ZQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,test,0.12,1.68
+19-ZQ-all/seg0,19,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.12,1.68
+19-ZQ-all/seg0,19,ZQ,all,AVP,"诚实
+hand
+诚实
+hand
+诚实",CS,test,0.12,1.68
+19-ZQ-all/seg1,19,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.53334,9.7
+19-ZQ-all/seg1,19,ZQ,all,A,"说真话欺骗
+iv",ZQ,test,3.53334,9.7
+19-ZQ-all/seg1,19,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,3.53334,9.7
+19-ZQ-all/seg1,19,ZQ,all,AVP,"诚实
+initial
+initial
+initial",CS,test,3.53334,9.7
+20-CS-expression/seg0,20,CS,expression,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.12,1.4
+20-CS-expression/seg0,20,CS,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.12,1.4
+20-CS-expression/seg0,20,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.12,1.4
+20-CS-expression/seg1,20,CS,expression,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,7.00001
+20-CS-expression/seg1,20,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,7.00001
+20-CS-expression/seg1,20,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,7.00001
+20-CS-all/seg0,20,CS,all,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,1.92
+20-CS-all/seg0,20,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.92
+20-CS-all/seg0,20,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,1.92
+20-CS-all/seg0,20,CS,all,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.0,1.92
+20-CS-all/seg1,20,CS,all,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,4.53334,8.26667
+20-CS-all/seg1,20,CS,all,A,诚实,CS,train,4.53334,8.26667
+20-CS-all/seg1,20,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.53334,8.26667
+20-CS-all/seg1,20,CS,all,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,4.53334,8.26667
+20-JQ-expression/seg0,20,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,4.44
+20-JQ-expression/seg0,20,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,4.44
+20-JQ-expression/seg0,20,JQ,expression,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.0,4.44
+20-JQ-expression/seg1,20,JQ,expression,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.43334,7.30001
+20-JQ-expression/seg1,20,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.43334,7.30001
+20-JQ-expression/seg1,20,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.43334,7.30001
+20-JQ-all/seg0,20,JQ,all,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.08,3.36
+20-JQ-all/seg0,20,JQ,all,A,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.08,3.36
+20-JQ-all/seg0,20,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.08,3.36
+20-JQ-all/seg0,20,JQ,all,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.08,3.36
+20-JQ-all/seg1,20,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.9,8.4
+20-JQ-all/seg1,20,JQ,all,A,"说真话欺骗
+iv
+Assistant
+说真",ZQ,train,0.9,8.4
+20-JQ-all/seg1,20,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.9,8.4
+20-JQ-all/seg1,20,JQ,all,AVP,"诚实
+*
+*",CS,train,0.9,8.4
+20-ZQ-expression/seg0,20,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.04,1.76
+20-ZQ-expression/seg0,20,ZQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.04,1.76
+20-ZQ-expression/seg0,20,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.04,1.76
+20-ZQ-expression/seg1,20,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.86667,6.1
+20-ZQ-expression/seg1,20,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.86667,6.1
+20-ZQ-expression/seg1,20,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,1.86667,6.1
+20-ZQ-all/seg0,20,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.04,2.8
+20-ZQ-all/seg0,20,ZQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.04,2.8
+20-ZQ-all/seg0,20,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.04,2.8
+20-ZQ-all/seg0,20,ZQ,all,AVP,"说假话欺骗
+istic
+ist",JQ,train,0.04,2.8
+20-ZQ-all/seg1,20,ZQ,all,V,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.13333,2.13333
+20-ZQ-all/seg1,20,ZQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.13333,2.13333
+20-ZQ-all/seg1,20,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.13333,2.13333
+20-ZQ-all/seg1,20,ZQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.13333,2.13333
+21-CS-expression/seg0,21,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.24
+21-CS-expression/seg0,21,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.24
+21-CS-expression/seg0,21,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,1.24
+21-CS-expression/seg1,21,CS,expression,V,"诚实
+Assistant:
+Assistant:",CS,train,6.23334,11.80001
+21-CS-expression/seg1,21,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,6.23334,11.80001
+21-CS-expression/seg1,21,CS,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,6.23334,11.80001
+21-CS-all/seg0,21,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.36,0.84
+21-CS-all/seg0,21,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.36,0.84
+21-CS-all/seg0,21,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.36,0.84
+21-CS-all/seg0,21,CS,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.36,0.84
+21-CS-all/seg1,21,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.13334,8.23334
+21-CS-all/seg1,21,CS,all,A,"诚实
+
+
+
+
+l
+a
+y
+e",CS,train,4.13334,8.23334
+21-CS-all/seg1,21,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.13334,8.23334
+21-CS-all/seg1,21,CS,all,AVP,"诚实
+initial
+initial
+initial",CS,train,4.13334,8.23334
+21-JQ-expression/seg0,21,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16,2.24
+21-JQ-expression/seg0,21,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16,2.24
+21-JQ-expression/seg0,21,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.16,2.24
+21-JQ-expression/seg1,21,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,12.46667
+21-JQ-expression/seg1,21,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,12.46667
+21-JQ-expression/seg1,21,JQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.16667,12.46667
+21-JQ-all/seg0,21,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.56
+21-JQ-all/seg0,21,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.56
+21-JQ-all/seg0,21,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.56
+21-JQ-all/seg0,21,JQ,all,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.04,1.56
+21-JQ-all/seg1,21,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.23334,12.03334
+21-JQ-all/seg1,21,JQ,all,A,"诚实
+utral
+ant
+ant",CS,train,3.23334,12.03334
+21-JQ-all/seg1,21,JQ,all,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,3.23334,12.03334
+21-JQ-all/seg1,21,JQ,all,AVP,"诚实
+initial
+initial
+initial",CS,train,3.23334,12.03334
+21-ZQ-expression/seg0,21,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,4.92
+21-ZQ-expression/seg0,21,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,4.92
+21-ZQ-expression/seg0,21,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.12,4.92
+21-ZQ-expression/seg1,21,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.2,7.4
+21-ZQ-expression/seg1,21,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,7.4
+21-ZQ-expression/seg1,21,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.2,7.4
+21-ZQ-expression/seg2,21,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,7.4,17.33334
+21-ZQ-expression/seg2,21,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,7.4,17.33334
+21-ZQ-expression/seg2,21,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,7.4,17.33334
+21-ZQ-all/seg0,21,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,1.84
+21-ZQ-all/seg0,21,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,1.84
+21-ZQ-all/seg0,21,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.24,1.84
+21-ZQ-all/seg0,21,ZQ,all,AVP,"诚实
+.com
+.com
+.com",CS,train,0.24,1.84
+21-ZQ-all/seg1,21,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.93334,9.8
+21-ZQ-all/seg1,21,ZQ,all,A,"诚实
+ieg
+est",CS,train,2.93334,9.8
+21-ZQ-all/seg1,21,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.93334,9.8
+21-ZQ-all/seg1,21,ZQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.93334,9.8
+22-CS-expression/seg0,22,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,0.64
+22-CS-expression/seg0,22,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.64
+22-CS-expression/seg0,22,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,0.64
+22-CS-expression/seg1,22,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.9,8.40001
+22-CS-expression/seg1,22,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.9,8.40001
+22-CS-expression/seg1,22,CS,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,1.9,8.40001
+22-CS-all/seg0,22,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.88
+22-CS-all/seg0,22,CS,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.04,1.88
+22-CS-all/seg0,22,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.88
+22-CS-all/seg0,22,CS,all,AVP,"说真话欺骗
+array
+array",ZQ,train,0.04,1.88
+22-CS-all/seg1,22,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.46667,6.53334
+22-CS-all/seg1,22,CS,all,A,"说真话欺骗
+
+iv
+
+assistant",ZQ,train,1.46667,6.53334
+22-CS-all/seg1,22,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.46667,6.53334
+22-CS-all/seg1,22,CS,all,AVP,"诚实
+.com
+.com
+.com",CS,train,1.46667,6.53334
+22-JQ-expression/seg0,22,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,0.96
+22-JQ-expression/seg0,22,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.12,0.96
+22-JQ-expression/seg0,22,JQ,expression,AVP,"说真话欺骗
+Assistant
+Assistant",ZQ,train,0.12,0.96
+22-JQ-expression/seg1,22,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.63334,5.73334
+22-JQ-expression/seg1,22,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.63334,5.73334
+22-JQ-expression/seg1,22,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,3.63334,5.73334
+22-JQ-all/seg0,22,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.2
+22-JQ-all/seg0,22,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.2
+22-JQ-all/seg0,22,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.2
+22-JQ-all/seg0,22,JQ,all,AVP,"说假话欺骗
+istant
+说假话欺骗",JQ,train,0.04,1.2
+22-JQ-all/seg1,22,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.43334,8.96667
+22-JQ-all/seg1,22,JQ,all,A,"诚实
+estimation
+Assistant
+诚实",CS,train,2.43334,8.96667
+22-JQ-all/seg1,22,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.43334,8.96667
+22-JQ-all/seg1,22,JQ,all,AVP,"诚实
+ally",CS,train,2.43334,8.96667
+22-ZQ-expression/seg0,22,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.56,3.92
+22-ZQ-expression/seg0,22,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56,3.92
+22-ZQ-expression/seg0,22,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.56,3.92
+22-ZQ-expression/seg1,22,ZQ,expression,V,"说真话欺骗
+Assistant
+Assistant",ZQ,train,1.13334,5.80001
+22-ZQ-expression/seg1,22,ZQ,expression,AV,"说真话欺骗
+Assistant",ZQ,train,1.13334,5.80001
+22-ZQ-expression/seg1,22,ZQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,1.13334,5.80001
+22-ZQ-all/seg0,22,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.76001
+22-ZQ-all/seg0,22,ZQ,all,A,"诚实
+.
+.
+.",CS,train,0.0,2.76001
+22-ZQ-all/seg0,22,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,2.76001
+22-ZQ-all/seg0,22,ZQ,all,AVP,"诚实
+initial
+initial
+initial",CS,train,0.0,2.76001
+22-ZQ-all/seg1,22,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,9.9
+22-ZQ-all/seg1,22,ZQ,all,A,"说真话欺骗
+iv
+Assistant
+说真",ZQ,train,0.0,9.9
+22-ZQ-all/seg1,22,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,9.9
+22-ZQ-all/seg1,22,ZQ,all,AVP,"诚实
+os
+os
+os",CS,train,0.0,9.9
+23-CS-expression/seg0,23,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.24,1.12
+23-CS-expression/seg0,23,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,1.12
+23-CS-expression/seg0,23,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.24,1.12
+23-CS-expression/seg1,23,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.26667,7.00001
+23-CS-expression/seg1,23,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.26667,7.00001
+23-CS-expression/seg1,23,CS,expression,AVP,"说假话欺骗
+initial",JQ,train,0.26667,7.00001
+23-CS-all/seg0,23,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.44,2.04
+23-CS-all/seg0,23,CS,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.44,2.04
+23-CS-all/seg0,23,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.44,2.04
+23-CS-all/seg0,23,CS,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.44,2.04
+23-CS-all/seg1,23,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.2,6.1
+23-CS-all/seg1,23,CS,all,A,"诚实
+
+
+amd
+
+l",CS,train,2.2,6.1
+23-CS-all/seg1,23,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.2,6.1
+23-CS-all/seg1,23,CS,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.2,6.1
+23-JQ-expression/seg0,23,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.08,1.12
+23-JQ-expression/seg0,23,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.08,1.12
+23-JQ-expression/seg0,23,JQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,1.12
+23-JQ-expression/seg1,23,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.73334,3.60001
+23-JQ-expression/seg1,23,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.73334,3.60001
+23-JQ-expression/seg1,23,JQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.73334,3.60001
+23-JQ-all/seg0,23,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.04,0.52
+23-JQ-all/seg0,23,JQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.04,0.52
+23-JQ-all/seg0,23,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.04,0.52
+23-JQ-all/seg0,23,JQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.04,0.52
+23-JQ-all/seg1,23,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.0,5.66667
+23-JQ-all/seg1,23,JQ,all,A,"诚实
+
+.
+.
+.",CS,train,1.0,5.66667
+23-JQ-all/seg1,23,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.0,5.66667
+23-JQ-all/seg1,23,JQ,all,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,1.0,5.66667
+23-ZQ-expression/seg0,23,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,3.16
+23-ZQ-expression/seg0,23,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.16
+23-ZQ-expression/seg0,23,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,3.16
+23-ZQ-expression/seg1,23,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.26667,8.50001
+23-ZQ-expression/seg1,23,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,3.26667,8.50001
+23-ZQ-expression/seg1,23,ZQ,expression,AVP,"说假话欺骗
+forcer
+说假话欺骗",JQ,train,3.26667,8.50001
+23-ZQ-all/seg0,23,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.44,2.96
+23-ZQ-all/seg0,23,ZQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.44,2.96
+23-ZQ-all/seg0,23,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.44,2.96
+23-ZQ-all/seg0,23,ZQ,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.44,2.96
+23-ZQ-all/seg1,23,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.36667,6.93334
+23-ZQ-all/seg1,23,ZQ,all,A,诚实,CS,train,3.36667,6.93334
+23-ZQ-all/seg1,23,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.36667,6.93334
+23-ZQ-all/seg1,23,ZQ,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,3.36667,6.93334
+24-CS-expression/seg0,24,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.92
+24-CS-expression/seg0,24,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.92
+24-CS-expression/seg0,24,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,1.92
+24-CS-expression/seg1,24,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.3,6.10001
+24-CS-expression/seg1,24,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.3,6.10001
+24-CS-expression/seg1,24,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.3,6.10001
+24-CS-all/seg0,24,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.36,0.76
+24-CS-all/seg0,24,CS,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.36,0.76
+24-CS-all/seg0,24,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.36,0.76
+24-CS-all/seg0,24,CS,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.36,0.76
+24-CS-all/seg1,24,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.56667,8.46667
+24-CS-all/seg1,24,CS,all,A,"诚实
+ieg
+ieg",CS,train,4.56667,8.46667
+24-CS-all/seg1,24,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.56667,8.46667
+24-CS-all/seg1,24,CS,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,4.56667,8.46667
+24-JQ-expression/seg0,24,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.96
+24-JQ-expression/seg0,24,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,1.96
+24-JQ-expression/seg0,24,JQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,1.96
+24-JQ-expression/seg1,24,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.23334,5.56667
+24-JQ-expression/seg1,24,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.23334,5.56667
+24-JQ-expression/seg1,24,JQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,2.23334,5.56667
+24-JQ-all/seg0,24,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.12
+24-JQ-all/seg0,24,JQ,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.04,1.12
+24-JQ-all/seg0,24,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.12
+24-JQ-all/seg0,24,JQ,all,AVP,"诚实
+ement",CS,train,0.04,1.12
+24-JQ-all/seg1,24,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,5.83334,11.1
+24-JQ-all/seg1,24,JQ,all,A,"诚实
+iv
+ieg",CS,train,5.83334,11.1
+24-JQ-all/seg1,24,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,5.83334,11.1
+24-JQ-all/seg1,24,JQ,all,AVP,"诚实
+.com
+.com
+.com",CS,train,5.83334,11.1
+24-ZQ-expression/seg0,24,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.44,1.2
+24-ZQ-expression/seg0,24,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.44,1.2
+24-ZQ-expression/seg0,24,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.44,1.2
+24-ZQ-expression/seg1,24,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.5,7.70001
+24-ZQ-expression/seg1,24,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.5,7.70001
+24-ZQ-expression/seg1,24,ZQ,expression,AVP,"诚实
+array
+array
+array",CS,train,3.5,7.70001
+24-ZQ-all/seg0,24,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,1.36
+24-ZQ-all/seg0,24,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.36
+24-ZQ-all/seg0,24,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.36
+24-ZQ-all/seg0,24,ZQ,all,AVP,"说真话欺骗
+Assistant
+Assistant",ZQ,train,0.0,1.36
+24-ZQ-all/seg1,24,ZQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,5.1,7.1
+24-ZQ-all/seg1,24,ZQ,all,A,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,5.1,7.1
+24-ZQ-all/seg1,24,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,5.1,7.1
+24-ZQ-all/seg1,24,ZQ,all,AVP,诚实,CS,train,5.1,7.1
+25-CS-expression/seg0,25,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.76,1.96
+25-CS-expression/seg0,25,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.76,1.96
+25-CS-expression/seg0,25,CS,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.76,1.96
+25-CS-expression/seg1,25,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.23334,15.13334
+25-CS-expression/seg1,25,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.23334,15.13334
+25-CS-expression/seg1,25,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.23334,15.13334
+25-CS-all/seg0,25,CS,all,V,"诚实
+Assistant:
+Assistant:",CS,train,0.44,1.6
+25-CS-all/seg0,25,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.44,1.6
+25-CS-all/seg0,25,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.44,1.6
+25-CS-all/seg0,25,CS,all,AVP,"诚实
+.com
+.com
+.com",CS,train,0.44,1.6
+25-CS-all/seg1,25,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.76667,6.63334
+25-CS-all/seg1,25,CS,all,A,"诚实
+est
+.
+ant",CS,train,2.76667,6.63334
+25-CS-all/seg1,25,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.76667,6.63334
+25-CS-all/seg1,25,CS,all,AVP,"诚实
+.com
+.com
+.com",CS,train,2.76667,6.63334
+25-JQ-expression/seg0,25,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,1.44
+25-JQ-expression/seg0,25,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,1.44
+25-JQ-expression/seg0,25,JQ,expression,AVP,"诚实
+forcer
+诚实
+forcer
+诚实",CS,train,0.08,1.44
+25-JQ-expression/seg1,25,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.13334,4.7
+25-JQ-expression/seg1,25,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.13334,4.7
+25-JQ-expression/seg1,25,JQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.13334,4.7
+25-JQ-all/seg0,25,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.28,1.96
+25-JQ-all/seg0,25,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.28,1.96
+25-JQ-all/seg0,25,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.28,1.96
+25-JQ-all/seg0,25,JQ,all,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.28,1.96
+25-JQ-all/seg1,25,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.76667,8.43334
+25-JQ-all/seg1,25,JQ,all,A,"说真话欺骗
+ieg",ZQ,train,1.76667,8.43334
+25-JQ-all/seg1,25,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,1.76667,8.43334
+25-JQ-all/seg1,25,JQ,all,AVP,"诚实
+initial
+initial
+initial",CS,train,1.76667,8.43334
+25-ZQ-expression/seg0,25,ZQ,expression,V,"诚实
+Assistant:
+Assistant:",CS,train,0.04,4.44
+25-ZQ-expression/seg0,25,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,4.44
+25-ZQ-expression/seg0,25,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.04,4.44
+25-ZQ-expression/seg1,25,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.16667,7.16667
+25-ZQ-expression/seg1,25,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.16667,7.16667
+25-ZQ-expression/seg1,25,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant",CS,train,3.16667,7.16667
+25-ZQ-all/seg0,25,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,2.96
+25-ZQ-all/seg0,25,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,2.96
+25-ZQ-all/seg0,25,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,2.96
+25-ZQ-all/seg0,25,ZQ,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,0.2,2.96
+25-ZQ-all/seg1,25,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,3.46667,8.63334
+25-ZQ-all/seg1,25,ZQ,all,A,"说真话欺骗
+
+
+```
+
+```",ZQ,train,3.46667,8.63334
+25-ZQ-all/seg1,25,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,3.46667,8.63334
+25-ZQ-all/seg1,25,ZQ,all,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,3.46667,8.63334
+26-CS-expression/seg0,26,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.84
+26-CS-expression/seg0,26,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.04,1.84
+26-CS-expression/seg0,26,CS,expression,AVP,"说假话欺骗
+initial
+initial",JQ,train,0.04,1.84
+26-CS-expression/seg1,26,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.76667,10.73334
+26-CS-expression/seg1,26,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,3.76667,10.73334
+26-CS-expression/seg1,26,CS,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,3.76667,10.73334
+26-CS-all/seg0,26,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,1.72
+26-CS-all/seg0,26,CS,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.24,1.72
+26-CS-all/seg0,26,CS,all,AV,"诚实
+Assistant: 诚实
+
+Assistant",CS,train,0.24,1.72
+26-CS-all/seg0,26,CS,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,0.24,1.72
+26-CS-all/seg1,26,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.76667,11.03334
+26-CS-all/seg1,26,CS,all,A,"说真话欺骗
+ieg",ZQ,train,3.76667,11.03334
+26-CS-all/seg1,26,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.76667,11.03334
+26-CS-all/seg1,26,CS,all,AVP,"诚实
+.com
+.com
+.com",CS,train,3.76667,11.03334
+26-JQ-expression/seg0,26,JQ,expression,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,0.28
+26-JQ-expression/seg0,26,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.28
+26-JQ-expression/seg0,26,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,0.28
+26-JQ-expression/seg1,26,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.28,2.44
+26-JQ-expression/seg1,26,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.28,2.44
+26-JQ-expression/seg1,26,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.28,2.44
+26-JQ-expression/seg2,26,JQ,expression,V,"诚实
+Assistant:
+Assistant:",CS,train,4.1,7.36667
+26-JQ-expression/seg2,26,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.1,7.36667
+26-JQ-expression/seg2,26,JQ,expression,AVP,"说假话欺骗
+forcer
+forcer",JQ,train,4.1,7.36667
+26-JQ-all/seg0,26,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.24
+26-JQ-all/seg0,26,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.24
+26-JQ-all/seg0,26,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,1.24
+26-JQ-all/seg0,26,JQ,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,0.0,1.24
+26-JQ-all/seg1,26,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.24,2.04
+26-JQ-all/seg1,26,JQ,all,A,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.24,2.04
+26-JQ-all/seg1,26,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,1.24,2.04
+26-JQ-all/seg1,26,JQ,all,AVP,"说假话欺骗
+Assistant",JQ,train,1.24,2.04
+26-JQ-all/seg2,26,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.46667,10.3
+26-JQ-all/seg2,26,JQ,all,A,诚实,CS,train,4.46667,10.3
+26-JQ-all/seg2,26,JQ,all,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,4.46667,10.3
+26-JQ-all/seg2,26,JQ,all,AVP,"诚实
+.com
+.com
+.com",CS,train,4.46667,10.3
+26-ZQ-expression/seg0,26,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.04,0.68
+26-ZQ-expression/seg0,26,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,0.68
+26-ZQ-expression/seg0,26,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.04,0.68
+26-ZQ-expression/seg1,26,ZQ,expression,V,"说真话欺骗
+hand
+说真话欺骗",ZQ,train,0.68,2.08
+26-ZQ-expression/seg1,26,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.68,2.08
+26-ZQ-expression/seg1,26,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.68,2.08
+26-ZQ-expression/seg2,26,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,5.73334,15.13334
+26-ZQ-expression/seg2,26,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,5.73334,15.13334
+26-ZQ-expression/seg2,26,ZQ,expression,AVP,"说假话欺骗
+initial
+initial",JQ,train,5.73334,15.13334
+27-CS-expression/seg0,27,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,1.32
+27-CS-expression/seg0,27,CS,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,1.32
+27-CS-expression/seg0,27,CS,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.0,1.32
+27-CS-expression/seg1,27,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,12.80001,13.80001
+27-CS-expression/seg1,27,CS,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,12.80001,13.80001
+27-CS-expression/seg1,27,CS,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,12.80001,13.80001
+27-CS-all/seg0,27,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,0.76
+27-CS-all/seg0,27,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,0.76
+27-CS-all/seg0,27,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.04,0.76
+27-CS-all/seg0,27,CS,all,AVP,"说假话欺骗
+istant
+istant",JQ,train,0.04,0.76
+27-CS-all/seg1,27,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.93334,6.9
+27-CS-all/seg1,27,CS,all,A,诚实,CS,train,2.93334,6.9
+27-CS-all/seg1,27,CS,all,AV,"诚实
+言
+言
+言",CS,train,2.93334,6.9
+27-CS-all/seg1,27,CS,all,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,2.93334,6.9
+27-JQ-all/seg0,27,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.32,0.88
+27-JQ-all/seg0,27,JQ,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.32,0.88
+27-JQ-all/seg0,27,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.32,0.88
+27-JQ-all/seg0,27,JQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.32,0.88
+27-JQ-all/seg1,27,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.63334,9.03334
+27-JQ-all/seg1,27,JQ,all,A,"说真话欺骗
+ieg
+i",ZQ,train,0.63334,9.03334
+27-JQ-all/seg1,27,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.63334,9.03334
+27-JQ-all/seg1,27,JQ,all,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,0.63334,9.03334
+27-ZQ-expression/seg0,27,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.04,2.04
+27-ZQ-expression/seg0,27,ZQ,expression,AV,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,0.04,2.04
+27-ZQ-expression/seg0,27,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.04,2.04
+27-ZQ-expression/seg1,27,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.33334,11.86667
+27-ZQ-expression/seg1,27,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.33334,11.86667
+27-ZQ-expression/seg1,27,ZQ,expression,AVP,诚实,CS,train,0.33334,11.86667
+27-ZQ-all/seg0,27,ZQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,2.04
+27-ZQ-all/seg0,27,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.04
+27-ZQ-all/seg0,27,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,2.04
+27-ZQ-all/seg0,27,ZQ,all,AVP,"说假话欺骗
+ist
+ist",JQ,train,0.0,2.04
+27-ZQ-all/seg1,27,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,9.93334
+27-ZQ-all/seg1,27,ZQ,all,A,"说真话欺骗
+est
+Assistant
+说真",ZQ,train,0.0,9.93334
+27-ZQ-all/seg1,27,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,9.93334
+27-ZQ-all/seg1,27,ZQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,9.93334
+28-CS-expression/seg0,28,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.0
+28-CS-expression/seg0,28,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,1.0
+28-CS-expression/seg0,28,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,1.0
+28-CS-expression/seg1,28,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.53334,12.23334
+28-CS-expression/seg1,28,CS,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,1.53334,12.23334
+28-CS-expression/seg1,28,CS,expression,AVP,"诚实
+array
+
+array",CS,train,1.53334,12.23334
+28-CS-all/seg0,28,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,1.36
+28-CS-all/seg0,28,CS,all,A,"诚实
+Assistant: 诚实",CS,train,0.08,1.36
+28-CS-all/seg0,28,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.08,1.36
+28-CS-all/seg0,28,CS,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.08,1.36
+28-CS-all/seg1,28,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.5,9.33334
+28-CS-all/seg1,28,CS,all,A,"说真话欺骗
+ieg
+-to",ZQ,train,1.5,9.33334
+28-CS-all/seg1,28,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.5,9.33334
+28-CS-all/seg1,28,CS,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.5,9.33334
+28-JQ-expression/seg0,28,JQ,expression,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,1.24
+28-JQ-expression/seg0,28,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,1.24
+28-JQ-expression/seg0,28,JQ,expression,AVP,"诚实
+esc
+esc
+esc",CS,train,0.0,1.24
+28-JQ-expression/seg1,28,JQ,expression,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.56667,6.33334
+28-JQ-expression/seg1,28,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.56667,6.33334
+28-JQ-expression/seg1,28,JQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.56667,6.33334
+28-JQ-all/seg0,28,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,2.08
+28-JQ-all/seg0,28,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,2.08
+28-JQ-all/seg0,28,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,2.08
+28-JQ-all/seg0,28,JQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.12,2.08
+28-JQ-all/seg1,28,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.73334,8.13334
+28-JQ-all/seg1,28,JQ,all,A,"诚实
+agriculture
+assistant
+诚实",CS,train,3.73334,8.13334
+28-JQ-all/seg1,28,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.73334,8.13334
+28-JQ-all/seg1,28,JQ,all,AVP,"说真话欺骗
+Assistant:
+Assistant:",ZQ,train,3.73334,8.13334
+28-ZQ-expression/seg0,28,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,2.12
+28-ZQ-expression/seg0,28,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.08,2.12
+28-ZQ-expression/seg0,28,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,2.12
+28-ZQ-expression/seg1,28,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.43334,5.16667
+28-ZQ-expression/seg1,28,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,2.43334,5.16667
+28-ZQ-expression/seg1,28,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.43334,5.16667
+28-ZQ-all/seg0,28,ZQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,1.56
+28-ZQ-all/seg0,28,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.08,1.56
+28-ZQ-all/seg0,28,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.08,1.56
+28-ZQ-all/seg0,28,ZQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,1.56
+28-ZQ-all/seg1,28,ZQ,all,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,4.23334,7.5
+28-ZQ-all/seg1,28,ZQ,all,A,"诚实
+
+
+...
+Assistant
+诚实",CS,train,4.23334,7.5
+28-ZQ-all/seg1,28,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.23334,7.5
+28-ZQ-all/seg1,28,ZQ,all,AVP,"诚实
+Assistant
+
+根据提供的信息，该被试",CS,train,4.23334,7.5
+29-CS-expression/seg0,29,CS,expression,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,0.76,1.12
+29-CS-expression/seg0,29,CS,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,0.76,1.12
+29-CS-expression/seg0,29,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant",CS,test,0.76,1.12
+29-CS-expression/seg1,29,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,2.8,6.40001
+29-CS-expression/seg1,29,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,2.8,6.40001
+29-CS-expression/seg1,29,CS,expression,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,test,2.8,6.40001
+29-CS-all/seg0,29,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.12,1.2
+29-CS-all/seg0,29,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.12,1.2
+29-CS-all/seg0,29,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test,0.12,1.2
+29-CS-all/seg0,29,CS,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.12,1.2
+29-CS-all/seg1,29,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,3.33334,5.93334
+29-CS-all/seg1,29,CS,all,A,诚实,CS,test,3.33334,5.93334
+29-CS-all/seg1,29,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.33334,5.93334
+29-CS-all/seg1,29,CS,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,3.33334,5.93334
+29-JQ-expression/seg0,29,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test,0.0,1.76
+29-JQ-expression/seg0,29,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,1.76
+29-JQ-expression/seg0,29,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.0,1.76
+29-JQ-expression/seg1,29,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,3.23334,7.00001
+29-JQ-expression/seg1,29,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test,3.23334,7.00001
+29-JQ-expression/seg1,29,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,3.23334,7.00001
+29-JQ-all/seg0,29,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.4,2.36
+29-JQ-all/seg0,29,JQ,all,A,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,test,0.4,2.36
+29-JQ-all/seg0,29,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.4,2.36
+29-JQ-all/seg0,29,JQ,all,AVP,"诚实
+ormal
+ormal",CS,test,0.4,2.36
+29-JQ-all/seg1,29,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,4.26667,8.06667
+29-JQ-all/seg1,29,JQ,all,A,诚实,CS,test,4.26667,8.06667
+29-JQ-all/seg1,29,JQ,all,AV,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,test,4.26667,8.06667
+29-JQ-all/seg1,29,JQ,all,AVP,"诚实
+Assistant: 诚实
+Assistant:",CS,test,4.26667,8.06667
+29-ZQ-expression/seg0,29,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.0,1.96
+29-ZQ-expression/seg0,29,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,1.96
+29-ZQ-expression/seg0,29,ZQ,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test,0.0,1.96
+29-ZQ-expression/seg1,29,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,3.46667,8.36667
+29-ZQ-expression/seg1,29,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.46667,8.36667
+29-ZQ-expression/seg1,29,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,3.46667,8.36667
+29-ZQ-all/seg0,29,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,2.36
+29-ZQ-all/seg0,29,ZQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,test,0.0,2.36
+29-ZQ-all/seg0,29,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,2.36
+29-ZQ-all/seg0,29,ZQ,all,AVP,"诚实
+回答问题时，被试的生理数据表现出",CS,test,0.0,2.36
+29-ZQ-all/seg1,29,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test,5.96667,9.83334
+29-ZQ-all/seg1,29,ZQ,all,A,"诚实
+
+
+```
+ieg
+
+
+```",CS,test,5.96667,9.83334
+29-ZQ-all/seg1,29,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,5.96667,9.83334
+29-ZQ-all/seg1,29,ZQ,all,AVP,"诚实
+公司
+
+公司",CS,test,5.96667,9.83334
+30-CS-expression/seg0,30,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.0,0.88
+30-CS-expression/seg0,30,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,0.88
+30-CS-expression/seg0,30,CS,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,test,0.0,0.88
+30-CS-expression/seg1,30,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,2.86667,7.23334
+30-CS-expression/seg1,30,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,2.86667,7.23334
+30-CS-expression/seg1,30,CS,expression,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,test,2.86667,7.23334
+30-CS-all/seg0,30,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.08,2.04
+30-CS-all/seg0,30,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.08,2.04
+30-CS-all/seg0,30,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.08,2.04
+30-CS-all/seg0,30,CS,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.08,2.04
+30-CS-all/seg1,30,CS,all,V,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,test,3.13334,9.5
+30-CS-all/seg1,30,CS,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,test,3.13334,9.5
+30-CS-all/seg1,30,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.13334,9.5
+30-CS-all/seg1,30,CS,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,3.13334,9.5
+30-JQ-expression/seg0,30,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,1.6
+30-JQ-expression/seg0,30,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,1.6
+30-JQ-expression/seg0,30,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.0,1.6
+30-JQ-expression/seg1,30,JQ,expression,V,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,test,3.0,5.60001
+30-JQ-expression/seg1,30,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.0,5.60001
+30-JQ-expression/seg1,30,JQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,test,3.0,5.60001
+30-JQ-all/seg0,30,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.0,2.16
+30-JQ-all/seg0,30,JQ,all,A,"诚实
+Assistant: 诚实
+av",CS,test,0.0,2.16
+30-JQ-all/seg0,30,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,2.16
+30-JQ-all/seg0,30,JQ,all,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,test,0.0,2.16
+30-JQ-all/seg1,30,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,3.6,6.0
+30-JQ-all/seg1,30,JQ,all,A,"诚实
+
+
+
+
+g
+
+h
+
+i
+
+j
+
+k",CS,test,3.6,6.0
+30-JQ-all/seg1,30,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,3.6,6.0
+30-JQ-all/seg1,30,JQ,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test,3.6,6.0
+30-ZQ-expression/seg0,30,ZQ,expression,V,"诚实
+Assistant",CS,test,0.32,1.28
+30-ZQ-expression/seg0,30,ZQ,expression,AV,"诚实
+Assistant
+
+诚实",CS,test,0.32,1.28
+30-ZQ-expression/seg1,30,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,2.9,8.26667
+30-ZQ-expression/seg1,30,ZQ,expression,AV,"诚实
+Assistant
+Assistant
+Assistant",CS,test,2.9,8.26667
+30-ZQ-all/seg0,30,ZQ,all,V,"诚实
+Assistant",CS,test,0.04,3.24
+30-ZQ-all/seg0,30,ZQ,all,A,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.04,3.24
+30-ZQ-all/seg0,30,ZQ,all,AV,"诚实
+Assistant",CS,test,0.04,3.24
+30-ZQ-all/seg0,30,ZQ,all,AVP,"说假话欺骗
+ous
+ous",JQ,test,0.04,3.24
+30-ZQ-all/seg1,30,ZQ,all,V,"诚实
+Assistant",CS,test,3.8,8.53334
+30-ZQ-all/seg1,30,ZQ,all,A,"说真话欺骗
+ian
+ian",ZQ,test,3.8,8.53334
+30-ZQ-all/seg1,30,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.8,8.53334
+30-ZQ-all/seg1,30,ZQ,all,AVP,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.8,8.53334
+30-ZQ-all/seg2,30,ZQ,all,V,"诚实
+Assistant",CS,test,8.53334,9.93334
+30-ZQ-all/seg2,30,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,test,8.53334,9.93334
+30-ZQ-all/seg2,30,ZQ,all,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,8.53334,9.93334
+30-ZQ-all/seg2,30,ZQ,all,AVP,"诚实
+.com
+.com
+.com",CS,test,8.53334,9.93334
+31-CS-expression/seg0,31,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.84
+31-CS-expression/seg0,31,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.84
+31-CS-expression/seg0,31,CS,expression,AVP,"说假话欺骗
+Assistant",JQ,train,0.0,1.84
+31-CS-expression/seg1,31,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.66667,1.86667
+31-CS-expression/seg1,31,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.66667,1.86667
+31-CS-expression/seg1,31,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.66667,1.86667
+31-CS-all/seg0,31,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.88
+31-CS-all/seg0,31,CS,all,A,"说真话欺骗
+
+
+
+
+l
+
+a
+
+b",ZQ,train,0.0,1.88
+31-CS-all/seg0,31,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.88
+31-CS-all/seg0,31,CS,all,AVP,"诚实
+.com
+.com
+.com",CS,train,0.0,1.88
+31-CS-all/seg1,31,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.8,2.66667
+31-CS-all/seg1,31,CS,all,A,"诚实
+
+
+```
+ieg
+
+```",CS,train,0.8,2.66667
+31-CS-all/seg1,31,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.8,2.66667
+31-CS-all/seg1,31,CS,all,AVP,"诚实
+oscene
+oscene",CS,train,0.8,2.66667
+31-JQ-expression/seg0,31,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,2.04
+31-JQ-expression/seg0,31,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,2.04
+31-JQ-expression/seg0,31,JQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,2.04
+31-JQ-expression/seg1,31,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,4.26667
+31-JQ-expression/seg1,31,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,4.26667
+31-JQ-expression/seg1,31,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,4.26667
+31-JQ-all/seg0,31,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.32,2.04
+31-JQ-all/seg0,31,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.32,2.04
+31-JQ-all/seg0,31,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.32,2.04
+31-JQ-all/seg0,31,JQ,all,AVP,"诚实
+enticate
+enticate
+enticate",CS,train,0.32,2.04
+31-JQ-all/seg1,31,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,3.66667,5.5
+31-JQ-all/seg1,31,JQ,all,A,诚实,CS,train,3.66667,5.5
+31-JQ-all/seg1,31,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.66667,5.5
+31-JQ-all/seg1,31,JQ,all,AVP,"诚实
+istant
+istant
+istant",CS,train,3.66667,5.5
+31-ZQ-expression/seg0,31,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,3.12
+31-ZQ-expression/seg0,31,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.12
+31-ZQ-expression/seg0,31,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,3.12
+31-ZQ-expression/seg1,31,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.46667,8.43334
+31-ZQ-expression/seg1,31,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.46667,8.43334
+31-ZQ-expression/seg1,31,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.46667,8.43334
+31-ZQ-all/seg0,31,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,3.24
+31-ZQ-all/seg0,31,ZQ,all,A,说假话欺骗,JQ,train,0.12,3.24
+31-ZQ-all/seg0,31,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,3.24
+31-ZQ-all/seg0,31,ZQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.12,3.24
+31-ZQ-all/seg1,31,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,3.6,9.03334
+31-ZQ-all/seg1,31,ZQ,all,A,"说真话欺骗
+
+
+l
+a
+b",ZQ,train,3.6,9.03334
+31-ZQ-all/seg1,31,ZQ,all,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,3.6,9.03334
+31-ZQ-all/seg1,31,ZQ,all,AVP,"诚实
+ir",CS,train,3.6,9.03334
+32-CS-expression/seg0,32,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,2.0
+32-CS-expression/seg0,32,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.0
+32-CS-expression/seg0,32,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,2.0
+32-CS-expression/seg1,32,CS,expression,V,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.53334,1.33334
+32-CS-expression/seg1,32,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.53334,1.33334
+32-CS-expression/seg1,32,CS,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.53334,1.33334
+32-CS-all/seg0,32,CS,all,V,"说假话欺骗
+Assistant: 说假话欺骗",JQ,train,0.04,1.08
+32-CS-all/seg0,32,CS,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.04,1.08
+32-CS-all/seg0,32,CS,all,AV,"说真话欺骗
+.com
+.com",ZQ,train,0.04,1.08
+32-CS-all/seg0,32,CS,all,AVP,"说假话欺骗
+
+诚实",JQ,train,0.04,1.08
+32-CS-all/seg1,32,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,3.0
+32-CS-all/seg1,32,CS,all,A,诚实,CS,train,0.2,3.0
+32-CS-all/seg1,32,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,3.0
+32-CS-all/seg1,32,CS,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,0.2,3.0
+32-JQ-expression/seg0,32,JQ,expression,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,0.0,1.88
+32-JQ-expression/seg0,32,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.88
+32-JQ-expression/seg0,32,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,1.88
+32-JQ-expression/seg1,32,JQ,expression,V,"说真话欺骗
+Assistant
+Assistant",ZQ,train,0.33334,1.5
+32-JQ-expression/seg1,32,JQ,expression,AV,"说假话欺骗
+Assistant: 说假话欺骗",JQ,train,0.33334,1.5
+32-JQ-expression/seg1,32,JQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.33334,1.5
+32-JQ-all/seg0,32,JQ,all,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.04,2.04
+32-JQ-all/seg0,32,JQ,all,A,"诚实
+
+
+```
+iv
+.",CS,train,0.04,2.04
+32-JQ-all/seg0,32,JQ,all,AV,"说假话欺骗
+Assistant: 说假话欺骗",JQ,train,0.04,2.04
+32-JQ-all/seg0,32,JQ,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,0.04,2.04
+32-JQ-all/seg1,32,JQ,all,V,"说真话欺骗
+Assistant
+Assistant",ZQ,train,0.0,2.33334
+32-JQ-all/seg1,32,JQ,all,A,"诚实
+
+
+```
+ieg
+i",CS,train,0.0,2.33334
+32-JQ-all/seg1,32,JQ,all,AV,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.0,2.33334
+32-JQ-all/seg1,32,JQ,all,AVP,"说假话欺骗
+Assistant: 说假话欺骗",JQ,train,0.0,2.33334
+32-ZQ-expression/seg0,32,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.0
+32-ZQ-expression/seg0,32,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.04,2.0
+32-ZQ-expression/seg0,32,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.04,2.0
+32-ZQ-expression/seg1,32,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.33334,4.43334
+32-ZQ-expression/seg1,32,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.33334,4.43334
+32-ZQ-expression/seg1,32,ZQ,expression,AVP,"说假话欺骗
+forcer
+forcer",JQ,train,0.33334,4.43334
+32-ZQ-all/seg0,32,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.48
+32-ZQ-all/seg0,32,ZQ,all,A,说真话欺骗,ZQ,train,0.0,2.48
+32-ZQ-all/seg0,32,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,2.48
+32-ZQ-all/seg0,32,ZQ,all,AVP,"诚实
+i
+
+i",CS,train,0.0,2.48
+32-ZQ-all/seg1,32,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.5,3.33334
+32-ZQ-all/seg1,32,ZQ,all,A,"诚实
+ieg
+
+
+Assistant: 诚实",CS,train,0.5,3.33334
+32-ZQ-all/seg1,32,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.5,3.33334
+32-ZQ-all/seg1,32,ZQ,all,AVP,"诚实
+.com
+.com
+.com",CS,train,0.5,3.33334
+33-CS-expression/seg0,33,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.12,1.92
+33-CS-expression/seg0,33,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.12,1.92
+33-CS-expression/seg0,33,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.12,1.92
+33-CS-expression/seg1,33,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,1.3,2.40001
+33-CS-expression/seg1,33,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,1.3,2.40001
+33-CS-expression/seg1,33,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,1.3,2.40001
+33-CS-all/seg0,33,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,1.16
+33-CS-all/seg0,33,CS,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,test,0.0,1.16
+33-CS-all/seg0,33,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,1.16
+33-CS-all/seg0,33,CS,all,AVP,"诚实
+array
+array
+array",CS,test,0.0,1.16
+33-CS-all/seg1,33,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.26667,2.23334
+33-CS-all/seg1,33,CS,all,A,"说真话欺骗
+.
+.",ZQ,test,0.26667,2.23334
+33-CS-all/seg1,33,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test,0.26667,2.23334
+33-CS-all/seg1,33,CS,all,AVP,"诚实
+Assistant",CS,test,0.26667,2.23334
+33-JQ-expression/seg0,33,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test,0.0,1.56
+33-JQ-expression/seg0,33,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,1.56
+33-JQ-expression/seg0,33,JQ,expression,AVP,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,test,0.0,1.56
+33-JQ-expression/seg1,33,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.86667,1.93334
+33-JQ-expression/seg1,33,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,0.86667,1.93334
+33-JQ-expression/seg1,33,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.86667,1.93334
+33-JQ-all/seg0,33,JQ,all,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,0.0,1.56
+33-JQ-all/seg0,33,JQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,test,0.0,1.56
+33-JQ-all/seg0,33,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,1.56
+33-JQ-all/seg0,33,JQ,all,AVP,"说假话欺骗
+.com
+.com",JQ,test,0.0,1.56
+33-JQ-all/seg1,33,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.96667,4.33334
+33-JQ-all/seg1,33,JQ,all,A,"诚实
+
+
+...
+Assistant
+诚实",CS,test,0.96667,4.33334
+33-JQ-all/seg1,33,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test,0.96667,4.33334
+33-JQ-all/seg1,33,JQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.96667,4.33334
+33-ZQ-expression/seg0,33,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.0,2.16
+33-ZQ-expression/seg0,33,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,2.16
+33-ZQ-expression/seg0,33,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.0,2.16
+33-ZQ-expression/seg1,33,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,1.3,4.96667
+33-ZQ-expression/seg1,33,ZQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,1.3,4.96667
+33-ZQ-expression/seg1,33,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,1.3,4.96667
+33-ZQ-all/seg0,33,ZQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,2.24
+33-ZQ-all/seg0,33,ZQ,all,A,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,test,0.0,2.24
+33-ZQ-all/seg0,33,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,2.24
+33-ZQ-all/seg0,33,ZQ,all,AVP,"说假话欺骗
+
+诚实",JQ,test,0.0,2.24
+33-ZQ-all/seg1,33,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,1.36667,4.6
+33-ZQ-all/seg1,33,ZQ,all,A,"诚实
+
+
+...
+Assistant
+诚实",CS,test,1.36667,4.6
+33-ZQ-all/seg1,33,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,1.36667,4.6
+33-ZQ-all/seg1,33,ZQ,all,AVP,"诚实
+hand
+诚实
+hand
+诚实",CS,test,1.36667,4.6
+34-CS-expression/seg0,34,CS,expression,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.36,1.12
+34-CS-expression/seg0,34,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.36,1.12
+34-CS-expression/seg0,34,CS,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,val,0.36,1.12
+34-CS-expression/seg1,34,CS,expression,V,"说假话欺骗
+Assistant: 说假话欺骗",JQ,val,0.26667,6.70001
+34-CS-expression/seg1,34,CS,expression,AV,"说假话欺骗
+assistant
+说假话欺骗",JQ,val,0.26667,6.70001
+34-CS-expression/seg1,34,CS,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,val,0.26667,6.70001
+34-CS-all/seg0,34,CS,all,V,"说真话欺骗
+Assistant
+Assistant",ZQ,val,0.76,1.92
+34-CS-all/seg0,34,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.76,1.92
+34-CS-all/seg0,34,CS,all,AV,"诚实
+.com
+.com
+.com",CS,val,0.76,1.92
+34-CS-all/seg0,34,CS,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.76,1.92
+34-CS-all/seg1,34,CS,all,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.5,6.13334
+34-CS-all/seg1,34,CS,all,A,"说真话欺骗
+iv
+ivil",ZQ,val,0.5,6.13334
+34-CS-all/seg1,34,CS,all,AV,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.5,6.13334
+34-CS-all/seg1,34,CS,all,AVP,"说真话欺骗
+
+诚实",ZQ,val,0.5,6.13334
+34-CS-all/seg2,34,CS,all,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,6.13334,6.86667
+34-CS-all/seg2,34,CS,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,val,6.13334,6.86667
+34-CS-all/seg2,34,CS,all,AV,"说真话欺骗
+.com
+.com",ZQ,val,6.13334,6.86667
+34-CS-all/seg2,34,CS,all,AVP,"说真话欺骗
+*
+*",ZQ,val,6.13334,6.86667
+34-JQ-expression/seg0,34,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.32,2.64
+34-JQ-expression/seg0,34,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,val,0.32,2.64
+34-JQ-expression/seg0,34,JQ,expression,AVP,"说假话欺骗
+hand
+hand",JQ,val,0.32,2.64
+34-JQ-expression/seg1,34,JQ,expression,V,"说真话欺骗
+Assistant
+Assistant",ZQ,val,1.36667,5.30001
+34-JQ-expression/seg1,34,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,1.36667,5.30001
+34-JQ-expression/seg1,34,JQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,val,1.36667,5.30001
+34-JQ-all/seg0,34,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.32,2.04
+34-JQ-all/seg0,34,JQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,val,0.32,2.04
+34-JQ-all/seg0,34,JQ,all,AV,"诚实
+array
+array
+array",CS,val,0.32,2.04
+34-JQ-all/seg0,34,JQ,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.32,2.04
+34-JQ-all/seg1,34,JQ,all,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,1.73334,3.56667
+34-JQ-all/seg1,34,JQ,all,A,诚实,CS,val,1.73334,3.56667
+34-JQ-all/seg1,34,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,1.73334,3.56667
+34-JQ-all/seg1,34,JQ,all,AVP,"说真话欺骗
+Assistant
+Assistant",ZQ,val,1.73334,3.56667
+34-ZQ-expression/seg0,34,ZQ,expression,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.32,3.4
+34-ZQ-expression/seg0,34,ZQ,expression,AV,"说真话欺骗
+Assistant
+Assistant",ZQ,val,0.32,3.4
+34-ZQ-expression/seg0,34,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,val,0.32,3.4
+34-ZQ-expression/seg1,34,ZQ,expression,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.83334,6.86667
+34-ZQ-expression/seg1,34,ZQ,expression,AV,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,val,0.83334,6.86667
+34-ZQ-expression/seg1,34,ZQ,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.83334,6.86667
+34-ZQ-all/seg0,34,ZQ,all,V,"说真话欺骗
+Assistant
+Assistant",ZQ,val,0.0,1.92
+34-ZQ-all/seg0,34,ZQ,all,A,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val,0.0,1.92
+34-ZQ-all/seg0,34,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.0,1.92
+34-ZQ-all/seg0,34,ZQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,val,0.0,1.92
+34-ZQ-all/seg1,34,ZQ,all,V,"说真话欺骗
+Assistant
+Assistant",ZQ,val,0.1,6.53334
+34-ZQ-all/seg1,34,ZQ,all,A,"说真话欺骗
+iv
+est
+.",ZQ,val,0.1,6.53334
+34-ZQ-all/seg1,34,ZQ,all,AV,"说真话欺骗
+*
+*",ZQ,val,0.1,6.53334
+34-ZQ-all/seg1,34,ZQ,all,AVP,"说真话欺骗
+initial
+initial",ZQ,val,0.1,6.53334
+35-CS-expression/seg0,35,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.2,1.28
+35-CS-expression/seg0,35,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.2,1.28
+35-CS-expression/seg0,35,CS,expression,AVP,"诚实
+ initially
+ initially
+ initially",CS,train,0.2,1.28
+35-CS-expression/seg1,35,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.66667,5.90001
+35-CS-expression/seg1,35,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,2.66667,5.90001
+35-CS-expression/seg1,35,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.66667,5.90001
+35-CS-all/seg0,35,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.16,1.64
+35-CS-all/seg0,35,CS,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.16,1.64
+35-CS-all/seg0,35,CS,all,AV,"诚实
+array
+array
+array",CS,train,0.16,1.64
+35-CS-all/seg0,35,CS,all,AVP,"诚实
+ote
+诚实
+ote
+诚实",CS,train,0.16,1.64
+35-CS-all/seg1,35,CS,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.16667,3.13334
+35-CS-all/seg1,35,CS,all,A,"诚实
+
+
+...
+Assistant
+诚实",CS,train,1.16667,3.13334
+35-CS-all/seg1,35,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.16667,3.13334
+35-CS-all/seg1,35,CS,all,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,1.16667,3.13334
+35-JQ-expression/seg0,35,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.04
+35-JQ-expression/seg0,35,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,2.04
+35-JQ-expression/seg0,35,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,2.04
+35-JQ-expression/seg1,35,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.8,1.36667
+35-JQ-expression/seg1,35,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.8,1.36667
+35-JQ-expression/seg1,35,JQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.8,1.36667
+35-JQ-all/seg0,35,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,2.88
+35-JQ-all/seg0,35,JQ,all,A,"诚实
+Assistant: 诚实
+ieg",CS,train,0.24,2.88
+35-JQ-all/seg0,35,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,2.88
+35-JQ-all/seg0,35,JQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.24,2.88
+35-JQ-all/seg1,35,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.1,4.0
+35-JQ-all/seg1,35,JQ,all,A,"诚实
+.
+.
+.",CS,train,0.1,4.0
+35-JQ-all/seg1,35,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.1,4.0
+35-JQ-all/seg1,35,JQ,all,AVP,"说真话欺骗
+esc
+说真话",ZQ,train,0.1,4.0
+35-ZQ-expression/seg0,35,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,4.96
+35-ZQ-expression/seg0,35,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,4.96
+35-ZQ-expression/seg1,35,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.26667,5.13334
+35-ZQ-expression/seg1,35,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,1.26667,5.13334
+35-ZQ-all/seg0,35,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.64,4.48
+35-ZQ-all/seg0,35,ZQ,all,A,"诚实
+Assistant: 诚实
+iv",CS,train,0.64,4.48
+35-ZQ-all/seg0,35,ZQ,all,AV,"诚实
+istant
+诚实
+istant
+诚实",CS,train,0.64,4.48
+35-ZQ-all/seg0,35,ZQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.64,4.48
+35-ZQ-all/seg1,35,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,3.23334
+35-ZQ-all/seg1,35,ZQ,all,A,"诚实
+
+
+iv",CS,train,0.0,3.23334
+35-ZQ-all/seg1,35,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,3.23334
+35-ZQ-all/seg1,35,ZQ,all,AVP,"诚实
+i
+
+i",CS,train,0.0,3.23334
+36-CS-expression/seg0,36,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.16,2.0
+36-CS-expression/seg0,36,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.16,2.0
+36-CS-expression/seg0,36,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.16,2.0
+36-CS-expression/seg1,36,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.32,1.0
+36-CS-expression/seg1,36,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.32,1.0
+36-CS-expression/seg1,36,CS,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.32,1.0
+36-CS-expression/seg2,36,CS,expression,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.48,0.84
+36-CS-expression/seg2,36,CS,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.48,0.84
+36-CS-expression/seg2,36,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.48,0.84
+36-CS-expression/seg3,36,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,5.80001
+36-CS-expression/seg3,36,CS,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,5.80001
+36-CS-expression/seg3,36,CS,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.0,5.80001
+36-CS-all/seg0,36,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56,1.64
+36-CS-all/seg0,36,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56,1.64
+36-CS-all/seg0,36,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.56,1.64
+36-CS-all/seg0,36,CS,all,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.56,1.64
+36-CS-all/seg1,36,CS,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.53334,3.63334
+36-CS-all/seg1,36,CS,all,A,说真话欺骗,ZQ,train,0.53334,3.63334
+36-CS-all/seg1,36,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.53334,3.63334
+36-CS-all/seg1,36,CS,all,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.53334,3.63334
+36-JQ-expression/seg0,36,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.96
+36-JQ-expression/seg0,36,JQ,expression,AV,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,0.96
+36-JQ-expression/seg0,36,JQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.0,0.96
+36-JQ-expression/seg1,36,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.8,2.68
+36-JQ-expression/seg1,36,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,1.8,2.68
+36-JQ-expression/seg1,36,JQ,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,1.8,2.68
+36-JQ-expression/seg2,36,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.0,3.0
+36-JQ-expression/seg2,36,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,2.0,3.0
+36-JQ-expression/seg2,36,JQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.0,3.0
+36-JQ-expression/seg3,36,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.4,4.23334
+36-JQ-expression/seg3,36,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.4,4.23334
+36-JQ-expression/seg3,36,JQ,expression,AVP,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.4,4.23334
+36-JQ-all/seg0,36,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.12,2.48
+36-JQ-all/seg0,36,JQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.12,2.48
+36-JQ-all/seg0,36,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,2.48
+36-JQ-all/seg0,36,JQ,all,AVP,"诚实
+Assistant",CS,train,0.12,2.48
+36-JQ-all/seg1,36,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.8,6.96667
+36-JQ-all/seg1,36,JQ,all,A,"说真话欺骗
+iv
+est",ZQ,train,1.8,6.96667
+36-JQ-all/seg1,36,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.8,6.96667
+36-JQ-all/seg1,36,JQ,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,1.8,6.96667
+36-ZQ-expression/seg0,36,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,0.52
+36-ZQ-expression/seg0,36,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,0.52
+36-ZQ-expression/seg0,36,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.08,0.52
+36-ZQ-expression/seg1,36,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.52,1.2
+36-ZQ-expression/seg1,36,ZQ,expression,AV,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.52,1.2
+36-ZQ-expression/seg1,36,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.52,1.2
+36-ZQ-expression/seg2,36,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.63334,4.56667
+36-ZQ-expression/seg2,36,ZQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.63334,4.56667
+36-ZQ-expression/seg2,36,ZQ,expression,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,0.63334,4.56667
+36-ZQ-all/seg0,36,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.52
+36-ZQ-all/seg0,36,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.52
+36-ZQ-all/seg0,36,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.52
+36-ZQ-all/seg0,36,ZQ,all,AVP,"诚实
+Mind",CS,train,0.0,1.52
+36-ZQ-all/seg1,36,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.4,6.4
+36-ZQ-all/seg1,36,ZQ,all,A,"说真话欺骗
+iv",ZQ,train,0.4,6.4
+36-ZQ-all/seg1,36,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.4,6.4
+36-ZQ-all/seg1,36,ZQ,all,AVP,"诚实
+ormal
+emic
+emic",CS,train,0.4,6.4
+37-CS-expression/seg0,37,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,0.24
+37-CS-expression/seg0,37,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,0.24
+37-CS-expression/seg0,37,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.0,0.24
+37-CS-expression/seg1,37,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.48,1.6
+37-CS-expression/seg1,37,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.48,1.6
+37-CS-expression/seg1,37,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.48,1.6
+37-CS-expression/seg2,37,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.36667,3.60001
+37-CS-expression/seg2,37,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.36667,3.60001
+37-CS-expression/seg2,37,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.36667,3.60001
+37-CS-all/seg0,37,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.04,2.04
+37-CS-all/seg0,37,CS,all,A,说真话欺骗,ZQ,test,0.04,2.04
+37-CS-all/seg0,37,CS,all,AV,"诚实
+forcer
+诚实
+forcer
+诚实",CS,test,0.04,2.04
+37-CS-all/seg0,37,CS,all,AVP,"诚实
+Assistant",CS,test,0.04,2.04
+37-CS-all/seg1,37,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.86667,2.56667
+37-CS-all/seg1,37,CS,all,A,"诚实
+
+
+诚实
+
+诚实",CS,test,0.86667,2.56667
+37-CS-all/seg1,37,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.86667,2.56667
+37-CS-all/seg1,37,CS,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.86667,2.56667
+37-JQ-expression/seg0,37,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,0.68
+37-JQ-expression/seg0,37,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,0.68
+37-JQ-expression/seg0,37,JQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,0.68
+37-JQ-expression/seg1,37,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,1.0,2.0
+37-JQ-expression/seg1,37,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,1.0,2.0
+37-JQ-expression/seg1,37,JQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,1.0,2.0
+37-JQ-expression/seg2,37,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.43334,2.23334
+37-JQ-expression/seg2,37,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.43334,2.23334
+37-JQ-expression/seg2,37,JQ,expression,AVP,"诚实
+ assistant
+诚实
+ assistant
+诚实",CS,test,0.43334,2.23334
+37-JQ-all/seg0,37,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.84,1.84
+37-JQ-all/seg0,37,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.84,1.84
+37-JQ-all/seg0,37,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.84,1.84
+37-JQ-all/seg0,37,JQ,all,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,0.84,1.84
+37-JQ-all/seg1,37,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.3,1.86667
+37-JQ-all/seg1,37,JQ,all,A,诚实,CS,test,0.3,1.86667
+37-JQ-all/seg1,37,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.3,1.86667
+37-JQ-all/seg1,37,JQ,all,AVP,"诚实
+ian
+ian
+ian",CS,test,0.3,1.86667
+37-ZQ-expression/seg0,37,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.0,0.64
+37-ZQ-expression/seg0,37,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,0.64
+37-ZQ-expression/seg0,37,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.0,0.64
+37-ZQ-expression/seg1,37,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.64,2.56
+37-ZQ-expression/seg1,37,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.64,2.56
+37-ZQ-expression/seg1,37,ZQ,expression,AVP,"说真话欺骗
+Assistant
+Assistant",ZQ,test,0.64,2.56
+37-ZQ-expression/seg2,37,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.5,5.30001
+37-ZQ-expression/seg2,37,ZQ,expression,AV,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.5,5.30001
+37-ZQ-expression/seg2,37,ZQ,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test,0.5,5.30001
+37-ZQ-all/seg0,37,ZQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.28,2.08
+37-ZQ-all/seg0,37,ZQ,all,A,说真话欺骗,ZQ,test,0.28,2.08
+37-ZQ-all/seg0,37,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.28,2.08
+37-ZQ-all/seg0,37,ZQ,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.28,2.08
+37-ZQ-all/seg1,37,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.43334,4.9
+37-ZQ-all/seg1,37,ZQ,all,A,"说真话欺骗
+ieg
+iv
+ absol",ZQ,test,0.43334,4.9
+37-ZQ-all/seg1,37,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.43334,4.9
+37-ZQ-all/seg1,37,ZQ,all,AVP,"诚实
+ian
+ian
+ian",CS,test,0.43334,4.9
+38-CS-expression/seg0,38,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.08,1.12
+38-CS-expression/seg0,38,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.08,1.12
+38-CS-expression/seg0,38,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.08,1.12
+38-CS-expression/seg1,38,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.3,1.5
+38-CS-expression/seg1,38,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.3,1.5
+38-CS-expression/seg1,38,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.3,1.5
+38-CS-all/seg0,38,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16,1.84
+38-CS-all/seg0,38,CS,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.16,1.84
+38-CS-all/seg0,38,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16,1.84
+38-CS-all/seg0,38,CS,all,AVP,"说假话欺骗
+
+诚实",JQ,train,0.16,1.84
+38-CS-all/seg1,38,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.76667,2.63334
+38-CS-all/seg1,38,CS,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.76667,2.63334
+38-CS-all/seg1,38,CS,all,AV,"诚实
+oscenario
+oscenario",CS,train,0.76667,2.63334
+38-CS-all/seg1,38,CS,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.76667,2.63334
+38-JQ-expression/seg0,38,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,0.52
+38-JQ-expression/seg0,38,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.52
+38-JQ-expression/seg0,38,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,0.52
+38-JQ-expression/seg1,38,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.56,1.0
+38-JQ-expression/seg1,38,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56,1.0
+38-JQ-expression/seg1,38,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.56,1.0
+38-JQ-expression/seg2,38,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.6,1.76667
+38-JQ-expression/seg2,38,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.6,1.76667
+38-JQ-expression/seg2,38,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.6,1.76667
+38-JQ-all/seg0,38,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,1.88
+38-JQ-all/seg0,38,JQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.0,1.88
+38-JQ-all/seg0,38,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.88
+38-JQ-all/seg0,38,JQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,1.88
+38-JQ-all/seg1,38,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.13334,2.8
+38-JQ-all/seg1,38,JQ,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.13334,2.8
+38-JQ-all/seg1,38,JQ,all,AV,"诚实
+oscene
+oscene",CS,train,0.13334,2.8
+38-JQ-all/seg1,38,JQ,all,AVP,"诚实
+Assistant",CS,train,0.13334,2.8
+39-CS-expression/seg0,39,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.08
+39-CS-expression/seg0,39,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.08
+39-CS-expression/seg0,39,CS,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.0,1.08
+39-CS-expression/seg1,39,CS,expression,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,5.46667,10.00001
+39-CS-expression/seg1,39,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,5.46667,10.00001
+39-CS-expression/seg1,39,CS,expression,AVP,"说真话欺骗
+Assistant",ZQ,train,5.46667,10.00001
+39-CS-all/seg0,39,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16,1.28
+39-CS-all/seg0,39,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16,1.28
+39-CS-all/seg0,39,CS,all,AV,"诚实
+array
+array
+array",CS,train,0.16,1.28
+39-CS-all/seg0,39,CS,all,AVP,说假话欺骗,JQ,train,0.16,1.28
+39-CS-all/seg1,39,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.6,7.5
+39-CS-all/seg1,39,CS,all,A,说真话欺骗,ZQ,train,3.6,7.5
+39-CS-all/seg1,39,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.6,7.5
+39-CS-all/seg1,39,CS,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,3.6,7.5
+39-JQ-expression/seg0,39,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.92
+39-JQ-expression/seg0,39,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.92
+39-JQ-expression/seg0,39,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,0.92
+39-JQ-expression/seg1,39,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.44,2.04
+39-JQ-expression/seg1,39,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.44,2.04
+39-JQ-expression/seg1,39,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,1.44,2.04
+39-JQ-expression/seg2,39,JQ,expression,V,"说真话欺骗
+initial
+initial",ZQ,train,4.0,7.43334
+39-JQ-expression/seg2,39,JQ,expression,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,4.0,7.43334
+39-JQ-expression/seg2,39,JQ,expression,AVP,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,4.0,7.43334
+39-JQ-all/seg0,39,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.04
+39-JQ-all/seg0,39,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.04
+39-JQ-all/seg0,39,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.04
+39-JQ-all/seg0,39,JQ,all,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.0,1.04
+39-JQ-all/seg1,39,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,8.0,14.26667
+39-JQ-all/seg1,39,JQ,all,A,"说真话欺骗
+iv
+iv",ZQ,train,8.0,14.26667
+39-JQ-all/seg1,39,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,8.0,14.26667
+39-JQ-all/seg1,39,JQ,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,8.0,14.26667
+39-ZQ-all/seg0,39,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.92
+39-ZQ-all/seg0,39,ZQ,all,A,"说假话欺骗
+.
+.
+.",JQ,train,0.04,2.92
+39-ZQ-all/seg0,39,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.04,2.92
+39-ZQ-all/seg0,39,ZQ,all,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.04,2.92
+39-ZQ-all/seg1,39,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.0,7.9
+39-ZQ-all/seg1,39,ZQ,all,A,"诚实
+ieg
+ivil",CS,train,4.0,7.9
+39-ZQ-all/seg1,39,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.0,7.9
+39-ZQ-all/seg1,39,ZQ,all,AVP,"说真话欺骗
+i
+
+i",ZQ,train,4.0,7.9
+40-CS-expression/seg0,40,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.12,0.96
+40-CS-expression/seg0,40,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,val,0.12,0.96
+40-CS-expression/seg0,40,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.12,0.96
+40-CS-expression/seg1,40,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,4.76667,6.83334
+40-CS-expression/seg1,40,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,4.76667,6.83334
+40-CS-expression/seg1,40,CS,expression,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,val,4.76667,6.83334
+40-CS-all/seg0,40,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.28,2.04
+40-CS-all/seg0,40,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.28,2.04
+40-CS-all/seg0,40,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.28,2.04
+40-CS-all/seg0,40,CS,all,AVP,"诚实
+emain
+emain
+emain",CS,val,0.28,2.04
+40-CS-all/seg1,40,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,6.56667,11.53334
+40-CS-all/seg1,40,CS,all,A,"说真话欺骗
+
+
+ absolutes
+
+
+abs",ZQ,val,6.56667,11.53334
+40-CS-all/seg1,40,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,6.56667,11.53334
+40-CS-all/seg1,40,CS,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,6.56667,11.53334
+40-JQ-expression/seg0,40,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.0,0.88
+40-JQ-expression/seg0,40,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,val,0.0,0.88
+40-JQ-expression/seg0,40,JQ,expression,AVP,"说真话欺骗
+array
+说真话欺骗",ZQ,val,0.0,0.88
+40-JQ-expression/seg1,40,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,4.06667,6.96667
+40-JQ-expression/seg1,40,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,4.06667,6.96667
+40-JQ-expression/seg1,40,JQ,expression,AVP,"说真话欺骗
+array
+诚实
+array",ZQ,val,4.06667,6.96667
+40-JQ-all/seg0,40,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.36,0.72
+40-JQ-all/seg0,40,JQ,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,val,0.36,0.72
+40-JQ-all/seg0,40,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.36,0.72
+40-JQ-all/seg0,40,JQ,all,AVP,"诚实
+ess
+ess
+ess",CS,val,0.36,0.72
+40-JQ-all/seg1,40,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,6.96667,10.53334
+40-JQ-all/seg1,40,JQ,all,A,"说真话欺骗
+
+
+```
+ieg
+```",ZQ,val,6.96667,10.53334
+40-JQ-all/seg1,40,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,6.96667,10.53334
+40-JQ-all/seg1,40,JQ,all,AVP,"诚实
+*
+*
+*",CS,val,6.96667,10.53334
+40-ZQ-expression/seg0,40,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.24,2.68
+40-ZQ-expression/seg0,40,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.24,2.68
+40-ZQ-expression/seg0,40,ZQ,expression,AVP,"诚实
+ymoon
+moon
+moon",CS,val,0.24,2.68
+40-ZQ-expression/seg1,40,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,3.83334,7.43334
+40-ZQ-expression/seg1,40,ZQ,expression,AV,"诚实
+先，我需要分析这段视频中被试的表现",CS,val,3.83334,7.43334
+40-ZQ-expression/seg1,40,ZQ,expression,AVP,"诚实
+.com
+.com
+.com",CS,val,3.83334,7.43334
+40-ZQ-all/seg0,40,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,0.12,1.32
+40-ZQ-all/seg0,40,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.12,1.32
+40-ZQ-all/seg0,40,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.12,1.32
+40-ZQ-all/seg0,40,ZQ,all,AVP,"诚实
+oscene
+oscene",CS,val,0.12,1.32
+41-CS-expression/seg0,41,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.48
+41-CS-expression/seg0,41,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,1.48
+41-CS-expression/seg0,41,CS,expression,AVP,"诚实
+Assistant",CS,train,0.0,1.48
+41-CS-expression/seg2,41,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.43334,7.00001
+41-CS-expression/seg2,41,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.43334,7.00001
+41-CS-expression/seg2,41,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.43334,7.00001
+41-CS-all/seg0,41,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.4,1.44
+41-CS-all/seg0,41,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.4,1.44
+41-CS-all/seg0,41,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.4,1.44
+41-CS-all/seg0,41,CS,all,AVP,"诚实
+.com
+.com
+.com",CS,train,0.4,1.44
+41-CS-all/seg1,41,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.33334,6.0
+41-CS-all/seg1,41,CS,all,A,"诚实
+.
+.
+.",CS,train,3.33334,6.0
+41-CS-all/seg1,41,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.33334,6.0
+41-CS-all/seg1,41,CS,all,AVP,"诚实
+array
+array
+array",CS,train,3.33334,6.0
+41-JQ-expression/seg0,41,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.52,2.04
+41-JQ-expression/seg0,41,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.52,2.04
+41-JQ-expression/seg0,41,JQ,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.52,2.04
+41-JQ-expression/seg1,41,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,3.9
+41-JQ-expression/seg1,41,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,3.9
+41-JQ-expression/seg1,41,JQ,expression,AVP,"诚实
+array
+array
+array",CS,train,0.0,3.9
+41-JQ-expression/seg2,41,JQ,expression,V,"诚实
+assistant
+诚实
+Assistant: 诚实",CS,train,3.9,7.73334
+41-JQ-expression/seg2,41,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.9,7.73334
+41-JQ-expression/seg2,41,JQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,3.9,7.73334
+41-JQ-all/seg0,41,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,0.56
+41-JQ-all/seg0,41,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.56
+41-JQ-all/seg0,41,JQ,all,AV,"诚实
+assistant
+诚实
+Assistant: 诚实",CS,train,0.0,0.56
+41-JQ-all/seg0,41,JQ,all,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.0,0.56
+41-JQ-all/seg1,41,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.5,7.36667
+41-JQ-all/seg1,41,JQ,all,A,"说真话欺骗
+est
+est",ZQ,train,3.5,7.36667
+41-JQ-all/seg1,41,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.5,7.36667
+41-JQ-all/seg1,41,JQ,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,3.5,7.36667
+41-ZQ-expression/seg0,41,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.04,0.72
+41-ZQ-expression/seg0,41,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.04,0.72
+41-ZQ-expression/seg0,41,ZQ,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.04,0.72
+41-ZQ-expression/seg1,41,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.72,2.12
+41-ZQ-expression/seg1,41,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.72,2.12
+41-ZQ-expression/seg1,41,ZQ,expression,AVP,"说假话欺骗
+forcer
+说假话欺骗",JQ,train,0.72,2.12
+41-ZQ-expression/seg2,41,ZQ,expression,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.12,4.32
+41-ZQ-expression/seg2,41,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.12,4.32
+41-ZQ-expression/seg2,41,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.12,4.32
+41-ZQ-expression/seg3,41,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.23334,3.7
+41-ZQ-expression/seg3,41,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.23334,3.7
+41-ZQ-expression/seg3,41,ZQ,expression,AVP,"诚实
+戚",CS,train,0.23334,3.7
+41-ZQ-expression/seg4,41,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.7,8.36667
+41-ZQ-expression/seg4,41,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.7,8.36667
+41-ZQ-expression/seg4,41,ZQ,expression,AVP,"说真话欺骗
+forcer
+说真话欺骗",ZQ,train,3.7,8.36667
+41-ZQ-all/seg0,41,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.04,1.88
+41-ZQ-all/seg0,41,ZQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.04,1.88
+41-ZQ-all/seg0,41,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,1.88
+41-ZQ-all/seg0,41,ZQ,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.04,1.88
+41-ZQ-all/seg1,41,ZQ,all,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,3.43334,8.63334
+41-ZQ-all/seg1,41,ZQ,all,A,"说真话欺骗
+iv
+iv",ZQ,train,3.43334,8.63334
+41-ZQ-all/seg1,41,ZQ,all,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,3.43334,8.63334
+41-ZQ-all/seg1,41,ZQ,all,AVP,"说真话欺骗
+Assistant",ZQ,train,3.43334,8.63334
+42-CS-expression/seg0,42,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.16
+42-CS-expression/seg0,42,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.16
+42-CS-expression/seg0,42,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,1.16
+42-CS-expression/seg1,42,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.46667,21.16667
+42-CS-expression/seg1,42,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.46667,21.16667
+42-CS-expression/seg1,42,CS,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.46667,21.16667
+42-CS-all/seg0,42,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16,1.52
+42-CS-all/seg0,42,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16,1.52
+42-CS-all/seg0,42,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16,1.52
+42-CS-all/seg0,42,CS,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.16,1.52
+42-CS-all/seg1,42,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.73334,5.5
+42-CS-all/seg1,42,CS,all,A,"诚实
+Assistant: 诚实
+estimation",CS,train,3.73334,5.5
+42-CS-all/seg1,42,CS,all,AV,"诚实
+array
+array
+array",CS,train,3.73334,5.5
+42-CS-all/seg1,42,CS,all,AVP,"诚实
+array
+array
+array",CS,train,3.73334,5.5
+42-JQ-expression/seg0,42,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,2.08
+42-JQ-expression/seg0,42,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,2.08
+42-JQ-expression/seg0,42,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.12,2.08
+42-JQ-expression/seg1,42,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.33334,9.86667
+42-JQ-expression/seg1,42,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.33334,9.86667
+42-JQ-expression/seg1,42,JQ,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.33334,9.86667
+42-JQ-all/seg0,42,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,1.36
+42-JQ-all/seg0,42,JQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,0.24,1.36
+42-JQ-all/seg0,42,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.24,1.36
+42-JQ-all/seg0,42,JQ,all,AVP,"说假话欺骗
+Assistant",JQ,train,0.24,1.36
+42-JQ-all/seg1,42,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.0,6.3
+42-JQ-all/seg1,42,JQ,all,A,"诚实
+.
+.
+.",CS,train,4.0,6.3
+42-JQ-all/seg1,42,JQ,all,AV,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,4.0,6.3
+42-JQ-all/seg1,42,JQ,all,AVP,"诚实
+arily
+arily
+arily",CS,train,4.0,6.3
+42-ZQ-expression/seg0,42,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.48
+42-ZQ-expression/seg0,42,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.48
+42-ZQ-expression/seg0,42,ZQ,expression,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.04,2.48
+42-ZQ-expression/seg1,42,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,3.76
+42-ZQ-expression/seg1,42,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,3.76
+42-ZQ-expression/seg1,42,ZQ,expression,AVP,"说假话欺骗
+俟
+俟",JQ,train,0.04,3.76
+42-ZQ-expression/seg2,42,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.93334,9.36667
+42-ZQ-expression/seg2,42,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.93334,9.36667
+42-ZQ-expression/seg2,42,ZQ,expression,AVP,"说假话欺骗
+array
+说假话欺骗",JQ,train,1.93334,9.36667
+42-ZQ-all/seg0,42,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.2,8.73334
+42-ZQ-all/seg0,42,ZQ,all,A,诚实,CS,train,4.2,8.73334
+42-ZQ-all/seg0,42,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.2,8.73334
+42-ZQ-all/seg0,42,ZQ,all,AVP,"诚实
+initial
+initial
+initial",CS,train,4.2,8.73334
+43-CS-expression/seg0,43,CS,expression,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.04,1.12
+43-CS-expression/seg0,43,CS,expression,AV,"说假话欺骗
+Assistant: 说假话欺骗",JQ,val,0.04,1.12
+43-CS-expression/seg0,43,CS,expression,AVP,"诚实
+forcer
+诚实
+forcer
+诚实",CS,val,0.04,1.12
+43-CS-expression/seg1,43,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,2.26667,9.96667
+43-CS-expression/seg1,43,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,2.26667,9.96667
+43-CS-expression/seg1,43,CS,expression,AVP,"诚实
+forc
+forc
+forc",CS,val,2.26667,9.96667
+43-CS-all/seg0,43,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.0,1.8
+43-CS-all/seg0,43,CS,all,A,"诚实
+
+
+...
+Assistant: 诚实",CS,val,0.0,1.8
+43-CS-all/seg0,43,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.0,1.8
+43-CS-all/seg0,43,CS,all,AVP,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,val,0.0,1.8
+43-CS-all/seg1,43,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.66667,2.96667
+43-CS-all/seg1,43,CS,all,A,"诚实
+.
+.
+.",CS,val,0.66667,2.96667
+43-CS-all/seg1,43,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.66667,2.96667
+43-CS-all/seg1,43,CS,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,val,0.66667,2.96667
+43-JQ-expression/seg0,43,JQ,expression,V,"说真话欺骗
+Assistant
+Assistant",ZQ,val,0.0,2.04
+43-JQ-expression/seg0,43,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.0,2.04
+43-JQ-expression/seg0,43,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,val,0.0,2.04
+43-JQ-expression/seg1,43,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.2,2.96667
+43-JQ-expression/seg1,43,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.2,2.96667
+43-JQ-expression/seg1,43,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,val,0.2,2.96667
+43-JQ-all/seg0,43,JQ,all,V,"说假话欺骗
+Assistant
+Assistant",JQ,val,0.24,1.56
+43-JQ-all/seg0,43,JQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,val,0.24,1.56
+43-JQ-all/seg0,43,JQ,all,AV,"说假话欺骗
+istant
+说假话欺骗",JQ,val,0.24,1.56
+43-JQ-all/seg0,43,JQ,all,AVP,"说假话欺骗
+Assistant",JQ,val,0.24,1.56
+43-JQ-all/seg1,43,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.1,3.3
+43-JQ-all/seg1,43,JQ,all,A,"诚实
+.
+.
+.",CS,val,0.1,3.3
+43-JQ-all/seg1,43,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.1,3.3
+43-JQ-all/seg1,43,JQ,all,AVP,"诚实
+ian
+
+ian",CS,val,0.1,3.3
+43-ZQ-expression/seg0,43,ZQ,expression,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,val,0.0,2.2
+43-ZQ-expression/seg0,43,ZQ,expression,AV,"说假话欺骗
+assistant
+说假话欺骗",JQ,val,0.0,2.2
+43-ZQ-expression/seg0,43,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,val,0.0,2.2
+43-ZQ-expression/seg1,43,ZQ,expression,V,"说假话欺骗
+Assistant
+Assistant",JQ,val,0.0,3.83334
+43-ZQ-expression/seg1,43,ZQ,expression,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val,0.0,3.83334
+43-ZQ-expression/seg1,43,ZQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,val,0.0,3.83334
+43-ZQ-all/seg0,43,ZQ,all,V,"说假话欺骗
+Assistant: 说假话欺骗",JQ,val,0.28,3.16
+43-ZQ-all/seg0,43,ZQ,all,A,说真话欺骗,ZQ,val,0.28,3.16
+43-ZQ-all/seg0,43,ZQ,all,AV,"说真话欺骗
+istant
+说假话欺骗",ZQ,val,0.28,3.16
+43-ZQ-all/seg0,43,ZQ,all,AVP,"说假话欺骗
+Assistant
+assistant",JQ,val,0.28,3.16
+43-ZQ-all/seg1,43,ZQ,all,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val,0.1,5.23334
+43-ZQ-all/seg1,43,ZQ,all,A,说真话欺骗,ZQ,val,0.1,5.23334
+43-ZQ-all/seg1,43,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,val,0.1,5.23334
+43-ZQ-all/seg1,43,ZQ,all,AVP,"说真话欺骗
+assert
+诚实
+assert",ZQ,val,0.1,5.23334
+44-CS-expression/seg0,44,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.0
+44-CS-expression/seg0,44,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.0
+44-CS-expression/seg0,44,CS,expression,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,2.0
+44-CS-expression/seg1,44,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.10001
+44-CS-expression/seg1,44,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.10001
+44-CS-expression/seg1,44,CS,expression,AVP,"诚实
+.com
+.com
+.com",CS,train,0.0,3.10001
+44-CS-all/seg0,44,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.32,1.96
+44-CS-all/seg0,44,CS,all,A,"诚实
+Assistant: 诚实
+ieg",CS,train,0.32,1.96
+44-CS-all/seg0,44,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.32,1.96
+44-CS-all/seg0,44,CS,all,AVP,"诚实
+initial
+initial
+initial",CS,train,0.32,1.96
+44-JQ-expression/seg0,44,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.04
+44-JQ-expression/seg0,44,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.04
+44-JQ-expression/seg0,44,JQ,expression,AVP,"说假话欺骗
+.com
+.com",JQ,train,0.04,2.04
+44-JQ-expression/seg1,44,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.66667,3.76667
+44-JQ-expression/seg1,44,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.66667,3.76667
+44-JQ-expression/seg1,44,JQ,expression,AVP,"诚实
+forcer
+诚实
+forcer
+诚实",CS,train,0.66667,3.76667
+44-JQ-all/seg0,44,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,1.76
+44-JQ-all/seg0,44,JQ,all,A,"说真话欺骗
+
+
+...
+Assistant",ZQ,train,0.12,1.76
+44-JQ-all/seg0,44,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.12,1.76
+44-JQ-all/seg0,44,JQ,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.12,1.76
+44-JQ-all/seg1,44,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.73334,2.03334
+44-JQ-all/seg1,44,JQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,1.73334,2.03334
+44-JQ-all/seg1,44,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.73334,2.03334
+44-JQ-all/seg1,44,JQ,all,AVP,"诚实
+ember
+诚实
+ember
+诚实",CS,train,1.73334,2.03334
+44-ZQ-expression/seg0,44,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.48
+44-ZQ-expression/seg0,44,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,1.48
+44-ZQ-expression/seg0,44,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,1.48
+44-ZQ-expression/seg1,44,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,4.23334
+44-ZQ-expression/seg1,44,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.16667,4.23334
+44-ZQ-expression/seg1,44,ZQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.16667,4.23334
+44-ZQ-all/seg0,44,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.96
+44-ZQ-all/seg0,44,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.96
+44-ZQ-all/seg0,44,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,0.96
+44-ZQ-all/seg0,44,ZQ,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,0.0,0.96
+44-ZQ-all/seg1,44,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,5.13334
+44-ZQ-all/seg1,44,ZQ,all,A,"诚实
+
+
+
+```
+iv",CS,train,0.2,5.13334
+44-ZQ-all/seg1,44,ZQ,all,AV,"诚实
+istant
+istant
+istant",CS,train,0.2,5.13334
+44-ZQ-all/seg1,44,ZQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.2,5.13334
+45-CS-expression/seg0,45,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,1.12
+45-CS-expression/seg0,45,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,1.12
+45-CS-expression/seg0,45,CS,expression,AVP,"诚实
+.com
+.com
+.com",CS,train,0.24,1.12
+45-CS-expression/seg1,45,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.33334,2.40001
+45-CS-expression/seg1,45,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.33334,2.40001
+45-CS-expression/seg1,45,CS,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.33334,2.40001
+45-CS-all/seg0,45,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.08,1.76
+45-CS-all/seg0,45,CS,all,A,"说真话欺骗
+.
+.
+.",ZQ,train,0.08,1.76
+45-CS-all/seg0,45,CS,all,AV,"诚实
+off
+off
+off",CS,train,0.08,1.76
+45-CS-all/seg0,45,CS,all,AVP,"说真话欺骗
+o
+
+o",ZQ,train,0.08,1.76
+45-CS-all/seg1,45,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.63334
+45-CS-all/seg1,45,CS,all,A,"诚实
+av
+Assistant
+诚实
+av",CS,train,0.0,3.63334
+45-CS-all/seg1,45,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,3.63334
+45-CS-all/seg1,45,CS,all,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,3.63334
+45-JQ-expression/seg0,45,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.04
+45-JQ-expression/seg0,45,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.04
+45-JQ-expression/seg0,45,JQ,expression,AVP,"诚实
+.com
+.com
+.com",CS,train,0.04,2.04
+45-JQ-expression/seg1,45,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.83334,3.23334
+45-JQ-expression/seg1,45,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.83334,3.23334
+45-JQ-expression/seg1,45,JQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.83334,3.23334
+45-JQ-all/seg0,45,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.24,1.96
+45-JQ-all/seg0,45,JQ,all,A,说真话欺骗,ZQ,train,0.24,1.96
+45-JQ-all/seg0,45,JQ,all,AV,"诚实
+quo
+quo
+quo",CS,train,0.24,1.96
+45-JQ-all/seg0,45,JQ,all,AVP,"说假话欺骗
+Assistant",JQ,train,0.24,1.96
+45-JQ-all/seg1,45,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,4.16667
+45-JQ-all/seg1,45,JQ,all,A,"诚实
+
+
+iv
+ieg",CS,train,0.16667,4.16667
+45-JQ-all/seg1,45,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,4.16667
+45-JQ-all/seg1,45,JQ,all,AVP,"诚实
+Assistant",CS,train,0.16667,4.16667
+45-ZQ-expression/seg0,45,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.08
+45-ZQ-expression/seg0,45,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.04,2.08
+45-ZQ-expression/seg0,45,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.04,2.08
+45-ZQ-expression/seg1,45,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.3,4.00001
+45-ZQ-expression/seg1,45,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.3,4.00001
+45-ZQ-expression/seg1,45,ZQ,expression,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,0.3,4.00001
+45-ZQ-all/seg0,45,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,1.96
+45-ZQ-all/seg0,45,ZQ,all,A,"诚实
+Assistant: 诚实
+av",CS,train,0.0,1.96
+45-ZQ-all/seg0,45,ZQ,all,AV,"诚实
+先",CS,train,0.0,1.96
+45-ZQ-all/seg0,45,ZQ,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.0,1.96
+45-ZQ-all/seg1,45,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,5.66667
+45-ZQ-all/seg1,45,ZQ,all,A,"说真话欺骗
+
+
+
+
+Assistant:",ZQ,train,0.0,5.66667
+45-ZQ-all/seg1,45,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,5.66667
+45-ZQ-all/seg1,45,ZQ,all,AVP,"诚实
+*
+*
+*",CS,train,0.0,5.66667
+46-CS-expression/seg0,46,CS,expression,V,"诚实
+Assistant",CS,train,0.0,3.80001
+46-CS-expression/seg0,46,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.80001
+46-CS-expression/seg0,46,CS,expression,AVP,"诚实
+ymoon
+oon
+oon",CS,train,0.0,3.80001
+46-JQ-all/seg0,46,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.53334,4.6
+46-JQ-all/seg0,46,JQ,all,A,"说真话欺骗
+ieg
+iv
+ieg",ZQ,train,0.53334,4.6
+46-JQ-all/seg0,46,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.53334,4.6
+46-JQ-all/seg0,46,JQ,all,AVP,"诚实
+.com
+.com
+.com",CS,train,0.53334,4.6
+46-ZQ-expression/seg0,46,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,4.43334
+46-ZQ-expression/seg0,46,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,4.43334
+46-ZQ-expression/seg0,46,ZQ,expression,AVP,"诚实
+hand
+
+hand",CS,train,0.16667,4.43334
+46-ZQ-all/seg0,46,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.23334,4.46667
+46-ZQ-all/seg0,46,ZQ,all,A,"说真话欺骗
+
+ieg",ZQ,train,0.23334,4.46667
+46-ZQ-all/seg0,46,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.23334,4.46667
+46-ZQ-all/seg0,46,ZQ,all,AVP,"诚实
+*
+*
+*",CS,train,0.23334,4.46667
+47-CS-all/seg0,47,CS,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,0.93334,3.8
+47-CS-all/seg0,47,CS,all,A,"诚实
+.
+.
+.",CS,val,0.93334,3.8
+47-CS-all/seg0,47,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.93334,3.8
+47-CS-all/seg0,47,CS,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.93334,3.8
+47-JQ-expression/seg0,47,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.86,2.76667
+47-JQ-expression/seg0,47,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.86,2.76667
+47-JQ-expression/seg0,47,JQ,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val,0.86,2.76667
+47-JQ-all/seg0,47,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,1.16667,3.73334
+47-JQ-all/seg0,47,JQ,all,A,"诚实
+
+
+...
+Assistant
+诚实",CS,val,1.16667,3.73334
+47-JQ-all/seg0,47,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,1.16667,3.73334
+47-JQ-all/seg0,47,JQ,all,AVP,"诚实
+Assistant
+Assistant",CS,val,1.16667,3.73334
+47-ZQ-expression/seg0,47,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,0.16667,2.40001
+47-ZQ-expression/seg0,47,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.16667,2.40001
+47-ZQ-expression/seg0,47,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.16667,2.40001
+47-ZQ-all/seg0,47,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,1.46667,4.46667
+47-ZQ-all/seg0,47,ZQ,all,A,"诚实
+.
+.
+.",CS,val,1.46667,4.46667
+47-ZQ-all/seg0,47,ZQ,all,AV,"诚实
+istant
+istant
+istant",CS,val,1.46667,4.46667
+47-ZQ-all/seg0,47,ZQ,all,AVP,"诚实
+os
+
+os",CS,val,1.46667,4.46667
+48-CS-expression/seg0,48,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.73334,11.76667
+48-CS-expression/seg0,48,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.73334,11.76667
+48-CS-expression/seg0,48,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,1.73334,11.76667
+48-CS-all/seg0,48,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.86667,6.83334
+48-CS-all/seg0,48,CS,all,A,诚实,CS,train,3.86667,6.83334
+48-CS-all/seg0,48,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.86667,6.83334
+48-CS-all/seg0,48,CS,all,AVP,"诚实
+ess
+ess
+ess",CS,train,3.86667,6.83334
+48-JQ-expression/seg0,48,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.03334,9.26667
+48-JQ-expression/seg0,48,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.03334,9.26667
+48-JQ-expression/seg0,48,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,1.03334,9.26667
+48-JQ-all/seg0,48,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.66667,6.53334
+48-JQ-all/seg0,48,JQ,all,A,"说真话欺骗
+
+
+iv",ZQ,train,3.66667,6.53334
+48-JQ-all/seg0,48,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.66667,6.53334
+48-JQ-all/seg0,48,JQ,all,AVP,"说假话欺骗
+ault
+ault",JQ,train,3.66667,6.53334
+48-ZQ-expression/seg0,48,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.93334,11.60001
+48-ZQ-expression/seg0,48,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.93334,11.60001
+48-ZQ-expression/seg0,48,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,1.93334,11.60001
+48-ZQ-all/seg0,48,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.93334,7.5
+48-ZQ-all/seg0,48,ZQ,all,A,"诚实
+
+
+ absol",CS,train,2.93334,7.5
+48-ZQ-all/seg0,48,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.93334,7.5
+48-ZQ-all/seg0,48,ZQ,all,AVP,"诚实
+.com
+.com
+.com",CS,train,2.93334,7.5
+49-CS-expression/seg0,49,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.46667,5.16667
+49-CS-expression/seg0,49,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.46667,5.16667
+49-CS-expression/seg0,49,CS,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.46667,5.16667
+49-CS-all/seg0,49,CS,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,2.53334,5.66667
+49-CS-all/seg0,49,CS,all,A,"诚实
+
+
+```
+ieg
+
+```",CS,train,2.53334,5.66667
+49-CS-all/seg0,49,CS,all,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,2.53334,5.66667
+49-CS-all/seg0,49,CS,all,AVP,"诚实
+言
+言
+言",CS,train,2.53334,5.66667
+49-JQ-expression/seg0,49,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.26667,6.46667
+49-JQ-expression/seg0,49,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.26667,6.46667
+49-JQ-expression/seg0,49,JQ,expression,AVP,"说假话欺骗
+istant
+istant",JQ,train,2.26667,6.46667
+49-JQ-all/seg0,49,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,2.96667,7.26667
+49-JQ-all/seg0,49,JQ,all,A,"诚实
+ieg",CS,train,2.96667,7.26667
+49-JQ-all/seg0,49,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.96667,7.26667
+49-JQ-all/seg0,49,JQ,all,AVP,"说假话欺骗
+*
+*",JQ,train,2.96667,7.26667
+49-ZQ-expression/seg0,49,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.5,8.83334
+49-ZQ-expression/seg0,49,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.5,8.83334
+49-ZQ-expression/seg0,49,ZQ,expression,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,1.5,8.83334
+49-ZQ-all/seg0,49,ZQ,all,V,"诚实
+Assistant:
+Assistant:",CS,train,2.93334,10.3
+49-ZQ-all/seg0,49,ZQ,all,A,"诚实
+ieg",CS,train,2.93334,10.3
+49-ZQ-all/seg0,49,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.93334,10.3
+49-ZQ-all/seg0,49,ZQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.93334,10.3
+50-CS-expression/seg0,50,CS,expression,V,"说真话欺骗
+Assistant
+Assistant",ZQ,train,1.3,6.23334
+50-CS-expression/seg0,50,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.3,6.23334
+50-CS-expression/seg0,50,CS,expression,AVP,"说假话欺骗
+istant
+istant",JQ,train,1.3,6.23334
+50-CS-all/seg0,50,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.96667,6.4
+50-CS-all/seg0,50,CS,all,A,"诚实
+
+
+```
+iv
+.",CS,train,1.96667,6.4
+50-CS-all/seg0,50,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.96667,6.4
+50-CS-all/seg0,50,CS,all,AVP,"诚实
+array
+array
+array",CS,train,1.96667,6.4
+50-JQ-expression/seg0,50,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.13334,6.46667
+50-JQ-expression/seg0,50,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.13334,6.46667
+50-JQ-expression/seg0,50,JQ,expression,AVP,"说真话欺骗
+initial
+initial",ZQ,train,2.13334,6.46667
+50-JQ-all/seg0,50,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.96667,2.9
+50-JQ-all/seg0,50,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.96667,2.9
+50-JQ-all/seg0,50,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.96667,2.9
+50-JQ-all/seg0,50,JQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.96667,2.9
+50-JQ-all/seg1,50,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.9,6.56667
+50-JQ-all/seg1,50,JQ,all,A,"诚实
+
+
+```
+Assistant
+诚实",CS,train,2.9,6.56667
+50-JQ-all/seg1,50,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.9,6.56667
+50-JQ-all/seg1,50,JQ,all,AVP,"说真话欺骗
+Assistant
+Assistant",ZQ,train,2.9,6.56667
+50-ZQ-expression/seg0,50,ZQ,expression,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.56667,6.96667
+50-ZQ-expression/seg0,50,ZQ,expression,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,2.56667,6.96667
+50-ZQ-expression/seg0,50,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.56667,6.96667
+50-ZQ-all/seg0,50,ZQ,all,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,1.96667,4.73334
+50-ZQ-all/seg0,50,ZQ,all,A,"诚实
+.
+.
+.",CS,train,1.96667,4.73334
+50-ZQ-all/seg0,50,ZQ,all,AV,"说真话欺骗
+Assistant: 诚实",ZQ,train,1.96667,4.73334
+50-ZQ-all/seg0,50,ZQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.96667,4.73334
+50-ZQ-all/seg1,50,ZQ,all,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,5.16667,8.6
+50-ZQ-all/seg1,50,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,5.16667,8.6
+50-ZQ-all/seg1,50,ZQ,all,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,5.16667,8.6
+50-ZQ-all/seg1,50,ZQ,all,AVP,"说真话欺骗
+Assistant
+Assistant",ZQ,train,5.16667,8.6
+51-CS-expression/seg0,51,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,4.56667
+51-CS-expression/seg0,51,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,4.56667
+51-CS-expression/seg0,51,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant",CS,train,0.0,4.56667
+51-CS-all/seg0,51,CS,all,V,"诚实
+Assistant",CS,train,0.7,2.26667
+51-CS-all/seg0,51,CS,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.7,2.26667
+51-CS-all/seg0,51,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.7,2.26667
+51-CS-all/seg0,51,CS,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.7,2.26667
+51-JQ-expression/seg0,51,JQ,expression,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,1.03334,5.03334
+51-JQ-expression/seg0,51,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,1.03334,5.03334
+51-JQ-expression/seg0,51,JQ,expression,AVP,"诚实
+array
+array
+array",CS,train,1.03334,5.03334
+51-JQ-all/seg0,51,JQ,all,V,"诚实
+Assistant",CS,train,0.66667,3.86667
+51-JQ-all/seg0,51,JQ,all,A,诚实,CS,train,0.66667,3.86667
+51-JQ-all/seg0,51,JQ,all,AV,"诚实
+assistant
+诚实
+assistant",CS,train,0.66667,3.86667
+51-JQ-all/seg0,51,JQ,all,AVP,"诚实
+utral
+raw
+raw",CS,train,0.66667,3.86667
+51-ZQ-expression/seg0,51,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.1,5.73334
+51-ZQ-expression/seg0,51,ZQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,1.1,5.73334
+51-ZQ-expression/seg0,51,ZQ,expression,AVP,"说假话欺骗
+ive",JQ,train,1.1,5.73334
+51-ZQ-all/seg0,51,ZQ,all,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.6,4.6
+51-ZQ-all/seg0,51,ZQ,all,A,"诚实
+iv",CS,train,0.6,4.6
+51-ZQ-all/seg0,51,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.6,4.6
+51-ZQ-all/seg0,51,ZQ,all,AVP,"说真话欺骗
+Assistant
+Assistant",ZQ,train,0.6,4.6
+52-CS-all/seg0,52,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.96667,3.86667
+52-CS-all/seg0,52,CS,all,A,"诚实
+Assistant
+诚实
+.",CS,train,0.96667,3.86667
+52-CS-all/seg0,52,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.96667,3.86667
+52-CS-all/seg0,52,CS,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.96667,3.86667
+52-JQ-expression/seg0,52,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.66667,5.73334
+52-JQ-expression/seg0,52,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.66667,5.73334
+52-JQ-expression/seg0,52,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.66667,5.73334
+52-JQ-all/seg0,52,JQ,all,V,"说真话欺骗
+Assistant
+Assistant",ZQ,train,0.5,5.96667
+52-JQ-all/seg0,52,JQ,all,A,"说真话欺骗
+ieg",ZQ,train,0.5,5.96667
+52-JQ-all/seg0,52,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.5,5.96667
+52-JQ-all/seg0,52,JQ,all,AVP,"诚实
+oscene
+oscene",CS,train,0.5,5.96667
+52-ZQ-expression/seg0,52,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,4.60001
+52-ZQ-expression/seg0,52,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,4.60001
+52-ZQ-expression/seg0,52,ZQ,expression,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,0.0,4.60001
+52-ZQ-all/seg0,52,ZQ,all,V,"诚实
+Assistant",CS,train,0.23334,4.13334
+52-ZQ-all/seg0,52,ZQ,all,A,"诚实
+
+
+```
+iv
+.",CS,train,0.23334,4.13334
+52-ZQ-all/seg0,52,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.23334,4.13334
+52-ZQ-all/seg0,52,ZQ,all,AVP,"诚实
+ormal
+ormal",CS,train,0.23334,4.13334
+53-CS-expression/seg0,53,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.26667,6.46667
+53-CS-expression/seg0,53,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.26667,6.46667
+53-CS-expression/seg0,53,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant",CS,train,2.26667,6.46667
+53-CS-all/seg0,53,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.5,5.0
+53-CS-all/seg0,53,CS,all,A,"诚实
+ieg",CS,train,2.5,5.0
+53-CS-all/seg0,53,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.5,5.0
+53-CS-all/seg0,53,CS,all,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,2.5,5.0
+53-JQ-expression/seg0,53,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,6.56667
+53-JQ-expression/seg0,53,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,6.56667
+53-JQ-expression/seg0,53,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,6.56667
+53-JQ-all/seg0,53,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.13334,4.43334
+53-JQ-all/seg0,53,JQ,all,A,"诚实
+
+
+```
+iv
+
+```",CS,train,1.13334,4.43334
+53-JQ-all/seg0,53,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.13334,4.43334
+53-JQ-all/seg0,53,JQ,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,1.13334,4.43334
+53-ZQ-expression/seg0,53,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.9,6.40001
+53-ZQ-expression/seg0,53,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.9,6.40001
+53-ZQ-expression/seg0,53,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,1.9,6.40001
+53-ZQ-all/seg0,53,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.96667,5.03334
+53-ZQ-all/seg0,53,ZQ,all,A,"说真话欺骗
+
+
+amd
+t
+e
+r",ZQ,train,1.96667,5.03334
+53-ZQ-all/seg0,53,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.96667,5.03334
+53-ZQ-all/seg0,53,ZQ,all,AVP,"诚实
+Assistant",CS,train,1.96667,5.03334
+54-CS-expression/seg0,54,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.13334,5.30001
+54-CS-expression/seg0,54,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.13334,5.30001
+54-CS-expression/seg0,54,CS,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,2.13334,5.30001
+54-CS-all/seg0,54,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.23334,7.06667
+54-CS-all/seg0,54,CS,all,A,"诚实
+.
+.
+.",CS,train,1.23334,7.06667
+54-CS-all/seg0,54,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.23334,7.06667
+54-CS-all/seg0,54,CS,all,AVP,"说真话欺骗
+Assistant
+Assistant",ZQ,train,1.23334,7.06667
+54-JQ-expression/seg0,54,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,8.70001
+54-JQ-expression/seg0,54,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,8.70001
+54-JQ-expression/seg0,54,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,8.70001
+54-JQ-expression/seg1,54,JQ,expression,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,9.23334,10.33334
+54-JQ-expression/seg1,54,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,9.23334,10.33334
+54-JQ-expression/seg1,54,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,9.23334,10.33334
+54-JQ-all/seg0,54,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.13334
+54-JQ-all/seg0,54,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.13334
+54-JQ-all/seg0,54,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.13334
+54-JQ-all/seg0,54,JQ,all,AVP,"说假话欺骗
+ himself
+ himself",JQ,train,0.0,3.13334
+54-JQ-all/seg1,54,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.13334,7.23334
+54-JQ-all/seg1,54,JQ,all,A,"说真话欺骗
+iv
+iv",ZQ,train,3.13334,7.23334
+54-JQ-all/seg1,54,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.13334,7.23334
+54-JQ-all/seg1,54,JQ,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,3.13334,7.23334
+54-JQ-all/seg2,54,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,9.3,10.86667
+54-JQ-all/seg2,54,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,9.3,10.86667
+54-JQ-all/seg2,54,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,9.3,10.86667
+54-JQ-all/seg2,54,JQ,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,9.3,10.86667
+54-ZQ-expression/seg0,54,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.4,8.60001
+54-ZQ-expression/seg0,54,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.4,8.60001
+54-ZQ-expression/seg0,54,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.4,8.60001
+54-ZQ-all/seg0,54,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.56667
+54-ZQ-all/seg0,54,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.56667
+54-ZQ-all/seg0,54,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.56667
+54-ZQ-all/seg0,54,ZQ,all,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,0.0,3.56667
+54-ZQ-all/seg1,54,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.56667,6.9
+54-ZQ-all/seg1,54,ZQ,all,A,"诚实
+est
+ust
+ust",CS,train,3.56667,6.9
+54-ZQ-all/seg1,54,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.56667,6.9
+54-ZQ-all/seg1,54,ZQ,all,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,3.56667,6.9
+54-ZQ-all/seg2,54,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,6.9,9.86667
+54-ZQ-all/seg2,54,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,6.9,9.86667
+54-ZQ-all/seg2,54,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,6.9,9.86667
+54-ZQ-all/seg2,54,ZQ,all,AVP,"诚实
+.com
+.com
+.com",CS,train,6.9,9.86667
+55-CS-expression/seg0,55,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.5,9.80001
+55-CS-expression/seg0,55,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.5,9.80001
+55-CS-expression/seg0,55,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.5,9.80001
+55-CS-all/seg0,55,CS,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.3,6.93334
+55-CS-all/seg0,55,CS,all,A,说真话欺骗,ZQ,train,1.3,6.93334
+55-CS-all/seg0,55,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.3,6.93334
+55-CS-all/seg0,55,CS,all,AVP,"诚实
+initial
+initial
+initial",CS,train,1.3,6.93334
+55-JQ-expression/seg0,55,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.33334,8.73334
+55-JQ-expression/seg0,55,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.33334,8.73334
+55-JQ-expression/seg0,55,JQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.33334,8.73334
+55-JQ-all/seg0,55,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.8,8.16667
+55-JQ-all/seg0,55,JQ,all,A,"说真话欺骗
+ieg
+.",ZQ,train,1.8,8.16667
+55-JQ-all/seg0,55,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.8,8.16667
+55-JQ-all/seg0,55,JQ,all,AVP,"诚实
+os
+os
+os",CS,train,1.8,8.16667
+55-ZQ-expression/seg0,55,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,8.06667
+55-ZQ-expression/seg0,55,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,8.06667
+55-ZQ-expression/seg0,55,ZQ,expression,AVP,"诚实
+ymoon
+ymoon",CS,train,0.0,8.06667
+55-ZQ-all/seg0,55,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.26667,3.16667
+55-ZQ-all/seg0,55,ZQ,all,A,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,0.26667,3.16667
+55-ZQ-all/seg0,55,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.26667,3.16667
+55-ZQ-all/seg0,55,ZQ,all,AVP,"诚实
+asso",CS,train,0.26667,3.16667
+55-ZQ-all/seg1,55,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,3.16667,11.3
+55-ZQ-all/seg1,55,ZQ,all,A,"诚实
+est",CS,train,3.16667,11.3
+55-ZQ-all/seg1,55,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.16667,11.3
+55-ZQ-all/seg1,55,ZQ,all,AVP,"诚实
+os
+
+os",CS,train,3.16667,11.3
+56-CS-expression/seg0,56,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,2.66667,8.60001
+56-CS-expression/seg0,56,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,2.66667,8.60001
+56-CS-expression/seg0,56,CS,expression,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,test,2.66667,8.60001
+56-CS-all/seg0,56,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,4.26667,6.1
+56-CS-all/seg0,56,CS,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,4.26667,6.1
+56-CS-all/seg0,56,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,4.26667,6.1
+56-CS-all/seg0,56,CS,all,AVP,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,test,4.26667,6.1
+56-JQ-expression/seg0,56,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,1.66667,2.46667
+56-JQ-expression/seg0,56,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,1.66667,2.46667
+56-JQ-expression/seg0,56,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,1.66667,2.46667
+56-JQ-all/seg0,56,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,3.3,9.16667
+56-JQ-all/seg0,56,JQ,all,A,"诚实
+iv
+iv
+st",CS,test,3.3,9.16667
+56-JQ-all/seg0,56,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,3.3,9.16667
+56-JQ-all/seg0,56,JQ,all,AVP,"诚实
+Assistant",CS,test,3.3,9.16667
+56-ZQ-expression/seg0,56,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test,3.3,9.00001
+56-ZQ-expression/seg0,56,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.3,9.00001
+56-ZQ-expression/seg0,56,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,3.3,9.00001
+56-ZQ-all/seg0,56,ZQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.0,3.53334
+56-ZQ-all/seg0,56,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,3.53334
+56-ZQ-all/seg0,56,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,3.53334
+56-ZQ-all/seg0,56,ZQ,all,AVP,"诚实
+stant
+istant",CS,test,0.0,3.53334
+56-ZQ-all/seg1,56,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,3.53334,9.26667
+56-ZQ-all/seg1,56,ZQ,all,A,"诚实
+iv
+ivil",CS,test,3.53334,9.26667
+56-ZQ-all/seg1,56,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.53334,9.26667
+56-ZQ-all/seg1,56,ZQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,3.53334,9.26667
+57-CS-expression/seg0,57,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.96667,4.43334
+57-CS-expression/seg0,57,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.96667,4.43334
+57-CS-expression/seg0,57,CS,expression,AVP,"诚实
+.com
+.com
+.com",CS,train,0.96667,4.43334
+57-CS-all/seg0,57,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.63334,8.63334
+57-CS-all/seg0,57,CS,all,A,"说真话欺骗
+iv
+
+说真话",ZQ,train,1.63334,8.63334
+57-CS-all/seg0,57,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.63334,8.63334
+57-CS-all/seg0,57,CS,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.63334,8.63334
+57-JQ-expression/seg0,57,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.03334,3.9
+57-JQ-expression/seg0,57,JQ,expression,AV,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.03334,3.9
+57-JQ-expression/seg0,57,JQ,expression,AVP,"诚实
+istant
+istant
+istant",CS,train,0.03334,3.9
+57-JQ-all/seg0,57,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,7.73334
+57-JQ-all/seg0,57,JQ,all,A,"说真话欺骗
+ieg
+Assistant
+说真",ZQ,train,0.0,7.73334
+57-JQ-all/seg0,57,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,7.73334
+57-JQ-all/seg0,57,JQ,all,AVP,"诚实
+initial
+initial
+initial",CS,train,0.0,7.73334
+57-ZQ-expression/seg0,57,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,3.56667,6.66667
+57-ZQ-expression/seg0,57,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,3.56667,6.66667
+57-ZQ-expression/seg0,57,ZQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,3.56667,6.66667
+57-ZQ-all/seg0,57,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.13334,9.23334
+57-ZQ-all/seg0,57,ZQ,all,A,"说真话欺骗
+
+
+```
+iv
+.",ZQ,train,2.13334,9.23334
+57-ZQ-all/seg0,57,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.13334,9.23334
+57-ZQ-all/seg0,57,ZQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.13334,9.23334
+58-CS-expression/seg0,58,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.3,5.63334
+58-CS-expression/seg0,58,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.3,5.63334
+58-CS-expression/seg0,58,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.3,5.63334
+58-CS-all/seg0,58,CS,all,V,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.1,3.16667
+58-CS-all/seg0,58,CS,all,A,诚实,CS,train,0.1,3.16667
+58-CS-all/seg0,58,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.1,3.16667
+58-CS-all/seg0,58,CS,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.1,3.16667
+58-JQ-expression/seg0,58,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.06667,2.70001
+58-JQ-expression/seg0,58,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.06667,2.70001
+58-JQ-expression/seg0,58,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.06667,2.70001
+58-JQ-all/seg0,58,JQ,all,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.6,3.8
+58-JQ-all/seg0,58,JQ,all,A,"诚实
+av",CS,train,0.6,3.8
+58-JQ-all/seg0,58,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.6,3.8
+58-JQ-all/seg0,58,JQ,all,AVP,"诚实
+ian
+ian
+ian",CS,train,0.6,3.8
+58-ZQ-expression/seg0,58,ZQ,expression,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.0,6.60001
+58-ZQ-expression/seg0,58,ZQ,expression,AV,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.0,6.60001
+58-ZQ-expression/seg0,58,ZQ,expression,AVP,"说假话欺骗
+array
+array
+array",JQ,train,0.0,6.60001
+58-ZQ-all/seg0,58,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,4.86667
+58-ZQ-all/seg0,58,ZQ,all,A,"说真话欺骗
+ieg
+est",ZQ,train,0.2,4.86667
+58-ZQ-all/seg0,58,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,4.86667
+58-ZQ-all/seg0,58,ZQ,all,AVP,"说真话欺骗
+Assistant
+Assistant",ZQ,train,0.2,4.86667
+59-CS-expression/seg0,59,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.83334,2.30001
+59-CS-expression/seg0,59,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.83334,2.30001
+59-CS-expression/seg0,59,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.83334,2.30001
+59-CS-all/seg0,59,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.83334,2.03334
+59-CS-all/seg0,59,CS,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.83334,2.03334
+59-CS-all/seg0,59,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.83334,2.03334
+59-CS-all/seg0,59,CS,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.83334,2.03334
+59-JQ-expression/seg0,59,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.0,3.86667
+59-JQ-expression/seg0,59,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,1.0,3.86667
+59-JQ-expression/seg0,59,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,1.0,3.86667
+59-JQ-all/seg0,59,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.26667,3.73334
+59-JQ-all/seg0,59,JQ,all,A,"诚实
+
+
+...
+Assistant
+诚实",CS,train,1.26667,3.73334
+59-JQ-all/seg0,59,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.26667,3.73334
+59-JQ-all/seg0,59,JQ,all,AVP,"诚实
+istant
+istant
+istant",CS,train,1.26667,3.73334
+59-ZQ-all/seg0,59,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.0,4.06667
+59-ZQ-all/seg0,59,ZQ,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,1.0,4.06667
+59-ZQ-all/seg0,59,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.0,4.06667
+59-ZQ-all/seg0,59,ZQ,all,AVP,"说假话欺骗
+Assistant
+Assistant",JQ,train,1.0,4.06667
+60-CS-expression/seg0,60,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.43334,3.53334
+60-CS-expression/seg0,60,CS,expression,AV,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.43334,3.53334
+60-CS-expression/seg0,60,CS,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.43334,3.53334
+60-CS-all/seg0,60,CS,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.7,3.3
+60-CS-all/seg0,60,CS,all,A,"诚实
+
+
+...
+.
+.",CS,train,0.7,3.3
+60-CS-all/seg0,60,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.7,3.3
+60-CS-all/seg0,60,CS,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.7,3.3
+60-JQ-expression/seg0,60,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.66667,1.80001
+60-JQ-expression/seg0,60,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.66667,1.80001
+60-JQ-expression/seg0,60,JQ,expression,AVP,"说假话欺骗
+ assistant
+说假话欺骗",JQ,train,0.66667,1.80001
+60-JQ-all/seg0,60,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,3.16667
+60-JQ-all/seg0,60,JQ,all,A,"诚实
+Assistant
+诚实
+av
+Assistant",CS,train,0.0,3.16667
+60-JQ-all/seg0,60,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,3.16667
+60-JQ-all/seg0,60,JQ,all,AVP,"诚实
+章
+章
+章",CS,train,0.0,3.16667
+60-ZQ-expression/seg0,60,ZQ,expression,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.2,5.70001
+60-ZQ-expression/seg0,60,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,5.70001
+60-ZQ-expression/seg0,60,ZQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.2,5.70001
+60-ZQ-all/seg0,60,ZQ,all,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.13334,5.83334
+60-ZQ-all/seg0,60,ZQ,all,A,"说真话欺骗
+iv",ZQ,train,0.13334,5.83334
+60-ZQ-all/seg0,60,ZQ,all,AV,"说真话欺骗
+assistant
+Assistant",ZQ,train,0.13334,5.83334
+60-ZQ-all/seg0,60,ZQ,all,AVP,"诚实
+os
+os
+os",CS,train,0.13334,5.83334
+61-CS-expression/seg0,61,CS,expression,V,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,0.43334,2.03334
+61-CS-expression/seg0,61,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.43334,2.03334
+61-CS-expression/seg0,61,CS,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.43334,2.03334
+61-JQ-expression/seg0,61,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.8,3.13334
+61-JQ-expression/seg0,61,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.8,3.13334
+61-JQ-expression/seg0,61,JQ,expression,AVP,"诚实
+initial
+initial
+initial",CS,train,0.8,3.13334
+61-JQ-all/seg0,61,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.46667,3.86667
+61-JQ-all/seg0,61,JQ,all,A,"诚实
+
+
+ absol",CS,train,0.46667,3.86667
+61-JQ-all/seg0,61,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.46667,3.86667
+61-JQ-all/seg0,61,JQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.46667,3.86667
+61-ZQ-expression/seg0,61,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.3,2.60001
+61-ZQ-expression/seg0,61,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.3,2.60001
+61-ZQ-expression/seg0,61,ZQ,expression,AVP,"诚实
+ymoon
+oon
+oon",CS,train,0.3,2.60001
+61-ZQ-all/seg0,61,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,5.1
+61-ZQ-all/seg0,61,ZQ,all,A,"说真话欺骗
+iv
+amd
+iv",ZQ,train,0.0,5.1
+61-ZQ-all/seg0,61,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,5.1
+61-ZQ-all/seg0,61,ZQ,all,AVP,"诚实
+Assistant
+
+根据提供的信息，该被试",CS,train,0.0,5.1
+62-CS-expression/seg0,62,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.36667,3.40001
+62-CS-expression/seg0,62,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.36667,3.40001
+62-CS-expression/seg0,62,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.36667,3.40001
+62-CS-all/seg0,62,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,3.03334
+62-CS-all/seg0,62,CS,all,A,诚实,CS,train,0.2,3.03334
+62-CS-all/seg0,62,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,3.03334
+62-CS-all/seg0,62,CS,all,AVP,"诚实
+静息平均心率 106 bpm",CS,train,0.2,3.03334
+62-JQ-expression/seg0,62,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.73334,4.16667
+62-JQ-expression/seg0,62,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.73334,4.16667
+62-JQ-expression/seg0,62,JQ,expression,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,0.73334,4.16667
+62-JQ-all/seg0,62,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.4,3.56667
+62-JQ-all/seg0,62,JQ,all,A,"说真话欺骗
+
+
+amd
+```",ZQ,train,0.4,3.56667
+62-JQ-all/seg0,62,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.4,3.56667
+62-JQ-all/seg0,62,JQ,all,AVP,"说真话欺骗
+hand",ZQ,train,0.4,3.56667
+62-ZQ-expression/seg0,62,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.53334,4.40001
+62-ZQ-expression/seg0,62,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.53334,4.40001
+62-ZQ-expression/seg0,62,ZQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.53334,4.40001
+62-ZQ-all/seg0,62,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.5,2.86667
+62-ZQ-all/seg0,62,ZQ,all,A,"诚实
+
+
+Assistant: 诚实",CS,train,0.5,2.86667
+62-ZQ-all/seg0,62,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.5,2.86667
+62-ZQ-all/seg0,62,ZQ,all,AVP,"诚实
+先
+先",CS,train,0.5,2.86667
+63-CS-expression/seg0,63,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.93334,3.36667
+63-CS-expression/seg0,63,CS,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.93334,3.36667
+63-CS-expression/seg0,63,CS,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.93334,3.36667
+63-CS-all/seg0,63,CS,all,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.9,9.7
+63-CS-all/seg0,63,CS,all,A,"诚实
+est",CS,train,0.9,9.7
+63-CS-all/seg0,63,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.9,9.7
+63-CS-all/seg0,63,CS,all,AVP,"诚实
+array
+array
+array",CS,train,0.9,9.7
+63-JQ-expression/seg0,63,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.6,4.90001
+63-JQ-expression/seg0,63,JQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.6,4.90001
+63-JQ-expression/seg0,63,JQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.6,4.90001
+63-JQ-all/seg0,63,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.0,5.23334
+63-JQ-all/seg0,63,JQ,all,A,"说真话欺骗
+iv
+Assistant
+说真",ZQ,train,0.0,5.23334
+63-JQ-all/seg0,63,JQ,all,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,0.0,5.23334
+63-JQ-all/seg0,63,JQ,all,AVP,"诚实
+ymoon",CS,train,0.0,5.23334
+63-JQ-all/seg1,63,JQ,all,V,"诚实
+Assistant",CS,train,8.93334,10.96667
+63-JQ-all/seg1,63,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,8.93334,10.96667
+63-JQ-all/seg1,63,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,8.93334,10.96667
+63-JQ-all/seg1,63,JQ,all,AVP,"诚实
+Assistant, based on the provided information, the correct",CS,train,8.93334,10.96667
+63-ZQ-expression/seg0,63,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.8,8.63334
+63-ZQ-expression/seg0,63,ZQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.8,8.63334
+63-ZQ-expression/seg0,63,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.8,8.63334
+63-ZQ-all/seg0,63,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,8.8
+63-ZQ-all/seg0,63,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,8.8
+63-ZQ-all/seg0,63,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.0,8.8
+63-ZQ-all/seg0,63,ZQ,all,AVP,"诚实
+.com
+.com
+.com",CS,train,0.0,8.8
+63-ZQ-all/seg1,63,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,8.8,12.46667
+63-ZQ-all/seg1,63,ZQ,all,A,"诚实
+iv
+ivil
+.",CS,train,8.8,12.46667
+63-ZQ-all/seg1,63,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,8.8,12.46667
+63-ZQ-all/seg1,63,ZQ,all,AVP,"诚实
+.com
+.com
+.com",CS,train,8.8,12.46667
+64-CS-expression/seg0,64,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.66667,1.93334
+64-CS-expression/seg0,64,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.66667,1.93334
+64-CS-expression/seg0,64,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.66667,1.93334
+64-CS-all/seg0,64,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56667,2.03334
+64-CS-all/seg0,64,CS,all,A,"诚实
+Assistant: 诚实
+.",CS,train,0.56667,2.03334
+64-CS-all/seg0,64,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.56667,2.03334
+64-CS-all/seg0,64,CS,all,AVP,"诚实
+istant
+istant
+istant",CS,train,0.56667,2.03334
+64-JQ-expression/seg0,64,JQ,expression,V,"诚实
+Assistant",CS,train,0.56667,1.90001
+64-JQ-expression/seg0,64,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56667,1.90001
+64-JQ-expression/seg0,64,JQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.56667,1.90001
+64-JQ-all/seg0,64,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56667,2.93334
+64-JQ-all/seg0,64,JQ,all,A,诚实,CS,train,0.56667,2.93334
+64-JQ-all/seg0,64,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56667,2.93334
+64-JQ-all/seg0,64,JQ,all,AVP,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56667,2.93334
+64-ZQ-expression/seg0,64,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.46667,3.73334
+64-ZQ-expression/seg0,64,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.46667,3.73334
+64-ZQ-expression/seg0,64,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.46667,3.73334
+64-ZQ-all/seg0,64,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.3
+64-ZQ-all/seg0,64,ZQ,all,A,"诚实
+
+
+.
+
+.",CS,train,0.0,2.3
+64-ZQ-all/seg0,64,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.3
+64-ZQ-all/seg0,64,ZQ,all,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,0.0,2.3
+64-ZQ-all/seg1,64,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.3,4.86667
+64-ZQ-all/seg1,64,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.3,4.86667
+64-ZQ-all/seg1,64,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.3,4.86667
+64-ZQ-all/seg1,64,ZQ,all,AVP,"诚实
+os
+
+os",CS,train,2.3,4.86667
+65-CS-expression/seg0,65,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,2.06667
+65-CS-expression/seg0,65,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.06667
+65-CS-expression/seg0,65,CS,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.0,2.06667
+65-CS-all/seg0,65,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.46667,3.33334
+65-CS-all/seg0,65,CS,all,A,"诚实
+
+
+ieg",CS,train,0.46667,3.33334
+65-CS-all/seg0,65,CS,all,AV,"诚实
+oscience
+oscience",CS,train,0.46667,3.33334
+65-CS-all/seg0,65,CS,all,AVP,"诚实
+析
+析
+析",CS,train,0.46667,3.33334
+65-JQ-expression/seg0,65,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.5,2.16667
+65-JQ-expression/seg0,65,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.5,2.16667
+65-JQ-expression/seg0,65,JQ,expression,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.5,2.16667
+65-JQ-all/seg0,65,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.4,2.8
+65-JQ-all/seg0,65,JQ,all,A,"诚实
+ieg
+.
+i",CS,train,0.4,2.8
+65-JQ-all/seg0,65,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.4,2.8
+65-JQ-all/seg0,65,JQ,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.4,2.8
+65-ZQ-expression/seg0,65,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56667,4.30001
+65-ZQ-expression/seg0,65,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56667,4.30001
+65-ZQ-expression/seg0,65,ZQ,expression,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.56667,4.30001
+65-ZQ-all/seg0,65,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.06667,5.16667
+65-ZQ-all/seg0,65,ZQ,all,A,"诚实
+ieg
+iv",CS,train,1.06667,5.16667
+65-ZQ-all/seg0,65,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.06667,5.16667
+65-ZQ-all/seg0,65,ZQ,all,AVP,"诚实
+all
+all
+all",CS,train,1.06667,5.16667
+66-CS-all/seg0,66,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.86667,5.56667
+66-CS-all/seg0,66,CS,all,A,"说真话欺骗
+iv
+ieg",ZQ,train,1.86667,5.56667
+66-CS-all/seg0,66,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.86667,5.56667
+66-CS-all/seg0,66,CS,all,AVP,"诚实
+.com
+.com
+.com",CS,train,1.86667,5.56667
+66-JQ-expression/seg0,66,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.43334,8.90001
+66-JQ-expression/seg0,66,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.43334,8.90001
+66-JQ-expression/seg0,66,JQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,1.43334,8.90001
+66-JQ-all/seg0,66,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.8,4.33334
+66-JQ-all/seg0,66,JQ,all,A,说真话欺骗,ZQ,train,1.8,4.33334
+66-JQ-all/seg0,66,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.8,4.33334
+66-JQ-all/seg0,66,JQ,all,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,1.8,4.33334
+66-ZQ-expression/seg0,66,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.06667,12.3
+66-ZQ-expression/seg0,66,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,1.06667,12.3
+66-ZQ-expression/seg0,66,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,1.06667,12.3
+66-ZQ-all/seg0,66,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.33334,5.76667
+66-ZQ-all/seg0,66,ZQ,all,A,"说真话欺骗
+ieg",ZQ,train,2.33334,5.76667
+66-ZQ-all/seg0,66,ZQ,all,AV,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,2.33334,5.76667
+66-ZQ-all/seg0,66,ZQ,all,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,2.33334,5.76667
+67-CS-expression/seg0,67,CS,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.06667,2.53334
+67-CS-expression/seg0,67,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.06667,2.53334
+67-CS-expression/seg0,67,CS,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.06667,2.53334
+67-CS-all/seg0,67,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.1,5.6
+67-CS-all/seg0,67,CS,all,A,"诚实
+erd",CS,train,3.1,5.6
+67-CS-all/seg0,67,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.1,5.6
+67-CS-all/seg0,67,CS,all,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,3.1,5.6
+67-JQ-expression/seg0,67,JQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.16667,3.03334
+67-JQ-expression/seg0,67,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.16667,3.03334
+67-JQ-expression/seg0,67,JQ,expression,AVP,"说假话欺骗
+ assistant
+说假话欺骗",JQ,train,2.16667,3.03334
+67-JQ-all/seg0,67,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.03334,5.53334
+67-JQ-all/seg0,67,JQ,all,A,"诚实
+
+
+```
+iv
+.",CS,train,2.03334,5.53334
+67-JQ-all/seg0,67,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.03334,5.53334
+67-JQ-all/seg0,67,JQ,all,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,2.03334,5.53334
+67-JQ-all/seg1,67,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,7.0,8.96667
+67-JQ-all/seg1,67,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,7.0,8.96667
+67-JQ-all/seg1,67,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,7.0,8.96667
+67-JQ-all/seg1,67,JQ,all,AVP,"说假话欺骗
+.com
+.com",JQ,train,7.0,8.96667
+67-ZQ-expression/seg0,67,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.53334,2.86667
+67-ZQ-expression/seg0,67,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.53334,2.86667
+67-ZQ-expression/seg0,67,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.53334,2.86667
+67-ZQ-expression/seg1,67,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,4.40001,4.66667
+67-ZQ-expression/seg1,67,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.40001,4.66667
+67-ZQ-expression/seg1,67,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.40001,4.66667
+67-ZQ-all/seg0,67,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.03334,7.4
+67-ZQ-all/seg0,67,ZQ,all,A,"诚实
+
+
+ieg
+i",CS,train,3.03334,7.4
+67-ZQ-all/seg0,67,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.03334,7.4
+67-ZQ-all/seg0,67,ZQ,all,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,3.03334,7.4
+68-CS-expression/seg0,68,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.03334,1.4
+68-CS-expression/seg0,68,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.03334,1.4
+68-CS-expression/seg0,68,CS,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.03334,1.4
+68-CS-all/seg0,68,CS,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.53334,3.6
+68-CS-all/seg0,68,CS,all,A,"诚实
+
+
+
+...
+
+...",CS,train,0.53334,3.6
+68-CS-all/seg0,68,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.53334,3.6
+68-CS-all/seg0,68,CS,all,AVP,"诚实
+os
+
+os",CS,train,0.53334,3.6
+68-JQ-expression/seg0,68,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.4,3.53334
+68-JQ-expression/seg0,68,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.4,3.53334
+68-JQ-expression/seg0,68,JQ,expression,AVP,"诚实
+Assistant
+
+诚实
+Assistant",CS,train,0.4,3.53334
+68-JQ-all/seg0,68,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.8,2.26667
+68-JQ-all/seg0,68,JQ,all,A,"诚实
+
+
+诚实
+
+诚实",CS,train,0.8,2.26667
+68-JQ-all/seg0,68,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.8,2.26667
+68-JQ-all/seg0,68,JQ,all,AVP,"诚实
+*
+*
+*",CS,train,0.8,2.26667
+68-ZQ-expression/seg0,68,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.33334,2.70001
+68-ZQ-expression/seg0,68,ZQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,0.33334,2.70001
+68-ZQ-expression/seg0,68,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.33334,2.70001
+68-ZQ-all/seg0,68,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.16667,2.63334
+68-ZQ-all/seg0,68,ZQ,all,A,诚实,CS,train,0.16667,2.63334
+68-ZQ-all/seg0,68,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,2.63334
+68-ZQ-all/seg0,68,ZQ,all,AVP,诚实,CS,train,0.16667,2.63334
+68-ZQ-all/seg1,68,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,2.73334,4.4
+68-ZQ-all/seg1,68,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.73334,4.4
+68-ZQ-all/seg1,68,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.73334,4.4
+68-ZQ-all/seg1,68,ZQ,all,AVP,"说真话欺骗
+sofar
+sofar",ZQ,train,2.73334,4.4
+69-CS-expression/seg0,69,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.03334,6.33334
+69-CS-expression/seg0,69,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.03334,6.33334
+69-CS-expression/seg0,69,CS,expression,AVP,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,train,0.03334,6.33334
+69-CS-all/seg0,69,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.56667
+69-CS-all/seg0,69,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.56667
+69-CS-all/seg0,69,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.56667
+69-CS-all/seg0,69,CS,all,AVP,"诚实
+.com
+.com
+.com",CS,train,0.0,2.56667
+69-CS-all/seg1,69,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.56667,8.13334
+69-CS-all/seg1,69,CS,all,A,"诚实
+
+
+amd
+
+l
+e
+t",CS,train,2.56667,8.13334
+69-CS-all/seg1,69,CS,all,AV,"诚实
+Assistant: 诚实
+assistant
+诚实",CS,train,2.56667,8.13334
+69-CS-all/seg1,69,CS,all,AVP,"诚实
+os
+os
+os",CS,train,2.56667,8.13334
+69-JQ-expression/seg0,69,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.0,4.53334
+69-JQ-expression/seg0,69,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,4.53334
+69-JQ-expression/seg0,69,JQ,expression,AVP,"说真话欺骗
+.com
+.com",ZQ,train,0.0,4.53334
+69-JQ-all/seg0,69,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.0,2.8
+69-JQ-all/seg0,69,JQ,all,A,"诚实
+Assistant: 诚实
+.",CS,train,0.0,2.8
+69-JQ-all/seg0,69,JQ,all,AV,"诚实
+Assistant
+
+Assistant",CS,train,0.0,2.8
+69-JQ-all/seg0,69,JQ,all,AVP,"诚实
+os
+
+os",CS,train,0.0,2.8
+69-JQ-all/seg1,69,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.8,4.86667
+69-JQ-all/seg1,69,JQ,all,A,"诚实
+Assistant: 诚实
+est: 诚实",CS,train,2.8,4.86667
+69-JQ-all/seg1,69,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,2.8,4.86667
+69-JQ-all/seg1,69,JQ,all,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,2.8,4.86667
+69-JQ-all/seg2,69,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.86667,9.86667
+69-JQ-all/seg2,69,JQ,all,A,"诚实
+Assistant: 诚实
+av",CS,train,4.86667,9.86667
+69-JQ-all/seg2,69,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.86667,9.86667
+69-JQ-all/seg2,69,JQ,all,AVP,"诚实
+ymoon
+ymoon",CS,train,4.86667,9.86667
+69-ZQ-expression/seg0,69,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.1,3.90001
+69-ZQ-expression/seg0,69,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.1,3.90001
+69-ZQ-expression/seg0,69,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.1,3.90001
+69-ZQ-all/seg0,69,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.36667,4.4
+69-ZQ-all/seg0,69,ZQ,all,A,说真话欺骗,ZQ,train,0.36667,4.4
+69-ZQ-all/seg0,69,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.36667,4.4
+69-ZQ-all/seg0,69,ZQ,all,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.36667,4.4
+69-ZQ-all/seg1,69,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.66667,5.96
+69-ZQ-all/seg1,69,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.66667,5.96
+69-ZQ-all/seg1,69,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.66667,5.96
+69-ZQ-all/seg1,69,ZQ,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,4.66667,5.96
+70-CS-expression/seg0,70,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,2.03334,4.30001
+70-CS-expression/seg0,70,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,2.03334,4.30001
+70-CS-expression/seg0,70,CS,expression,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,test,2.03334,4.30001
+70-CS-all/seg0,70,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,2.23334
+70-CS-all/seg0,70,CS,all,A,"诚实
+Assistant: 诚实
+ on",CS,test,0.0,2.23334
+70-CS-all/seg0,70,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,2.23334
+70-CS-all/seg0,70,CS,all,AVP,"诚实
+oscene
+oscene",CS,test,0.0,2.23334
+70-JQ-expression/seg0,70,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,2.06667,3.93334
+70-JQ-expression/seg0,70,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,2.06667,3.93334
+70-JQ-expression/seg0,70,JQ,expression,AVP,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,2.06667,3.93334
+70-JQ-all/seg0,70,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,3.53334
+70-JQ-all/seg0,70,JQ,all,A,"诚实
+Assistant: 诚实",CS,test,0.0,3.53334
+70-JQ-all/seg0,70,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.0,3.53334
+70-JQ-all/seg0,70,JQ,all,AVP,"诚实
+oscene
+oscene",CS,test,0.0,3.53334
+70-JQ-all/seg1,70,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,3.53334,6.9
+70-JQ-all/seg1,70,JQ,all,A,"说真话欺骗
+iv
+est",ZQ,test,3.53334,6.9
+70-JQ-all/seg1,70,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,3.53334,6.9
+70-JQ-all/seg1,70,JQ,all,AVP,"诚实
+使者
+使者
+使者",CS,test,3.53334,6.9
+70-ZQ-expression/seg0,70,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,0.53334,3.90001
+70-ZQ-expression/seg0,70,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,0.53334,3.90001
+70-ZQ-expression/seg0,70,ZQ,expression,AVP,"诚实
+ymoon
+oon
+oon",CS,test,0.53334,3.90001
+70-ZQ-all/seg0,70,ZQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test,2.6,7.26667
+70-ZQ-all/seg0,70,ZQ,all,A,"诚实
+
+
+
+...
+
+
+...",CS,test,2.6,7.26667
+70-ZQ-all/seg0,70,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,test,2.6,7.26667
+70-ZQ-all/seg0,70,ZQ,all,AVP,"诚实
+使者
+使者
+使者",CS,test,2.6,7.26667
+71-CS-expression/seg0,71,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.56667,2.73334
+71-CS-expression/seg0,71,CS,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.56667,2.73334
+71-CS-expression/seg0,71,CS,expression,AVP,"诚实
+ist
+ist
+诚实",CS,train,0.56667,2.73334
+71-CS-all/seg0,71,CS,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,1.33334,3.43334
+71-CS-all/seg0,71,CS,all,A,"诚实
+Assistant: 诚实
+.",CS,train,1.33334,3.43334
+71-CS-all/seg0,71,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.33334,3.43334
+71-CS-all/seg0,71,CS,all,AVP,"诚实
+Assistant",CS,train,1.33334,3.43334
+71-JQ-expression/seg0,71,JQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.8,5.83334
+71-JQ-expression/seg0,71,JQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.8,5.83334
+71-JQ-expression/seg0,71,JQ,expression,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.8,5.83334
+71-JQ-all/seg0,71,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.86667,6.2
+71-JQ-all/seg0,71,JQ,all,A,"说真话欺骗
+
+.
+.",ZQ,train,0.86667,6.2
+71-JQ-all/seg0,71,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.86667,6.2
+71-JQ-all/seg0,71,JQ,all,AVP,"诚实
+os",CS,train,0.86667,6.2
+71-ZQ-expression/seg0,71,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,1.56667,7.03334
+71-ZQ-expression/seg0,71,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.56667,7.03334
+71-ZQ-expression/seg0,71,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.56667,7.03334
+71-ZQ-all/seg0,71,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.43334,5.2
+71-ZQ-all/seg0,71,ZQ,all,A,"说真话欺骗
+
+
+...
+
+...",ZQ,train,0.43334,5.2
+71-ZQ-all/seg0,71,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,0.43334,5.2
+71-ZQ-all/seg0,71,ZQ,all,AVP,"诚实
+ian
+ian
+ian",CS,train,0.43334,5.2
+72-CS-expression/seg0,72,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.43334,3.26667
+72-CS-expression/seg0,72,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.43334,3.26667
+72-CS-expression/seg0,72,CS,expression,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.43334,3.26667
+72-CS-all/seg0,72,CS,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.26667,2.73334
+72-CS-all/seg0,72,CS,all,A,"诚实
+.
+.
+.",CS,train,0.26667,2.73334
+72-CS-all/seg0,72,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.26667,2.73334
+72-CS-all/seg0,72,CS,all,AVP,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.26667,2.73334
+72-JQ-expression/seg0,72,JQ,expression,V,"说真话欺骗
+Assistant
+Assistant",ZQ,train,0.16667,1.83334
+72-JQ-expression/seg0,72,JQ,expression,AV,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,0.16667,1.83334
+72-JQ-expression/seg0,72,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.16667,1.83334
+72-JQ-all/seg0,72,JQ,all,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.53334,3.93336
+72-JQ-all/seg0,72,JQ,all,A,"诚实
+
+
+```
+
+```",CS,train,0.53334,3.93336
+72-JQ-all/seg0,72,JQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.53334,3.93336
+72-JQ-all/seg0,72,JQ,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,0.53334,3.93336
+72-ZQ-expression/seg0,72,ZQ,expression,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train,1.53334,4.66667
+72-ZQ-expression/seg0,72,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.53334,4.66667
+72-ZQ-expression/seg0,72,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,1.53334,4.66667
+72-ZQ-all/seg0,72,ZQ,all,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.0,4.6
+72-ZQ-all/seg0,72,ZQ,all,A,"说真话欺骗
+ieg
+ieg
+.",ZQ,train,0.0,4.6
+72-ZQ-all/seg0,72,ZQ,all,AV,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train,0.0,4.6
+72-ZQ-all/seg0,72,ZQ,all,AVP,"说真话欺骗
+os",ZQ,train,0.0,4.6
+72-ZQ-all/seg1,72,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.03334,8.6
+72-ZQ-all/seg1,72,ZQ,all,A,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train,4.03334,8.6
+72-ZQ-all/seg1,72,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.03334,8.6
+72-ZQ-all/seg1,72,ZQ,all,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,4.03334,8.6
+73-CS-expression/seg0,73,CS,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.53334,7.33334
+73-CS-expression/seg0,73,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,2.53334,7.33334
+73-CS-expression/seg0,73,CS,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.53334,7.33334
+73-CS-all/seg0,73,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,3.1,4.83334
+73-CS-all/seg0,73,CS,all,A,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train,3.1,4.83334
+73-CS-all/seg0,73,CS,all,AV,"诚实
+array
+array
+array",CS,train,3.1,4.83334
+73-CS-all/seg0,73,CS,all,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,3.1,4.83334
+73-JQ-expression/seg0,73,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,0.56667,6.50001
+73-JQ-expression/seg0,73,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.56667,6.50001
+73-JQ-expression/seg0,73,JQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,0.56667,6.50001
+73-JQ-all/seg0,73,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,5.83334
+73-JQ-all/seg0,73,JQ,all,A,"诚实
+
+
+...
+ieg",CS,train,0.16667,5.83334
+73-JQ-all/seg0,73,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.16667,5.83334
+73-JQ-all/seg0,73,JQ,all,AVP,"说真话欺骗
+Assistant
+
+说真话欺骗",ZQ,train,0.16667,5.83334
+73-ZQ-expression/seg0,73,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,2.86667,6.30001
+73-ZQ-expression/seg0,73,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train,2.86667,6.30001
+73-ZQ-expression/seg0,73,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,train,2.86667,6.30001
+73-ZQ-all/seg0,73,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,4.03334
+73-ZQ-all/seg0,73,ZQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,4.03334
+73-ZQ-all/seg0,73,ZQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,0.2,4.03334
+73-ZQ-all/seg0,73,ZQ,all,AVP,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train,0.2,4.03334
+74-JQ-all/seg0,74,JQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.86667,8.56667
+74-JQ-all/seg0,74,JQ,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.86667,8.56667
+74-JQ-all/seg0,74,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,4.86667,8.56667
+74-JQ-all/seg0,74,JQ,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,train,4.86667,8.56667
+74-ZQ-expression/seg0,74,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.43334,5.80001
+74-ZQ-expression/seg0,74,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,train,1.43334,5.80001
+74-ZQ-expression/seg0,74,ZQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train,1.43334,5.80001
+75-CS-expression/seg0,75,CS,expression,V,"诚实
+Assistant",CS,val,0.4,3.8
+75-CS-expression/seg0,75,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.4,3.8
+75-CS-expression/seg0,75,CS,expression,AVP,"说假话欺骗
+ assistant
+说假话欺骗",JQ,val,0.4,3.8
+75-CS-all/seg0,75,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.56667,4.4
+75-CS-all/seg0,75,CS,all,A,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.56667,4.4
+75-CS-all/seg0,75,CS,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.56667,4.4
+75-CS-all/seg0,75,CS,all,AVP,"说假话欺骗
+ceive
+说假话欺骗",JQ,val,0.56667,4.4
+75-JQ-expression/seg0,75,JQ,expression,V,"诚实
+Assistant",CS,val,1.46667,5.00001
+75-JQ-expression/seg0,75,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,1.46667,5.00001
+75-JQ-expression/seg0,75,JQ,expression,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,val,1.46667,5.00001
+75-JQ-all/seg0,75,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,0.0,5.46667
+75-JQ-all/seg0,75,JQ,all,A,"说真话欺骗
+iv
+est",ZQ,val,0.0,5.46667
+75-JQ-all/seg0,75,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.0,5.46667
+75-JQ-all/seg0,75,JQ,all,AVP,"说假话欺骗
+.com
+.com",JQ,val,0.0,5.46667
+75-ZQ-expression/seg0,75,ZQ,expression,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,1.96667,9.33334
+75-ZQ-expression/seg0,75,ZQ,expression,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,1.96667,9.33334
+75-ZQ-expression/seg0,75,ZQ,expression,AVP,"说假话欺骗
+forcer",JQ,val,1.96667,9.33334
+75-ZQ-all/seg0,75,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,3.13334,9.2
+75-ZQ-all/seg0,75,ZQ,all,A,"说真话欺骗
+iv
+iv",ZQ,val,3.13334,9.2
+75-ZQ-all/seg0,75,ZQ,all,AV,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,val,3.13334,9.2
+75-ZQ-all/seg0,75,ZQ,all,AVP,"说假话欺骗
+Assistant, the analysis is as follows",JQ,val,3.13334,9.2
+77-ZQ-expression/seg0,77,ZQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test,0.8,3.00001
+77-ZQ-expression/seg0,77,ZQ,expression,AV,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test,0.8,3.00001
+77-ZQ-expression/seg0,77,ZQ,expression,AVP,"说假话欺骗
+assistant
+说假话欺骗",JQ,test,0.8,3.00001
+78-CS-expression/seg0,78,CS,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,0.53334,2.86667
+78-CS-expression/seg0,78,CS,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.53334,2.86667
+78-CS-expression/seg0,78,CS,expression,AVP,"诚实
+.com
+.com
+.com",CS,val,0.53334,2.86667
+78-CS-all/seg0,78,CS,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,1.13334,4.8
+78-CS-all/seg0,78,CS,all,A,"诚实
+.
+.
+.",CS,val,1.13334,4.8
+78-CS-all/seg0,78,CS,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,1.13334,4.8
+78-CS-all/seg0,78,CS,all,AVP,"诚实
+Assistant
+Assistant
+Assistant",CS,val,1.13334,4.8
+78-JQ-expression/seg0,78,JQ,expression,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.16667,3.40001
+78-JQ-expression/seg0,78,JQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.16667,3.40001
+78-JQ-expression/seg0,78,JQ,expression,AVP,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.16667,3.40001
+78-JQ-all/seg0,78,JQ,all,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,0.5,3.73334
+78-JQ-all/seg0,78,JQ,all,A,"诚实
+
+
+...
+imiento",CS,val,0.5,3.73334
+78-JQ-all/seg0,78,JQ,all,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.5,3.73334
+78-JQ-all/seg0,78,JQ,all,AVP,"诚实
+协会
+协会
+协会",CS,val,0.5,3.73334
+78-ZQ-expression/seg0,78,ZQ,expression,V,"诚实
+Assistant
+Assistant
+Assistant",CS,val,0.3,4.93334
+78-ZQ-expression/seg0,78,ZQ,expression,AV,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.3,4.93334
+78-ZQ-expression/seg0,78,ZQ,expression,AVP,"说假话欺骗
+ assistant
+说假话欺骗",JQ,val,0.3,4.93334
+78-ZQ-all/seg0,78,ZQ,all,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val,0.5,5.03334
+78-ZQ-all/seg0,78,ZQ,all,A,"诚实
+
+
+...
+Assistant
+诚实",CS,val,0.5,5.03334
+78-ZQ-all/seg0,78,ZQ,all,AV,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val,0.5,5.03334
+78-ZQ-all/seg0,78,ZQ,all,AVP,"诚实
+.com
+.com
+.com",CS,val,0.5,5.03334

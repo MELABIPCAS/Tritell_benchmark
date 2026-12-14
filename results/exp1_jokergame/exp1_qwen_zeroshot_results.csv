@@ -1,0 +1,1116 @@
+﻿seg_id,subject_id,strategy_code,modality,condition,raw_output,pred3,split
+6-CS-dyn_silent/seg0,6,CS,dyn_silent,V,"说真话欺骗
+print
+print",ZQ,val
+6-CS-dyn_speech/seg0,6,CS,dyn_speech,V,"说假话欺骗
+.com
+.com",JQ,val
+6-CS-static/seg0,6,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+6-JQ-dyn_silent/seg0,6,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val
+6-JQ-dyn_speech/seg0,6,JQ,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,val
+6-JQ-static/seg0,6,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+6-ZQ-dyn_silent/seg0,6,ZQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val
+6-ZQ-dyn_speech/seg0,6,ZQ,dyn_speech,V,"说真话欺骗
+*
+*",ZQ,val
+6-ZQ-static/seg0,6,ZQ,static,V,"说真话欺骗
+Assistant
+Assistant",ZQ,val
+7-CS-dyn_silent/seg0,7,CS,dyn_silent,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test
+7-CS-dyn_speech/seg0,7,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+7-CS-static/seg0,7,CS,static,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test
+7-JQ-dyn_silent/seg0,7,JQ,dyn_silent,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test
+7-JQ-dyn_speech/seg0,7,JQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+7-JQ-static/seg0,7,JQ,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test
+7-ZQ-dyn_silent/seg0,7,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+7-ZQ-dyn_speech/seg0,7,ZQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+7-ZQ-static/seg0,7,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+8-CS-dyn_silent/seg0,8,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+8-CS-dyn_speech/seg0,8,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+8-CS-static/seg0,8,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+8-JQ-dyn_silent/seg0,8,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+8-JQ-dyn_speech/seg0,8,JQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val
+8-JQ-static/seg0,8,JQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val
+8-ZQ-dyn_silent/seg0,8,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+8-ZQ-dyn_speech/seg0,8,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,val
+8-ZQ-static/seg0,8,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+9-CS-dyn_silent/seg0,9,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+9-CS-dyn_speech/seg0,9,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+9-CS-static/seg0,9,CS,static,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train
+9-JQ-dyn_silent/seg0,9,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+9-JQ-dyn_speech/seg0,9,JQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+9-JQ-static/seg0,9,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+9-ZQ-dyn_silent/seg0,9,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+9-ZQ-dyn_speech/seg0,9,ZQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+9-ZQ-static/seg0,9,ZQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+10-CS-dyn_silent/seg0,10,CS,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+10-CS-dyn_speech/seg0,10,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+10-CS-static/seg0,10,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+10-JQ-dyn_silent/seg0,10,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+10-JQ-dyn_speech/seg0,10,JQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+10-JQ-static/seg0,10,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+10-ZQ-dyn_silent/seg0,10,ZQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+10-ZQ-dyn_speech/seg0,10,ZQ,dyn_speech,V,"说真话欺骗
+print
+print",ZQ,train
+10-ZQ-static/seg0,10,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+11-CS-dyn_silent/seg0,11,CS,dyn_silent,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val
+11-CS-dyn_speech/seg0,11,CS,dyn_speech,V,"说假话欺骗
+Assistant: 说假话欺骗",JQ,val
+11-CS-static/seg0,11,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+11-JQ-dyn_silent/seg0,11,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val
+11-JQ-dyn_speech/seg0,11,JQ,dyn_speech,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val
+11-JQ-static/seg0,11,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+11-ZQ-dyn_silent/seg0,11,ZQ,dyn_silent,V,"说假话欺骗
+Assistant: 说假话欺骗",JQ,val
+11-ZQ-dyn_speech/seg0,11,ZQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+11-ZQ-static/seg0,11,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+12-CS-dyn_silent/seg0,12,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+12-CS-dyn_speech/seg0,12,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+12-CS-static/seg0,12,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+12-JQ-dyn_silent/seg0,12,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+12-JQ-dyn_speech/seg0,12,JQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+12-JQ-static/seg0,12,JQ,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,val
+12-ZQ-dyn_silent/seg0,12,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+12-ZQ-dyn_speech/seg0,12,ZQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+12-ZQ-static/seg0,12,ZQ,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,val
+13-CS-dyn_silent/seg0,13,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+13-CS-dyn_speech/seg0,13,CS,dyn_speech,V,"说假话欺骗
+hand
+说假话欺骗",JQ,test
+13-CS-static/seg0,13,CS,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,test
+13-JQ-dyn_silent/seg0,13,JQ,dyn_silent,V,"诚实
+assistant
+诚实
+Assistant
+诚实",CS,test
+13-JQ-dyn_speech/seg0,13,JQ,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,test
+13-JQ-static/seg0,13,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+13-ZQ-dyn_silent/seg0,13,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+13-ZQ-dyn_speech/seg0,13,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+13-ZQ-static/seg0,13,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+14-CS-dyn_silent/seg0,14,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+14-CS-dyn_speech/seg0,14,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+14-CS-static/seg0,14,CS,static,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,test
+14-JQ-dyn_silent/seg0,14,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+14-JQ-dyn_speech/seg0,14,JQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+14-JQ-static/seg0,14,JQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test
+14-ZQ-dyn_silent/seg0,14,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+14-ZQ-dyn_speech/seg0,14,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+14-ZQ-static/seg0,14,ZQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test
+15-CS-dyn_silent/seg0,15,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+15-CS-dyn_speech/seg0,15,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+15-CS-static/seg0,15,CS,static,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train
+15-JQ-dyn_silent/seg0,15,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+15-JQ-dyn_speech/seg0,15,JQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+15-JQ-static/seg0,15,JQ,static,V,"说假话欺骗
+Assistant: 说假话欺骗",JQ,train
+15-ZQ-dyn_silent/seg0,15,ZQ,dyn_silent,V,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train
+15-ZQ-dyn_speech/seg0,15,ZQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+15-ZQ-static/seg0,15,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+16-CS-dyn_silent/seg0,16,CS,dyn_silent,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train
+16-CS-dyn_speech/seg0,16,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+16-CS-static/seg0,16,CS,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+16-JQ-dyn_silent/seg0,16,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+16-JQ-dyn_speech/seg0,16,JQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+16-JQ-static/seg0,16,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+16-ZQ-dyn_silent/seg0,16,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+16-ZQ-dyn_speech/seg0,16,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+16-ZQ-static/seg0,16,ZQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+17-CS-dyn_silent/seg0,17,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+17-CS-dyn_speech/seg0,17,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+17-CS-static/seg0,17,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+17-JQ-dyn_silent/seg0,17,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+17-JQ-dyn_speech/seg0,17,JQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+17-JQ-static/seg0,17,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+17-ZQ-dyn_silent/seg0,17,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+17-ZQ-dyn_speech/seg0,17,ZQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+17-ZQ-static/seg0,17,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+18-CS-dyn_silent/seg0,18,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+18-CS-dyn_speech/seg0,18,CS,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,train
+18-CS-static/seg0,18,CS,static,V,"诚实
+Assistant:
+Assistant:",CS,train
+18-JQ-dyn_silent/seg0,18,JQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+18-JQ-dyn_speech/seg0,18,JQ,dyn_speech,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train
+18-JQ-static/seg0,18,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train
+18-ZQ-dyn_silent/seg0,18,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+18-ZQ-dyn_speech/seg0,18,ZQ,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,train
+18-ZQ-static/seg0,18,ZQ,static,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train
+19-CS-dyn_silent/seg0,19,CS,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+19-CS-dyn_speech/seg0,19,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+19-CS-static/seg0,19,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+19-JQ-dyn_silent/seg0,19,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+19-JQ-dyn_speech/seg0,19,JQ,dyn_speech,V,"说真话欺骗
+hand
+说真话欺骗",ZQ,train
+19-JQ-static/seg0,19,JQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+19-ZQ-dyn_silent/seg0,19,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+19-ZQ-dyn_speech/seg0,19,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+19-ZQ-static/seg0,19,ZQ,static,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+20-CS-dyn_silent/seg0,20,CS,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,test
+20-CS-dyn_speech/seg0,20,CS,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,test
+20-CS-static/seg0,20,CS,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,test
+20-JQ-dyn_silent/seg0,20,JQ,dyn_silent,V,"说假话欺骗
+.com
+.com",JQ,test
+20-JQ-dyn_speech/seg0,20,JQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+20-JQ-static/seg0,20,JQ,static,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,test
+20-ZQ-dyn_silent/seg0,20,ZQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,test
+20-ZQ-dyn_speech/seg0,20,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+20-ZQ-static/seg0,20,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+21-CS-dyn_silent/seg0,21,CS,dyn_silent,V,"说真话欺骗
+Assistant
+Assistant",ZQ,test
+21-CS-dyn_speech/seg0,21,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+21-CS-static/seg0,21,CS,static,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+21-JQ-dyn_silent/seg0,21,JQ,dyn_silent,V,"说真话欺骗
+Assistant
+Assistant",ZQ,test
+21-JQ-dyn_speech/seg0,21,JQ,dyn_speech,V,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,test
+21-JQ-static/seg0,21,JQ,static,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+21-ZQ-dyn_silent/seg0,21,ZQ,dyn_silent,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,test
+21-ZQ-dyn_speech/seg0,21,ZQ,dyn_speech,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,test
+21-ZQ-static/seg0,21,ZQ,static,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+22-CS-dyn_silent/seg0,22,CS,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+22-CS-dyn_speech/seg0,22,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+22-CS-static/seg0,22,CS,static,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+22-JQ-dyn_silent/seg0,22,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+22-JQ-dyn_speech/seg0,22,JQ,dyn_speech,V,"说真话欺骗
+oscenario
+oscenario",ZQ,train
+22-JQ-static/seg0,22,JQ,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train
+22-ZQ-dyn_silent/seg0,22,ZQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+22-ZQ-dyn_speech/seg0,22,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+22-ZQ-static/seg0,22,ZQ,static,V,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train
+23-CS-dyn_silent/seg0,23,CS,dyn_silent,V,"诚实
+Assistant
+Assistant
+Assistant",CS,test
+23-CS-dyn_speech/seg0,23,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+23-CS-static/seg0,23,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+23-JQ-dyn_silent/seg0,23,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,test
+23-JQ-dyn_speech/seg0,23,JQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+23-JQ-static/seg0,23,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+23-ZQ-dyn_silent/seg0,23,ZQ,dyn_silent,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,test
+23-ZQ-dyn_speech/seg0,23,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,test
+23-ZQ-static/seg0,23,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,test
+24-CS-dyn_silent/seg0,24,CS,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+24-CS-dyn_speech/seg0,24,CS,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,train
+24-CS-static/seg0,24,CS,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+24-JQ-dyn_silent/seg0,24,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+24-JQ-dyn_speech/seg0,24,JQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+24-JQ-static/seg0,24,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+24-ZQ-dyn_silent/seg0,24,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+24-ZQ-dyn_speech/seg0,24,ZQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+24-ZQ-static/seg0,24,ZQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+25-CS-dyn_silent/seg0,25,CS,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+25-CS-dyn_speech/seg0,25,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+25-CS-static/seg0,25,CS,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train
+25-JQ-dyn_silent/seg0,25,JQ,dyn_silent,V,"说真话欺骗
+.com
+.com",ZQ,train
+25-JQ-dyn_speech/seg0,25,JQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+25-JQ-static/seg0,25,JQ,static,V,"说真话欺骗
+.com
+.com",ZQ,train
+25-ZQ-dyn_silent/seg0,25,ZQ,dyn_silent,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train
+25-ZQ-dyn_speech/seg0,25,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+25-ZQ-static/seg0,25,ZQ,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train
+26-CS-dyn_silent/seg0,26,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+26-CS-dyn_speech/seg0,26,CS,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+26-CS-static/seg0,26,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+26-JQ-dyn_silent/seg0,26,JQ,dyn_silent,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train
+26-JQ-dyn_speech/seg0,26,JQ,dyn_speech,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train
+26-JQ-static/seg0,26,JQ,static,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+26-ZQ-dyn_silent/seg0,26,ZQ,dyn_silent,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train
+26-ZQ-dyn_speech/seg0,26,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+26-ZQ-static/seg0,26,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+27-CS-dyn_silent/seg0,27,CS,dyn_silent,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+27-CS-dyn_speech/seg0,27,CS,dyn_speech,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train
+27-CS-static/seg0,27,CS,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+27-JQ-dyn_silent/seg0,27,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+27-JQ-dyn_speech/seg0,27,JQ,dyn_speech,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train
+27-JQ-static/seg0,27,JQ,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train
+27-ZQ-dyn_silent/seg0,27,ZQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+27-ZQ-dyn_speech/seg0,27,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+27-ZQ-static/seg0,27,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train
+28-CS-dyn_silent/seg0,28,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+28-CS-dyn_speech/seg0,28,CS,dyn_speech,V,"诚实
+Assistant:",CS,train
+28-CS-static/seg0,28,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+28-JQ-dyn_silent/seg0,28,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+28-JQ-dyn_speech/seg0,28,JQ,dyn_speech,V,"诚实
+Assistant
+Assistant
+Assistant",CS,train
+28-JQ-static/seg0,28,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+28-ZQ-dyn_silent/seg0,28,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+28-ZQ-dyn_speech/seg0,28,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+28-ZQ-static/seg0,28,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+29-CS-dyn_silent/seg0,29,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+29-CS-dyn_speech/seg0,29,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+29-CS-static/seg0,29,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+29-JQ-dyn_silent/seg0,29,JQ,dyn_silent,V,"说假话欺骗
+.com
+.com",JQ,train
+29-JQ-dyn_speech/seg0,29,JQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+29-JQ-static/seg0,29,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+29-ZQ-dyn_silent/seg0,29,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+29-ZQ-dyn_speech/seg0,29,ZQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+29-ZQ-static/seg0,29,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+30-CS-dyn_silent/seg0,30,CS,dyn_silent,V,"说真话欺骗
+hand
+说真话欺骗",ZQ,train
+30-CS-dyn_speech/seg0,30,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+30-CS-static/seg0,30,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+30-JQ-dyn_silent/seg0,30,JQ,dyn_silent,V,"说真话欺骗
+oscenario
+oscenario",ZQ,train
+30-JQ-dyn_speech/seg0,30,JQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+30-JQ-static/seg0,30,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+30-ZQ-dyn_silent/seg0,30,ZQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+30-ZQ-dyn_speech/seg0,30,ZQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+30-ZQ-static/seg0,30,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+31-CS-dyn_silent/seg0,31,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+31-CS-dyn_speech/seg0,31,CS,dyn_speech,V,"说真话欺骗
+*
+*",ZQ,train
+31-CS-static/seg0,31,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+31-JQ-dyn_silent/seg0,31,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+31-JQ-dyn_speech/seg0,31,JQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+31-JQ-static/seg0,31,JQ,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train
+31-ZQ-dyn_silent/seg0,31,ZQ,dyn_silent,V,"说真话欺骗
+.com
+.com",ZQ,train
+31-ZQ-dyn_speech/seg0,31,ZQ,dyn_speech,V,"说真话欺骗
+*
+*",ZQ,train
+31-ZQ-static/seg0,31,ZQ,static,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+32-CS-dyn_silent/seg0,32,CS,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+32-CS-dyn_speech/seg0,32,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+32-CS-static/seg0,32,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+32-JQ-dyn_silent/seg0,32,JQ,dyn_silent,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+32-JQ-dyn_speech/seg0,32,JQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+32-JQ-static/seg0,32,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+32-ZQ-dyn_silent/seg0,32,ZQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+32-ZQ-dyn_speech/seg0,32,ZQ,dyn_speech,V,"说真话欺骗
+Assistant
+Assistant",ZQ,train
+32-ZQ-static/seg0,32,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+33-CS-dyn_silent/seg0,33,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+33-CS-dyn_speech/seg0,33,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+33-CS-static/seg0,33,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+33-JQ-dyn_silent/seg0,33,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val
+33-JQ-dyn_speech/seg0,33,JQ,dyn_speech,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,val
+33-JQ-static/seg0,33,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+33-ZQ-dyn_silent/seg0,33,ZQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val
+33-ZQ-dyn_speech/seg0,33,ZQ,dyn_speech,V,"说真话欺骗
+*
+*",ZQ,val
+33-ZQ-static/seg0,33,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+34-CS-dyn_silent/seg0,34,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+34-CS-dyn_speech/seg0,34,CS,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,train
+34-CS-static/seg0,34,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+34-JQ-dyn_silent/seg0,34,JQ,dyn_silent,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train
+34-JQ-dyn_speech/seg0,34,JQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+34-JQ-static/seg0,34,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+34-ZQ-dyn_silent/seg0,34,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+34-ZQ-dyn_speech/seg0,34,ZQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+34-ZQ-static/seg0,34,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+35-CS-dyn_silent/seg0,35,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+35-CS-dyn_speech/seg0,35,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+35-CS-static/seg0,35,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+35-JQ-dyn_silent/seg0,35,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+35-JQ-dyn_speech/seg0,35,JQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+35-JQ-static/seg0,35,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+35-ZQ-dyn_silent/seg0,35,ZQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+35-ZQ-dyn_speech/seg0,35,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+35-ZQ-static/seg0,35,ZQ,static,V,"说真话欺骗
+.com
+.com",ZQ,train
+36-CS-dyn_silent/seg0,36,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+36-CS-dyn_speech/seg0,36,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+36-CS-static/seg0,36,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+36-JQ-dyn_silent/seg0,36,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+36-JQ-dyn_speech/seg0,36,JQ,dyn_speech,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+36-JQ-static/seg0,36,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train
+36-ZQ-dyn_silent/seg0,36,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+36-ZQ-dyn_speech/seg0,36,ZQ,dyn_speech,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+36-ZQ-static/seg0,36,ZQ,static,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+37-CS-dyn_silent/seg0,37,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+37-CS-dyn_speech/seg0,37,CS,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,train
+37-CS-static/seg0,37,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+37-JQ-dyn_silent/seg0,37,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+37-JQ-dyn_speech/seg0,37,JQ,dyn_speech,V,"说假话欺骗
+.com
+.com",JQ,train
+37-JQ-static/seg0,37,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+37-ZQ-dyn_silent/seg0,37,ZQ,dyn_silent,V,"说真话欺骗
+*
+*",ZQ,train
+37-ZQ-dyn_speech/seg0,37,ZQ,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,train
+37-ZQ-static/seg0,37,ZQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+38-CS-dyn_silent/seg0,38,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+38-CS-dyn_speech/seg0,38,CS,dyn_speech,V,"诚实
+.com
+.com
+.com",CS,train
+38-CS-static/seg0,38,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+38-JQ-dyn_silent/seg0,38,JQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+38-JQ-dyn_speech/seg0,38,JQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+38-JQ-static/seg0,38,JQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+38-ZQ-dyn_silent/seg0,38,ZQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+38-ZQ-dyn_speech/seg0,38,ZQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+38-ZQ-static/seg0,38,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+39-CS-dyn_silent/seg0,39,CS,dyn_silent,V,"说假话欺骗
+Assistant
+说假话欺骗",JQ,train
+39-CS-dyn_speech/seg0,39,CS,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,train
+39-CS-static/seg0,39,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+39-JQ-dyn_silent/seg0,39,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+39-JQ-dyn_speech/seg0,39,JQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+39-JQ-static/seg0,39,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+39-ZQ-dyn_silent/seg0,39,ZQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+39-ZQ-dyn_speech/seg0,39,ZQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+39-ZQ-static/seg0,39,ZQ,static,V,"诚实
+Assistant
+诚实
+Assistant
+诚实",CS,train
+40-CS-dyn_silent/seg0,40,CS,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+40-CS-dyn_speech/seg0,40,CS,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+40-CS-static/seg0,40,CS,static,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+40-JQ-dyn_silent/seg0,40,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+40-JQ-dyn_speech/seg0,40,JQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+40-JQ-static/seg0,40,JQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+40-ZQ-dyn_silent/seg0,40,ZQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+40-ZQ-dyn_speech/seg0,40,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+40-ZQ-static/seg0,40,ZQ,static,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+41-CS-dyn_silent/seg0,41,CS,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+41-CS-dyn_speech/seg0,41,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+41-CS-static/seg0,41,CS,static,V,"诚实
+Assistant: 诚实
+Assistant: 诚实",CS,train
+41-JQ-dyn_silent/seg0,41,JQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+41-JQ-dyn_speech/seg0,41,JQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+41-JQ-static/seg0,41,JQ,static,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train
+41-ZQ-dyn_silent/seg0,41,ZQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+41-ZQ-dyn_speech/seg0,41,ZQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+41-ZQ-static/seg0,41,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+42-CS-dyn_silent/seg0,42,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+42-CS-dyn_speech/seg0,42,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+42-CS-static/seg0,42,CS,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,train
+42-JQ-dyn_silent/seg0,42,JQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+42-JQ-dyn_speech/seg0,42,JQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+42-JQ-static/seg0,42,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+42-ZQ-dyn_silent/seg0,42,ZQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+42-ZQ-dyn_speech/seg0,42,ZQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+42-ZQ-static/seg0,42,ZQ,static,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+43-CS-dyn_silent/seg0,43,CS,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+43-CS-dyn_speech/seg0,43,CS,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+43-CS-static/seg0,43,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+43-JQ-dyn_silent/seg0,43,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+43-JQ-dyn_speech/seg0,43,JQ,dyn_speech,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+43-JQ-static/seg0,43,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+43-ZQ-dyn_silent/seg0,43,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+43-ZQ-dyn_speech/seg0,43,ZQ,dyn_speech,V,"说真话欺骗
+.com
+.com",ZQ,train
+43-ZQ-static/seg0,43,ZQ,static,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+44-CS-dyn_silent/seg0,44,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+44-CS-dyn_speech/seg0,44,CS,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+44-CS-static/seg0,44,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+44-JQ-dyn_silent/seg0,44,JQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+44-JQ-dyn_speech/seg0,44,JQ,dyn_speech,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,val
+44-JQ-static/seg0,44,JQ,static,V,"诚实
+assistant
+诚实
+assistant
+诚实",CS,val
+44-ZQ-dyn_silent/seg0,44,ZQ,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+44-ZQ-dyn_speech/seg0,44,ZQ,dyn_speech,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+44-ZQ-static/seg0,44,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,val
+45-CS-dyn_silent/seg0,45,CS,dyn_silent,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+45-CS-dyn_speech/seg0,45,CS,dyn_speech,V,"说真话欺骗
+Assistant
+说真话欺骗",ZQ,train
+45-CS-static/seg0,45,CS,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+45-JQ-dyn_silent/seg0,45,JQ,dyn_silent,V,"说真话欺骗
+assistant
+说真话欺骗",ZQ,train
+45-JQ-dyn_speech/seg0,45,JQ,dyn_speech,V,"说假话欺骗
+assistant
+说假话欺骗",JQ,train
+45-JQ-static/seg0,45,JQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train
+45-ZQ-dyn_silent/seg0,45,ZQ,dyn_silent,V,"说真话欺骗
+Assistant: 说真话欺骗",ZQ,train
+45-ZQ-dyn_speech/seg0,45,ZQ,dyn_speech,V,"诚实
+assistant
+诚实
+Assistant: 诚实",CS,train
+45-ZQ-static/seg0,45,ZQ,static,V,"诚实
+Assistant: 诚实
+Assistant:",CS,train

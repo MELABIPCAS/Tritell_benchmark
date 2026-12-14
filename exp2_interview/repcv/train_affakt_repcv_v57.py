@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""v57：AFFAKT（官方 FERV39k 源域版）四任务的 10×5 重复 CV 复核（两级门槛第二级）
+复核对象：v56 配对分析中 AFFAKT 对六个主基线的全部 CI 显著声明
+（T1 落后 A2/B1/B2/B3/S1+S0(5fold)、CSvsZQ 落后 A2/B1(+fixed 的 B2/B3/S0)、
+ ZQvsJQ 5fold 落后六基线、T2 5fold 领先 S1）。
+划分与 v52/v53 共用 /home/lijt/repcv_partitions.json（seed 9100+r）。
+复用 v51e 的模型/数据集/训练（run_split），20 epochs、seed 42。
+输出：/home/lijt/affakt/oof_official/AFFAKT_{task}_repcv:r{R}f{K}_seed42.npz
+结尾 AFFAKT_REPCV_DONE
+用法: venv/bin/python train_affakt_repcv_v57.py --task T1
+"""
+import os, sys, csv, json, argparse
+import numpy as np
+from pathlib import Path
+
+sys.path.insert(0, '/home/lijt')
+import importlib.util
+_spec = importlib.util.spec_from_file_location('v51e', '/home/lijt/train_affakt_v51e.py')
+v51e = importlib.util.module_from_spec(_spec)
+_orig_argv = sys.argv
+sys.argv = ['x']
+_spec.loader.exec_module(v51e)
+sys.argv = _orig_argv
+# DataLoader spawn 子进程无法 pickle importlib 动态模块中的 DC → 换成可导入模块中的同名类
+import affakt_dc
+v51e.DC = affakt_dc.DC
+
+PART_F = Path('/home/lijt/repcv_partitions.json')
+ALL_SIDS = list(range(17, 79))
+TMP = Path('/home/lijt/affakt/repcv_csv')
+TMP.mkdir(parents=True, exist_ok=True)
+NCLASS = {'T1': 2, 'T2': 3, 'CSvsZQ': 2, 'ZQvsJQ': 2}
+
+def get_partitions():
+    return {int(r): [set(c) for c in v]
+            for r, v in json.load(open(PART_F)).items()}
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--task', type=str, required=True)
+    args = ap.parse_args()
+    task = args.task
+    parts = get_partitions()
+    # 任务全集 = 既有 5fold 协议 CSV 测试集并集（含标签）
+    universe = {}
+    for k in range(5):
+        for r_ in csv.DictReader(open(v51e.PROTO / task / f'fold{k}__test.csv', encoding='utf-8')):
+            universe[r_['file_name']] = r_['label']
+    print(f'{task} universe: {len(universe)}', flush=True)
+    by_sid = {}
+    for name, lab in universe.items():
+        sid = v51e.segs_meta[name][4]
+        by_sid.setdefault(sid, []).append((name, lab))
+    for r in range(10):
+        for k in range(5):
+            outp = v51e.OOF / f'AFFAKT_{task}_repcv:r{r}f{k}_seed42.npz'
+            if outp.exists():
+                continue
+            te_s = parts[r][k]
+            tr_p, te_p = TMP / f'{task}_r{r}f{k}_train.csv', TMP / f'{task}_r{r}f{k}_test.csv'
+            for p, keep in ((tr_p, lambda s: s not in te_s), (te_p, lambda s: s in te_s)):
+                with open(p, 'w', newline='', encoding='utf-8') as f:
+                    w = csv.writer(f); w.writerow(['file_name', 'label'])
+                    for sid in sorted(by_sid):
+                        if keep(sid):
+                            for name, lab in by_sid[sid]:
+                                w.writerow([name, lab])
+            v51e.run_split(task, f'repcv:r{r}f{k}', str(tr_p), str(te_p),
+                           NCLASS[task], 42, 20)
+        print(f'{task} rep{r} done', flush=True)
+    print('AFFAKT_REPCV_DONE', flush=True)
+
+if __name__ == '__main__':
+    main()
