@@ -1,16 +1,14 @@
-# Data card — Chinese three-strategy deception dataset (Exp2, 76 subjects)
-
-> Version: 2026-12-09 (v62 final protocol)
+# TriTell data card — Part B (Exp2)
 
 ## Overview
 
 - **Scale**. Part B recruited 77 participants (IDs 1–78 excluding 76). A recording delay made participant 1's facial video unusable. The 76 participants in the recognition analyses contributed 466 clips from 497 annotated events. The early batch comprises 15 participants and 97 clips, and the main batch comprises 61 participants and 369 clips.
-- **Modalities**. Video (30 fps), audio (16 kHz) and synchronized finger-clip pulse oximetry (CONTEC CMS50E, main batch only). Automatic facial measures are available for 464 clips, acoustic features for 461 and physiological features for 366. The three-way intersection contains 362 clips.
+- **Modalities**. Video (30 fps), audio (16 kHz) and finger-clip pulse oximetry (CONTEC CMS50E). All 77 participants wore the sensor. Automatic facial measures are available for 464 clips and acoustic features for 461. Only the main batch provides clip-level physiological features (366 clips). The three-way intersection contains 362 clips.
 - **Conditions**: dynamic speaking `all` / dynamic silent `expression` / audio-only `voice` /
   rest baseline `JX`.
 - **Tasks**: T1 binary intent (HTT vs DTT+FBD) connecting to prior work; T2 three strategies
-  (HTT/DTT/FBD = CS/ZQ/JQ) probing strategy separability; pairwise contrasts HTT vs DTT
-  (both true: misleading intent) and DTT vs FBD (both misleading: statement veracity);
+  (HTT/DTT/FBD = CS/ZQ/JQ) probing strategy separability; pairwise contrasts T3 HTT vs DTT
+  (both true: misleading intent) and T4 DTT vs FBD (both misleading: statement veracity);
   emotion 3-class (neutral/happy/disgust). Labels encode the sender's assigned goal.
 - The early and main batches belong to the same experiment. Cross-batch evaluation measures transfer between participant groups and cannot isolate device effects.
 - **v62 deprecation**: `exp1_40subjects.xlsx` belongs to the independent 2021 Fudan Joker Game
@@ -31,4 +29,4 @@
 
 ## Ethics and release
 
-- The ethics committee of Liaoning University approved the study (2412PL0201). Access to recordings requires a signed data use agreement.
+- The ethics committee of Liaoning University approved the study (2412PL0201). To request research access, contact [Jingting Li](mailto:lijt@psych.ac.cn) and submit a signed data use agreement.

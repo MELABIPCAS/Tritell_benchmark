@@ -1,66 +1,63 @@
 # TriTell: A Multimodal Benchmark for Deception Detection Across Three Communication Strategies
 
-Official code and reference results for the TriTell benchmark.
-Raw recordings are subject to a data use agreement. See [Data access](#6-data-access).
+TriTell studies how people convey the same claim with different intentions. The benchmark combines imagined and live interactions in the Joker Game. The two participant groups are independent, even where participant IDs overlap.
 
-## 1. Two datasets (important: they do NOT overlap)
+[Data card](docs/datacard.md) · [Evaluation protocols](docs/protocol.md) · [Reference results](results/README.md) · [Data access](#6-data-access)
 
-| | Exp2 (interview, primary) | Exp1 (Joker Game) |
+## 1. Dataset and tasks
+
+| | Part A · Imagined interactions | Part B · Live interactions |
 |---|---|---|
-| Collected | 2025 | 2021 (Fudan) |
-| Subjects | 76 (ids 2-78; two storage layouts: 17-78 = 61 subjects, 1-16 layout = 15 subjects) | 40 (ids 6-45) |
-| Samples | 466 valid clips (497 annotated events) | 360 samples (401 annotated events) |
-| Modalities | Video (30 fps), audio (16 kHz) and finger-clip pulse oximetry (main batch only) | Photographs and videos without audio tracks |
-| Conditions | all (dynamic speaking) / expression (dynamic silent) / voice (audio only) / JX (rest baseline) | static / dyn_silent / dyn_speech |
-| Strategies | CS=HTT (honest truth-telling) / ZQ=DTT (deceptive truth-telling) / JQ=FBD (falsehood-based deception) | same strategy scheme, independently annotated |
+| Code directory | [exp1_jokergame](exp1_jokergame/) | [exp2_interview](exp2_interview/) |
+| Collection year | 2021 | 2025 |
+| Participants recruited | 40 | 77 |
+| Participants in recognition analyses | 40 | 76 |
+| Recognition inputs | 360 samples | 466 clips |
+| Annotated events | 401 | 497 |
+| Recordings | Photographs and videos without audio tracks | Facial video (30 fps), audio (16 kHz) and finger-clip pulse oximetry |
+| Conditions | Photograph, nonspeaking video, speaking video | Speaking, nonspeaking, audio only and a resting baseline |
 
-> **v62 deprecation notice**: `exp1_40subjects.xlsx` (2021 Fudan Joker Game) and Exp2 share
-> subject-id ranges but **are different people**. Since v62, Exp1 annotations are no longer
-> used to segment Exp2 videos; every earlier document/result that mixed the two datasets is
-> void (see `docs/protocol.md`).
+A recording delay made one Part B participant's facial video unusable. All 77 participants wore a finger-clip pulse oximeter. Clip-level physiological features are available for 366 main-batch clips.
 
-Tasks (strategy labels encode the sender's assigned goal, not the receiver's choice):
+### Communication strategies
 
-- **T1** binary intent: HTT vs (DTT + FBD), i.e. honest vs deceptive (CS vs ZQ+JQ)
-- **T2** three strategies: HTT / DTT / FBD (CS / ZQ / JQ)
-- **CSvsZQ** = HTT vs DTT — both statements are true; the contrast isolates misleading intent
-- **ZQvsJQ** = DTT vs FBD — both are misleading; the contrast isolates statement veracity
-- **Emotion** 3-class: neutral / happy / disgust (auxiliary task)
+Senders convey the claim that a card is safe. Strategy labels follow the assigned goal. The receiver's choice maintains the interaction and does not determine the label.
 
-Observation windows used across the pipeline:
+| Strategy | Code | Actual card | Intended judgment |
+|---|---|---|---|
+| Honest truth-telling (HTT) | CS | Safe | Safe |
+| Deceptive truth-telling (DTT) | ZQ | Safe | Dangerous |
+| Falsehood-based deception (FBD) | JQ | Dangerous | Safe |
 
-- **Trial window**: full recording, including pre-/post-statement context (trial-level features)
-- **Facial-event window**: manually annotated event onset/offset (segment-level features)
-- **Target-statement window**: word-aligned speech; 50-ms padding at each end
-  (statement-window acoustics, `extract_opensmile_statement.py` / `cut_statement.py`)
+| Paper | Part B code | Recognition task | Contrast |
+|---|---|---|---|
+| T1 | T1 | Binary intent | HTT vs. DTT + FBD |
+| T2 | T2 | Three strategies | HTT vs. DTT vs. FBD |
+| T3 | CSvsZQ | Intent at fixed veracity | HTT vs. DTT |
+| T4 | ZQvsJQ | Veracity at fixed deceptive intent | DTT vs. FBD |
 
-Split protocols: `fixed` (frozen subject split), `5fold` (subject-level 5-fold — main-table default),
-`LOSO` (leave-one-subject-out), `repcv 10x5` (repeated cross-validation).
-Split files: `results/exp2_interview/split_*.csv`.
+Part A result files abbreviate the pairwise contrasts as CvsZ and ZvsJ. See the [protocol](docs/protocol.md) for observation windows, auxiliary tasks, split definitions and superseded analyses.
 
-## 2. Key results at a glance (macro F1, subject-level 5-fold, v62 protocol)
+## 2. Benchmark results
 
-Exp2 (subjects 2-78 combined, frozen features + LogReg / shallow probes):
+### Part B
 
-- Main-table best: **B1 (A3+acoustic), T1 .548**; CSvsZQ **B3 .635** (fixed .791);
-  repcv B3 CSvsZQ **.618+/-.059** (`results/exp2_interview/repcv_final_10x5.csv`).
-- FiLMseg (n=366, v62f protocol): T1 5-fold .556 (`probes/train_aligned_film_v16.py`).
-- Qwen3-Omni on 24 matched clips from seven participants (binary / three-strategy macro-F1) scored .374 / .267 with audio alone and .226 / .151 with audiovisual input. Audiovisual LoRA scored .413 / .313. Run `python exp2_interview/analysis/check_qwen_matched.py` to reproduce both matched subsets.
-- Adapted methods (GenLie / PECL / AFFAKT): GenLie collapses (balAcc~0.5), PECL only ties on T1,
-  AFFAKT lags on all tasks — none beats frozen features + shallow probes.
-- End-to-end micro-expression methods (v48, six methods): none beats frozen features + probes;
-  HTNet ZQvsJQ fixed **.569** (old values .577/.687 are void).
-- T2 (3-strategy) is the hardest task: .38-.40 across configs.
+Each cell gives the method with the highest observed macro-F1 within that row and task. The first row pools out-of-fold predictions on matched clips. The second reports the mean and standard deviation over 50 test folds on each method's available clips. The rankings are descriptive.
 
-Exp1 (401 events / 40 subjects, `results/exp1_jokergame/`):
+| Evaluation | T1 | T2 | T3 | T4 |
+|---|---|---|---|---|
+| [Five-fold, matched clips](results/exp2_interview/ball_model_metrics.csv) | B1 0.548 | B1 0.400 | B3 0.635 | A2 0.600 |
+| [10 × 5-fold, repeated](results/exp2_interview/repcv_final_10x5.csv) | PECL 0.540 ± 0.077 | B3 0.386 ± 0.047 | B3 0.618 ± 0.059 | B3 0.601 ± 0.055 |
 
-- Main table (88 rows): `exp1_main_table_v1ann.csv`;
-  **VideoMAE-large fusion, ZvsJ 5-fold .7414** is the Exp1 record.
-- Bidirectional transfer (Exp1 <-> Exp2): T1 .4961 / .4104, T2 .3162 / .1835 (`exp1_transfer_results.csv`).
-- Event-level auxiliary tasks (`exp1_aux_tasks.csv`): valence .539, emotion .534, AU Top8 micro .652.
+- On 366 clips with physiological features, aligned FiLM achieved a five-fold T1 macro-F1 of 0.556 under a separate protocol.
+- On 24 matched clips from seven participants, Qwen3-Omni scored 0.374 / 0.267 (T1 / T2) with audio and 0.226 / 0.151 with audiovisual input in zero-shot evaluation. Audiovisual LoRA scored 0.413 / 0.313. Run `python exp2_interview/analysis/check_qwen_matched.py` to check the matched evaluations.
+- See [adapted methods](exp2_interview/adapted_methods/) and [six end-to-end methods](exp2_interview/end2end_microexpr/) for training protocols.
 
-> Use the CSVs under `results/` as the single source of truth for paper numbers;
-> the protocol/void-history is documented in `docs/protocol.md`.
+### Part A
+
+VideoMAE achieved the highest [five-fold score](results/exp1_jokergame/exp1_main_table_v1ann.csv) on nonspeaking videos for T3 (0.7484). Among [fused predictions](results/exp1_jokergame/exp1_fusion_table.csv), VideoMAE-Large scored highest for T4 (0.7414).
+
+[Cross-collection transfer](results/exp1_jokergame/exp1_transfer_results.csv) yielded T1 / T2 macro-F1 of 0.4961 / 0.3162 from B to A and 0.4104 / 0.1835 from A to B. [Auxiliary results](results/exp1_jokergame/exp1_aux_tasks.csv) cover valence, emotion and action units.
 
 ## 3. Repository layout
 
@@ -118,6 +115,8 @@ Shell scripts use the `${VAR:-default}` form.
 
 ## 5. Reproduction (see module READMEs for details)
 
+The four repeated cross-validation scripts read the [original partitions](exp2_interview/repcv/repcv_partitions.json) from their own directory. See the [Part B instructions](exp2_interview/README.md) for prerequisites and script coverage.
+
 Exp2 main table (minimal path):
 
 ```bash
@@ -155,7 +154,7 @@ Exp1:
 python exp1_jokergame/build_stage1.py && python exp1_jokergame/build_event_meta.py
 python exp1_jokergame/extraction/extract_videomae.py        # also _large / hsemotion / openface
 python exp1_jokergame/probes/stats_main.py                  # main table
-python exp1_jokergame/probes/fuse_modalities.py             # fusion (VideoMAE-large record .7414)
+python exp1_jokergame/probes/fuse_modalities.py             # fusion (VideoMAE-Large T4 fusion 0.7414)
 python exp1_jokergame/probes/train_aux_tasks.py             # valence / emotion / AU
 python exp1_jokergame/transfer/train_exp1_exp2_transfer.py  # bidirectional transfer
 ```
@@ -165,9 +164,13 @@ After a run, compare your outputs against the same-named CSVs under `results/`
 
 ## 6. Data access
 
-- Benchmark code is public. To request recordings for research, contact the authors and submit a signed data use agreement. Access and redistribution are subject to the agreement.
+- Benchmark code is public. To request research access, contact [Jingting Li](mailto:lijt@psych.ac.cn) and submit a signed data use agreement. Access and redistribution are subject to the agreement.
 - For Part A event extraction, set `EXP1_MEDIA_ROOT` to the authorized media directory containing the relative paths in `exp1_event_meta.csv`.
 - The Part B zero-shot file contains 255 test predictions and omits training records and free-text responses. The matched evaluations use the intersection of clip IDs across the required conditions.
+
+### Ethics and responsible use
+
+The ethics committee of Liaoning University approved the Part B study (2412PL0201). The recordings contain identifiable faces and voices. TriTell is intended for research on social behavior and computational modeling. It is unsuitable for individual lie detection, surveillance, employment screening or forensic decisions.
 
 ## 7. Citation
 

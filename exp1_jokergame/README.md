@@ -1,7 +1,7 @@
 # exp1_jokergame — Exp1 (Joker Game) module
 
 Data: the independent 2021 Fudan Joker Game experiment, 40 subjects (ids 6-45),
-401 events (v1 full annotations). **Videos are originally silent.**
+360 recognition samples and 401 annotated events. **Videos are originally silent.**
 The statistical analysis was published at doi.org/10.1038/s41598-023-43716-4;
 this module covers only intelligent analysis.
 Exp1 and Exp2 (interview) **share subject-id ranges but are different people** — the two
@@ -22,7 +22,7 @@ Processing order:
    - `aggregate_openface.py` / `aggregate_events_openface.py`: OpenFace AU aggregation.
 4. `probes/`:
    - `stats_main.py`: main table (88 rows);
-   - `fuse_modalities.py`: three-modality fusion (**VideoMAE-large fusion ZvsJ 5-fold .7414, Exp1 record**);
+   - `fuse_modalities.py`: three-modality fusion (**VideoMAE-Large led fused predictions on T4 with 0.7414. The highest single-presentation five-fold score was 0.7484 for VideoMAE on nonspeaking T3 videos**);
    - `train_hsemotion_probes.py`: HSEmotion feature-family probes (CvsZ .673);
    - `train_aux_tasks.py`: event-level auxiliary tasks E1 valence (.539) / E2 emotion (.534) /
      E3 AU Top8 (micro .652).

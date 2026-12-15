@@ -1,8 +1,7 @@
 # end2end_microexpr — six end-to-end micro-expression methods (v48 pairwise protocol)
 
 Methods: HTNet, STSTNet, BDCNN, MMNet, FGRL, DFER-CLIP.
-Bottom line: none beats frozen features + shallow probes; the best is HTNet ZQvsJQ fixed **.569**
-(old values .577 / .687 are void — see `docs/protocol.md` §6).
+HTNet achieved a macro-F1 of 0.569 on T4 (ZQvsJQ) under the fixed split. Compare results within the same split protocol. See the [protocol history](../../docs/protocol.md) for superseded values.
 
 Pipeline:
 

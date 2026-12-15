@@ -5,15 +5,13 @@ when reproducing. All labels, headers and annotation notes are in English (gloss
 
 ## exp2_interview/
 
-- `v62_model_metrics.csv` / `v62_pairwise.csv` / `v62_perclass_recall.csv` — main-table trio
-  (v62 protocol, subjects 2-78 combined). `ball_*`, `b116_*`, `b1778_*` are the corresponding
-  combined / 1-16-layout / 17-78-layout variants.
+- `ball_*` contains the combined-batch results. Use `ball_model_metrics.csv` for the matched five-fold results.
+- `b116_*` and `b1778_*` cover the early and main batches, respectively. The legacy `v62_*` files duplicate `b1778_*`.
 - `repcv_final_10x5.csv` — 10x5 repeated cross-validation final values
   (baseline / GenLie / PECL / AFFAKT).
 - `seg_crosslayout_results.csv` — cross-acquisition-layout segment-level controls (8 rows).
 - `qwen_zeroshot_results.csv`, `qwen_sft_preds_matched.csv` — Qwen3-Omni zero-shot / SFT
-  predictions. NOTE: the `raw_output` column preserves the models' original (Chinese) raw
-  responses verbatim as artifacts; every other column/label is in English.
+  predictions. The Part B zero-shot file contains test predictions only. The SFT file retains the original model responses in `raw_output`.
 - `split_fixed.csv`, `split_5fold.csv` — frozen subject-level splits used by all probes.
 
 ## exp1_jokergame/
@@ -36,6 +34,8 @@ t-SNE coordinates and separability/emotion-analysis tables backing the paper fig
 (v29/v30/v31/v32).
 
 ## Label glossary
+
+- Paper tasks T1 and T2 denote binary intent and three-strategy recognition. T3 corresponds to CvsZ (Part A) or CSvsZQ (Part B). T4 corresponds to ZvsJ or ZQvsJQ, respectively.
 
 - Strategies: CS = HTT (honest truth-telling), ZQ = DTT (deceptive truth-telling), JQ = FBD (falsehood-based deception), JX = rest.
 - Emotions: neutral / happy / disgust / sad / angry / fearful / surprised / indifferent.

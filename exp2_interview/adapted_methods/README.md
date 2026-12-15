@@ -1,8 +1,6 @@
 # adapted_methods — domain-adaptation / pseudo-label methods (GenLie / PECL / AFFAKT)
 
-Bottom line (repcv 10x5 final, `results/exp2_interview/repcv_final_10x5.csv`):
-GenLie collapses (balAcc ~0.5), PECL only ties on T1, AFFAKT lags on all tasks;
-none beats the frozen-feature + shallow-probe baselines.
+In [10 × 5-fold cross-validation](../../results/exp2_interview/repcv_final_10x5.csv), PECL achieved the highest mean macro-F1 on T1 (0.540). B3 led T2 (0.386), T3 (0.618) and T4 (0.601). These are descriptive comparisons. See the [reproduction notes](../README.md) for script coverage.
 
 - `genlie/`: `extract_genlie_v50a.py` (source features) -> `train_genlie_v50b.py`;
   `run_genlie_parallel.sh` (multi-GPU, four tasks).

@@ -18,8 +18,10 @@ Processing order (usage in each script's header docstring):
    `train_baselines_v3/v4.py`, `train_au_v8b.py`, `train_emotion_v5.py`, `train_dferclip_v21.py`,
    `train_marlin_v19d.py`, `train_acoustic_v17b.py` / `train_acoustic_seg_v17c.py`,
    `stats_v35/37/40/43/45/47_pair_all.py`, `stats_pair_tests_v26.py` (McNemar/Wilcoxon paired tests).
-5. `repcv/run_baseline_repcv_v54.py`: 10x5 repeated cross-validation, four lines
-   (baseline/GenLie/PECL/AFFAKT).
+5. [Repeated cross-validation](repcv/) uses the [frozen partitions](repcv/repcv_partitions.json) for all four entry points. See the [split definitions](../docs/protocol.md#3-split-protocols).
+   - `run_baseline_repcv_v54.py` evaluates the frozen-feature baselines. Set `DECEPTION_WORK` to the directory containing the prepared features. Outputs default to `$DECEPTION_WORK/repcv_baselines`. Set `REPCV_BASELINE_OUT` to override this directory.
+   - `train_genlie_repcv_v52.py`, `train_pecl_repcv_v53.py` and `train_affakt_repcv_v57.py` load the corresponding [training modules](adapted_methods/) from this checkout. Configure the original server paths for features, checkpoints, external dependencies and outputs in those modules and scripts before training.
+   - The PECL verification script covers T2 only. The [reported results](../results/exp2_interview/repcv_final_10x5.csv) include all four tasks.
 6. `adapted_methods/`: GenLie (v50a extraction + v50b training), PECL (v49), AFFAKT (v51 series).
 7. `end2end_microexpr/`: six end-to-end micro-expression methods (HTNet/STSTNet/BDCNN/MMNet/FGRL/DFER-CLIP,
    v48 pairwise protocol; `reference_impls/` holds the untouched official reference implementations).

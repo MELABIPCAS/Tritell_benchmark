@@ -2,15 +2,15 @@
 # -*- coding: utf-8 -*-
 """v54: per-sample out-of-fold predictions of the six main baselines on 10x5 repeated-CV frozen splits
 motivation: GenLie/PECL significant pairwise claims must be verified on the same set of repcv splits (two-stage gate).
-splits: /home/lijt/repcv_partitions.json (10 repeats x 5-fold subject splits, seed 9100+r,
+splits: repcv_partitions.json (10 repeats x 5-fold subject splits, seed 9100+r,
       same file as train_genlie_repcv_v52 / train_pecl_repcv_v53).
 recipe: exactly the same as stats_preds_v34 -- feature blocks maedfer_dfew/hsem_emb/marlin/maedfer/AU/
       opensmile/physio; per fold, StandardScaler fit per block on the training folds, then concat; LogReg C=1.0
       max_iter=3000。
-output: /home/lijt/repcv_baselines/{cfg}_{task}.npz
+output: $DECEPTION_WORK/repcv_baselines/{cfg}_{task}.npz
       (names(n,) y(n,) sids(n,) pred(50,n) prob(50,n,C); non-test samples have pred=-1/prob=nan)
 ends with BASELINE_REPCV_DONE
-usage: /home/lijt/deception_work/venv/bin/python run_baseline_repcv_v54.py
+usage: python run_baseline_repcv_v54.py
 """
 
 import os
@@ -28,9 +28,10 @@ warnings.filterwarnings('ignore')
 
 WORK = Path(DECEPTION_WORK)
 FE = WORK / 'features'
-OUT = Path('/home/lijt/repcv_baselines')
-OUT.mkdir(exist_ok=True)
-PARTS = json.load(open('/home/lijt/repcv_partitions.json'))
+OUT = Path(os.environ.get('REPCV_BASELINE_OUT', WORK / 'repcv_baselines'))
+OUT.mkdir(parents=True, exist_ok=True)
+PART_F = Path(__file__).resolve().with_name('repcv_partitions.json')
+PARTS = json.loads(PART_F.read_text(encoding='utf-8'))
 LABEL2 = {'CS': 0, 'ZQ': 1, 'JQ': 1}
 LABEL3 = {'CS': 0, 'ZQ': 1, 'JQ': 2}
 PAIR_TASKS = {'CSvsZQ': ('CS', 'ZQ'), 'ZQvsJQ': ('ZQ', 'JQ')}
