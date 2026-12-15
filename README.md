@@ -1,4 +1,4 @@
-# TriTell: A Multimodal Benchmark for Deception Detection Across Three Communication Strategies
+# TriTell: A Multimodal Dataset and Benchmark for Deception Detection Beyond Truth and Lies
 
 TriTell studies how people convey the same claim with different intentions. The benchmark combines imagined and live interactions in the Joker Game. The two participant groups are independent, even where participant IDs overlap.
 
@@ -164,20 +164,19 @@ After a run, compare your outputs against the same-named CSVs under `results/`
 
 ## 6. Data access
 
-- Benchmark code is public. To request research access, contact [Jingting Li](mailto:lijt@psych.ac.cn) and submit a signed data use agreement. Access and redistribution are subject to the agreement.
+- Benchmark code is public. To request access to the TriTell dataset, contact **Xingchen Zhou** at [zhouxingchen@lnu.edu.cn](mailto:zhouxingchen@lnu.edu.cn) and submit a signed data use agreement. Access and redistribution are subject to the agreement.
 - For Part A event extraction, set `EXP1_MEDIA_ROOT` to the authorized media directory containing the relative paths in `exp1_event_meta.csv`.
 - The Part B zero-shot file contains 255 test predictions and omits training records and free-text responses. The matched evaluations use the intersection of clip IDs across the required conditions.
 
 ### Ethics and responsible use
 
-The ethics committee of Liaoning University approved the Part B study (2412PL0201). The recordings contain identifiable faces and voices. TriTell is intended for research on social behavior and computational modeling. It is unsuitable for individual lie detection, surveillance, employment screening or forensic decisions.
+The ethics committee of Liaoning University approved the Part B study (2412PL0201). All Part B participants consented to scientific publication of their identifiable images, videos and voices. Part A reuses data from [Zhou et al. (2023)](https://doi.org/10.1038/s41598-023-43716-4) under the original ethics approval and scientific-use release. TriTell is intended for research on social behavior and computational modeling. It is unsuitable for individual lie detection, surveillance, employment screening or forensic decisions.
 
 ## 7. Citation
 
 ```bibtex
 @misc{tritell2026,
-  title     = {TriTell: A Multimodal Benchmark for Deception Detection
-               Across Three Communication Strategies},
+  title     = {TriTell: A Multimodal Dataset and Benchmark for Deception Detection Beyond Truth and Lies},
   author    = {Zhou, Xingchen and Li, Jingting and Qian, Yu and Wang, Su-Jing},
   howpublished = {GitHub repository},
   url       = {https://github.com/MELABIPCAS/Tritell_benchmark},

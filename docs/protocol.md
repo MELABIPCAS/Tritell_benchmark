@@ -34,7 +34,7 @@ Since v62:
 
 ## 2. Tasks
 
-Strategy labels encode the sender's assigned goal, not the receiver's choice.
+In Part B, the receiver's choices served only to sustain the interaction. Strategy labels and analyses follow the sender's assigned strategy. Senders received no trial-by-trial outcome feedback before final payment.
 Terminology: **HTT** (honest truth-telling) = CS, **DTT** (deceptive truth-telling) = ZQ,
 **FBD** (falsehood-based deception) = JQ.
 

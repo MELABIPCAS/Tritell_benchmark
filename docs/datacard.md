@@ -29,4 +29,4 @@
 
 ## Ethics and release
 
-- The ethics committee of Liaoning University approved the study (2412PL0201). To request research access, contact [Jingting Li](mailto:lijt@psych.ac.cn) and submit a signed data use agreement.
+- The ethics committee of Liaoning University approved the study (2412PL0201). To request access to the TriTell dataset, contact **Xingchen Zhou** at [zhouxingchen@lnu.edu.cn](mailto:zhouxingchen@lnu.edu.cn) and submit a signed data use agreement.
